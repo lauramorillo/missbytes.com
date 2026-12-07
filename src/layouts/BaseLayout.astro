@@ -1,0 +1,194 @@
+---
+import '../styles/global.css';
+import { t, localePath, type Lang } from '../i18n/ui';
+import { cvByLang } from '../data/cv';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang: Lang;
+  alternateUrl?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = 'Laura Morillo-Velarde · Software Engineer, Google Cloud GDE & Speaker',
+  lang,
+  alternateUrl,
+  ogImage = '/images/profile.jpg',
+} = Astro.props;
+
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+const currentPath = Astro.url.pathname;
+
+function inferAlternatePath(path: string, currentLang: Lang): string {
+  if (alternateUrl) return alternateUrl;
+  if (currentLang === 'es') {
+    return path === '/' ? '/en/' : `/en${path}`;
+  }
+  const stripped = path.replace(/^\/en(\/|$)/, '/');
+  return stripped || '/';
+}
+
+const switchHref = inferAlternatePath(currentPath, lang);
+const profile = cvByLang[lang];
+
+const navItems = [
+  { href: localePath(lang, '/'), label: t(lang, 'nav.home') },
+  { href: localePath(lang, '/blog/'), label: t(lang, 'nav.blog') },
+  { href: localePath(lang, '/talks/'), label: t(lang, 'nav.talks') },
+  { href: localePath(lang, '/cv/'), label: t(lang, 'nav.cv') },
+];
+
+function isCurrentNav(href: string): boolean {
+  const normCurrent = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+  const normHref = href.endsWith('/') ? href : `${href}/`;
+  if (normHref === '/' || normHref === '/en/') {
+    return normCurrent === normHref;
+  }
+  return normCurrent.startsWith(normHref);
+}
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const stored = localStorage.getItem('color-scheme');
+        if (stored === 'light' || stored === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+        }
+      } catch {}
+    </script>
+    <title>{title} · MissBytes</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={new URL(currentPath, Astro.site)} />
+    <link rel="alternate" hreflang={lang} href={new URL(currentPath, Astro.site)} />
+    <link rel="alternate" hreflang={otherLang} href={new URL(switchHref, Astro.site)} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`MissBytes RSS (${lang.toUpperCase()})`}
+      href={lang === 'es' ? '/rss.xml' : '/en/rss.xml'}
+    />
+    <meta property="og:title" content={`${title} · MissBytes`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-logo" href={localePath(lang, '/')}>
+          <span class="brand-mark" aria-hidden="true">&gt;_</span>
+          <span>missbytes</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary">
+          {
+            navItems.map((item) => (
+              <a
+                class="nav-link"
+                href={item.href}
+                aria-current={isCurrentNav(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="header-controls">
+          <a
+            class="control-pill"
+            href={switchHref}
+            hreflang={otherLang}
+            title={t(lang, 'nav.langSwitch')}
+          >
+            <span aria-hidden="true">🌐</span>
+            <span>{t(lang, 'nav.langSwitchShort')}</span>
+          </a>
+
+          <button class="control-pill theme-toggle" type="button" id="theme-toggle">
+            <span class="icon-moon" aria-hidden="true">🌙</span>
+            <span class="icon-moon sr-only">{t(lang, 'theme.toDark')}</span>
+            <span class="icon-sun" aria-hidden="true">☀️</span>
+            <span class="icon-sun sr-only">{t(lang, 'theme.toLight')}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Laura Morillo-Velarde · MissBytes</strong>
+          <div>{t(lang, 'footer.tagline')}</div>
+        </div>
+        <div class="social-links">
+          <a href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
+          <a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a href={profile.links.twitter} target="_blank" rel="noopener">X / Twitter</a>
+          <a href={lang === 'es' ? '/rss.xml' : '/en/rss.xml'}>{t(lang, 'footer.rss')}</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Modern Web Guidance: Two-state dark-mode-toggle preserving system auto-revert
+      const meta = document.querySelector('meta[name="color-scheme"]') as HTMLMetaElement | null;
+      const btn = document.getElementById('theme-toggle');
+
+      function getSystemScheme(): 'dark' | 'light' {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function getRenderedScheme(): 'dark' | 'light' {
+        try {
+          const stored = localStorage.getItem('color-scheme');
+          if (stored === 'dark' || stored === 'light') return stored;
+        } catch {}
+        return getSystemScheme();
+      }
+
+      btn?.addEventListener('click', () => {
+        if (!meta) return;
+        const target = getRenderedScheme() === 'dark' ? 'light' : 'dark';
+        const system = getSystemScheme();
+        try {
+          if (target === system) {
+            localStorage.removeItem('color-scheme');
+            meta.content = 'light dark';
+          } else {
+            localStorage.setItem('color-scheme', target);
+            meta.content = target;
+          }
+        } catch {
+          meta.content = target;
+        }
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'color-scheme' && meta) {
+          meta.content = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'light dark';
+        }
+      });
+    </script>
+  </body>
+</html>

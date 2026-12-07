@@ -1,0 +1,74 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { getPostUrl, estimateReadingTime, formatDate, type BlogEntry } from '../utils/posts';
+
+interface Props {
+  post: BlogEntry;
+  lang: Lang;
+}
+
+const { post, lang } = Astro.props;
+const url = getPostUrl(post);
+const mins = estimateReadingTime(post.body);
+const dateStr = formatDate(post.data.pubDate, lang);
+---
+
+<article class="card post-card" data-tags={post.data.tags.join(',').toLowerCase()} data-source={post.data.source}>
+  {
+    post.data.heroImage && (
+      <img
+        src={post.data.heroImage}
+        alt={post.data.title}
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+
+  <header class="post-card-header">
+    <div class="post-meta-row">
+      <time datetime={post.data.pubDate.toISOString()}>{dateStr}</time>
+      <span>·</span>
+      <span>{mins} {t(lang, 'blog.minRead')}</span>
+      {
+        post.data.isTranslated && (
+          <span class="badge badge-amber">{t(lang, 'blog.translatedBadge')}</span>
+        )
+      }
+    </div>
+    <h3>
+      <a class="card-link" href={url}>{post.data.title}</a>
+    </h3>
+  </header>
+
+  <p class="snippet">{post.data.description}</p>
+
+  <footer>
+    <ul class="tag-list">
+      {post.data.tags.slice(0, 3).map((tag) => <li class="badge">#{tag}</li>)}
+    </ul>
+  </footer>
+</article>
+
+<style>
+  .post-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .post-card-header h3 {
+    font-size: 1.16rem;
+    margin: 0;
+  }
+
+  .post-meta-row {
+    display: flex;
+    align-items: safe center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+</style>

@@ -1,0 +1,221 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, localePath, type Lang } from '../i18n/ui';
+import {
+  getPostUrl,
+  estimateReadingTime,
+  formatDate,
+  findTranslatedCounterpart,
+  type BlogEntry,
+} from '../utils/posts';
+
+interface Props {
+  post: BlogEntry;
+  lang: Lang;
+}
+
+const { post, lang } = Astro.props;
+const { Content } = await render(post);
+const counterpart = await findTranslatedCounterpart(post);
+const alternateUrl = counterpart
+  ? getPostUrl(counterpart)
+  : localePath(lang === 'es' ? 'en' : 'es', '/blog/');
+
+const mins = estimateReadingTime(post.body);
+const dateStr = formatDate(post.data.pubDate, lang);
+
+const origLangLabel =
+  post.data.originalLang === 'en'
+    ? lang === 'es'
+      ? 'inglés'
+      : 'English'
+    : lang === 'es'
+      ? 'español'
+      : 'Spanish';
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  lang={lang}
+  alternateUrl={alternateUrl}
+  ogImage={post.data.heroImage}
+>
+  <article class="container article-shell">
+    <div class="article-back">
+      <a href={localePath(lang, '/blog/')}>{t(lang, 'blog.backToBlog')}</a>
+    </div>
+
+    <header class="article-header">
+      <div class="article-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{dateStr}</time>
+        <span>·</span>
+        <span>{mins} {t(lang, 'blog.minRead')}</span>
+        {
+          post.data.source === 'medium' && post.data.originalUrl && (
+            <>
+              <span>·</span>
+              <a href={post.data.originalUrl} target="_blank" rel="noopener">
+                {t(lang, 'blog.originallyOnMedium')} ↗
+              </a>
+            </>
+          )
+        }
+        {
+          post.data.source === 'wordpress' && (
+            <>
+              <span>·</span>
+              <span>{t(lang, 'blog.originallyOnWordpress')}</span>
+            </>
+          )
+        }
+      </div>
+
+      <h1>{post.data.title}</h1>
+
+      <ul class="tag-list">
+        {post.data.tags.map((tag) => <li class="badge badge-brand">#{tag}</li>)}
+      </ul>
+
+      {
+        post.data.isTranslated && (
+          <aside class="translation-banner">
+            <span>🌐 {t(lang, 'blog.translatedNotice', { origLang: origLangLabel })}</span>
+            {counterpart && (
+              <a href={getPostUrl(counterpart)}>
+                {t(lang, 'blog.readInOriginal', { origLang: origLangLabel })}
+              </a>
+            )}
+          </aside>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-shell {
+    max-inline-size: 48rem;
+    padding-block: 2.25rem 3rem;
+  }
+
+  .article-back {
+    margin-block-end: 1.5rem;
+  }
+
+  .article-back a {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    text-decoration: none;
+    color: var(--text-secondary);
+  }
+
+  .article-back a:hover {
+    color: var(--brand);
+  }
+
+  .article-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-block-end: 1.75rem;
+    margin-block-end: 2rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .article-header h1 {
+    font-size: clamp(1.85rem, 4vw, 2.65rem);
+    margin: 0;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: safe center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .translation-banner {
+    margin-block-start: 0.35rem;
+    padding: 0.85rem 1.05rem;
+    border-radius: var(--radius-md);
+    background: var(--accent-amber-soft);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.88rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .translation-banner a {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .prose {
+    font-size: 1.05rem;
+    line-height: 1.78;
+    color: var(--text-primary);
+  }
+
+  .prose :global(h2) {
+    font-size: 1.55rem;
+    margin-block: 2.3rem 0.85rem;
+  }
+
+  .prose :global(h3) {
+    font-size: 1.24rem;
+    margin-block: 1.8rem 0.65rem;
+  }
+
+  .prose :global(img) {
+    margin-block: 1.5rem 0.45rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+  }
+
+  .prose :global(img + em),
+  .prose :global(p:has(> img) + p > em:only-child) {
+    display: block;
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-block-end: 1.25rem;
+  }
+
+  .prose :global(blockquote) {
+    margin-inline: 0;
+    margin-block: 1.5rem;
+    padding: 0.9rem 1.2rem;
+    border-inline-start: 4px solid var(--brand);
+    background: var(--bg-elevated);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: var(--text-secondary);
+  }
+
+  .prose :global(blockquote p:last-child) {
+    margin-block-end: 0;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-inline-start: 1.4rem;
+    margin-block: 0 1.25rem;
+  }
+
+  .prose :global(li) {
+    margin-block-end: 0.4rem;
+  }
+</style>

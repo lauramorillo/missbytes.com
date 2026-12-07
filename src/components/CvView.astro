@@ -1,0 +1,367 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, type Lang } from '../i18n/ui';
+import { cvByLang } from '../data/cv';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const cv = cvByLang[lang];
+---
+
+<BaseLayout title={t(lang, 'cv.title')} description={cv.bio[0]} lang={lang}>
+  <div class="container cv-page">
+    <header class="cv-top-card card">
+      <div class="cv-identity">
+        <img src={cv.avatar} alt={cv.name} width="128" height="128" />
+        <div class="cv-title-group">
+          <span class="badge badge-brand">{cv.badge}</span>
+          <h1>{cv.name}</h1>
+          <p class="cv-headline">{cv.headline}</p>
+          <div class="cv-links">
+            <a href={cv.links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href={cv.links.github} target="_blank" rel="noopener">GitHub ↗</a>
+            <a href={cv.links.twitter} target="_blank" rel="noopener">@laura_morillo ↗</a>
+            <a href={cv.links.medium} target="_blank" rel="noopener">Medium ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="cv-actions no-print">
+        <button class="btn btn-secondary" type="button" id="print-cv-btn">
+          🖨️ {t(lang, 'cv.printBtn')}
+        </button>
+      </div>
+    </header>
+
+    <div class="cv-layout">
+      <div class="cv-main">
+        <section class="card cv-section">
+          {cv.bio.map((paragraph) => <p>{paragraph}</p>)}
+          <blockquote class="philosophy-quote">
+            {
+              lang === 'es'
+                ? '«Mi filosofía es no dejar nunca de aprender ni convertir lo que hago en algo monótono; al fin y al cabo, disfrutar con lo que construyes cada día y compartirlo es lo que mantiene viva nuestra profesión.»'
+                : '“My philosophy is to never stop learning and never let what I do turn monotonous — enjoying what you build every day and sharing it with others is what keeps our craft alive.”'
+            }
+          </blockquote>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="cv-section-heading">{t(lang, 'cv.experience')}</h2>
+          <div class="exp-stack">
+            {
+              cv.experiences.map((exp) => (
+                <article class="card exp-card">
+                  <header class="exp-header">
+                    <div>
+                      <h3>{exp.role}</h3>
+                      <strong class="exp-company">{exp.company}</strong>
+                    </div>
+                    <span class:list={['badge', exp.current && 'badge-teal']}>{exp.period}</span>
+                  </header>
+                  <div>
+                    {exp.summary.map((p) => (
+                      <p class="exp-paragraph">{p}</p>
+                    ))}
+                    {exp.highlights && (
+                      <ul class="exp-highlights">
+                        {exp.highlights.map((h) => (
+                          <li>{h}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  <footer>
+                    <ul class="tag-list">
+                      {exp.tags.map((tag) => (
+                        <li class="badge">{tag}</li>
+                      ))}
+                    </ul>
+                  </footer>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="cv-section-heading">{t(lang, 'cv.communities')}</h2>
+          <p style="color: var(--text-secondary);">{cv.communitiesIntro}</p>
+          <div class="comm-grid">
+            {
+              cv.communities.map((c) => (
+                <article class="card">
+                  <header>
+                    <span class="badge badge-brand">{c.role}</span>
+                    <h3 style="margin-block-start: 0.5rem; font-size: 1.08rem;">
+                      {c.url ? (
+                        <a href={c.url} target="_blank" rel="noopener">
+                          {c.name} ↗
+                        </a>
+                      ) : (
+                        c.name
+                      )}
+                    </h3>
+                  </header>
+                  <p style="margin: 0; font-size: 0.93rem; color: var(--text-secondary);">
+                    {c.description}
+                  </p>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+
+      <aside class="cv-sidebar">
+        <section class="card">
+          <h2 class="sidebar-title">{t(lang, 'cv.skills')}</h2>
+          <div class="skill-groups">
+            {
+              cv.skillGroups.map((group) => (
+                <div class="skill-group">
+                  <h3>{group.category}</h3>
+                  <ul class="tag-list">
+                    {group.items.map((item) => (
+                      <li class="badge">{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="sidebar-title">{t(lang, 'cv.education')}</h2>
+          {
+            cv.education.map((ed) => (
+              <div>
+                <strong>{ed.degree}</strong>
+                <div style="color: var(--text-secondary); font-size: 0.92rem;">{ed.institution}</div>
+                <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted);">
+                  {ed.period}
+                </div>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="card">
+          <h2 class="sidebar-title">{t(lang, 'cv.languages')}</h2>
+          <ul class="simple-list">
+            {
+              cv.languages.map((l) => (
+                <li>
+                  <strong>{l.name}</strong>
+                  <span>{l.level}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 class="sidebar-title">{t(lang, 'cv.interests')}</h2>
+          <ul class="tag-list">
+            {cv.interests.map((i) => <li class="badge">{i}</li>)}
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  document.getElementById('print-cv-btn')?.addEventListener('click', () => {
+    window.print();
+  });
+</script>
+
+<style>
+  .cv-page {
+    padding-block: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .cv-top-card {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem;
+  }
+
+  .cv-identity {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .cv-identity img {
+    inline-size: 112px;
+    block-size: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--brand-soft);
+  }
+
+  .cv-title-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .cv-title-group h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  }
+
+  .cv-headline {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+  }
+
+  .cv-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-block-start: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .cv-layout {
+    display: grid;
+    grid-template-columns: 1.75fr 0.95fr;
+    align-items: start;
+    gap: 1.75rem;
+  }
+
+  @media (max-width: 900px) {
+    .cv-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cv-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .cv-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .cv-section-heading {
+    font-size: 1.45rem;
+    margin-block-end: 1rem;
+  }
+
+  .philosophy-quote {
+    margin: 0.5rem 0 0;
+    padding: 0.85rem 1.15rem;
+    border-inline-start: 3px solid var(--brand);
+    background: var(--bg-elevated);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  .exp-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .exp-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .exp-header h3 {
+    margin: 0;
+    font-size: 1.16rem;
+  }
+
+  .exp-company {
+    color: var(--brand);
+    font-size: 0.96rem;
+  }
+
+  .exp-paragraph {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-block-end: 0.7rem;
+  }
+
+  .exp-highlights {
+    padding-inline-start: 1.2rem;
+    margin-block: 0.4rem 0;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .exp-highlights li {
+    margin-block-end: 0.25rem;
+  }
+
+  .comm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.1rem;
+  }
+
+  .sidebar-title {
+    font-size: 1.08rem;
+    margin: 0;
+  }
+
+  .skill-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .skill-group h3 {
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-block-end: 0.45rem;
+  }
+
+  .simple-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .simple-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.94rem;
+  }
+
+  .simple-list span {
+    color: var(--text-secondary);
+  }
+</style>

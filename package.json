@@ -1,0 +1,23 @@
+{
+  "name": "missbytes",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Personal website, bilingual blog (ES/EN), talks & workshops catalog, and CV for Laura Morillo-Velarde (missbytes.com)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "import:wordpress": "node scripts/import-wordpress.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.5.0"
+  },
+  "devDependencies": {
+    "fast-xml-parser": "^5.0.9",
+    "turndown": "^7.2.0",
+    "typescript": "^5.8.2"
+  }
+}

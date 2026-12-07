@@ -1,0 +1,300 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from './PostCard.astro';
+import { t, localePath, type Lang } from '../i18n/ui';
+import { cvByLang } from '../data/cv';
+import { getPostsByLang } from '../utils/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const profile = cvByLang[lang];
+const posts = await getPostsByLang(lang);
+const latestPosts = posts.slice(0, 6);
+
+const allTalks = (await getCollection('talks')).sort((a, b) => a.data.order - b.data.order);
+const totalSessions = allTalks.reduce((acc, item) => acc + item.data.events.length, 0);
+---
+
+<BaseLayout title={profile.name} description={t(lang, 'home.heroSubtitle')} lang={lang}>
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="badge badge-brand">{profile.badge}</span>
+        </div>
+        <p class="hero-greeting">{t(lang, 'home.greeting')}</p>
+        <h1>{t(lang, 'home.heroTitle')}</h1>
+        <p class="hero-subtitle">{t(lang, 'home.heroSubtitle')}</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={localePath(lang, '/blog/')}>
+            {t(lang, 'home.ctaBlog')}
+          </a>
+          <a class="btn btn-secondary" href={localePath(lang, '/talks/')}>
+            {t(lang, 'home.ctaTalks')}
+          </a>
+          <a class="btn btn-secondary" href={localePath(lang, '/cv/')}>
+            {t(lang, 'home.ctaCv')}
+          </a>
+        </div>
+
+        <dl class="hero-stats">
+          <div>
+            <dt>{t(lang, 'home.statsExperience')}</dt>
+            <dd>19+</dd>
+          </div>
+          <div>
+            <dt>{t(lang, 'home.statsSessions')}</dt>
+            <dd>{totalSessions}</dd>
+          </div>
+          <div>
+            <dt>{t(lang, 'home.statsArticles')}</dt>
+            <dd>{posts.length}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-portrait-card">
+        <img
+          src={profile.avatar}
+          alt={profile.name}
+          width="240"
+          height="240"
+          fetchpriority="high"
+        />
+        <div class="portrait-caption">
+          <strong>{profile.name}</strong>
+          <span>{profile.headline}</span>
+        </div>
+        <ul class="tag-list">
+          {profile.specialties.map((sp) => <li class="badge">{sp}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section container">
+    <div class="section-heading">
+      <h2>{t(lang, 'home.latestPosts')}</h2>
+      <a href={localePath(lang, '/blog/')}>{t(lang, 'home.viewAllPosts')}</a>
+    </div>
+
+    <div class="card-grid">
+      {latestPosts.map((post) => <PostCard post={post} lang={lang} />)}
+    </div>
+  </section>
+
+  <section class="home-section container">
+    <div class="section-heading">
+      <h2>{t(lang, 'home.featuredTalks')}</h2>
+      <a href={localePath(lang, '/talks/')}>{t(lang, 'home.viewAllTalks')}</a>
+    </div>
+
+    <div class="talks-preview-grid">
+      {
+        allTalks.map((talk) => (
+          <article class="card">
+            <header class="talk-preview-head">
+              <div class="talk-badges">
+                <span class:list={['badge', talk.data.type === 'workshop' ? 'badge-teal' : 'badge-brand']}>
+                  {talk.data.type === 'workshop' ? t(lang, 'talks.typeWorkshop') : t(lang, 'talks.typeTalk')}
+                </span>
+                <span class="badge">
+                  {talk.data.events.length === 1
+                    ? t(lang, 'talks.editionSingle')
+                    : t(lang, 'talks.editionsCount', { count: talk.data.events.length })}
+                </span>
+              </div>
+              <h3>
+                <a class="card-link" href={`${localePath(lang, '/talks/')}#${talk.data.id}`}>
+                  {talk.data.title[lang]}
+                </a>
+              </h3>
+            </header>
+            <p class="snippet">{talk.data.summary[lang]}</p>
+            <footer>
+              <ul class="tag-list">
+                {talk.data.events.slice(0, 2).map((ev) => (
+                  <li class="badge">📍 {ev.name}</li>
+                ))}
+                {talk.data.events.length > 2 && (
+                  <li class="badge">+{talk.data.events.length - 2}</li>
+                )}
+              </ul>
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background:
+      radial-gradient(circle at 12% 15%, var(--brand-soft), transparent 42%),
+      radial-gradient(circle at 88% 25%, var(--accent-teal-soft), transparent 38%);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hero-eyebrow {
+    margin-block-end: 0.85rem;
+  }
+
+  .hero-greeting {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--brand);
+    font-weight: 600;
+    margin-block-end: 0.45rem;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+    margin-block-end: 1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.08rem;
+    color: var(--text-secondary);
+    max-inline-size: 60ch;
+    margin-block-end: 1.65rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-end: 2rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem 2.5rem;
+    margin: 0;
+    padding-block-start: 1.35rem;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .hero-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.1rem;
+  }
+
+  .hero-stats dt {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .hero-stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .hero-portrait-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .hero-portrait-card img {
+    inline-size: 156px;
+    block-size: 156px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--brand-soft);
+  }
+
+  .portrait-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .portrait-caption span {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .hero-portrait-card .tag-list {
+    justify-content: center;
+  }
+
+  .home-section {
+    padding-block-start: 3.25rem;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-end: 1.4rem;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+    margin: 0;
+  }
+
+  .section-heading a {
+    font-weight: 600;
+    font-size: 0.94rem;
+    text-decoration: none;
+  }
+
+  .talks-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: 1.35rem;
+  }
+
+  .talk-preview-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .talk-preview-head h3 {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  .talk-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+</style>

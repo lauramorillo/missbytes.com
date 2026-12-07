@@ -1,0 +1,506 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, type Lang } from '../i18n/ui';
+import { cvByLang } from '../data/cv';
+import { formatDate } from '../utils/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const talks = (await getCollection('talks')).sort((a, b) => a.data.order - b.data.order);
+const communities = cvByLang[lang].communities;
+
+const timeline = talks
+  .flatMap((talk) =>
+    talk.data.events.map((ev) => ({
+      talkId: talk.data.id,
+      talkTitle: talk.data.title[lang],
+      talkType: talk.data.type,
+      canonicalSlides: ev.slidesUrl ?? talk.data.slidesWebUrl ?? talk.data.slidesPdfUrl,
+      canonicalVideo: ev.videoUrl ?? talk.data.videoUrl,
+      repoUrl: talk.data.repoUrl,
+      ...ev,
+    }))
+  )
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf());
+---
+
+<BaseLayout title={t(lang, 'talks.title')} description={t(lang, 'talks.subtitle')} lang={lang}>
+  <div class="container">
+    <header class="page-hero">
+      <h1>{t(lang, 'talks.title')}</h1>
+      <p class="lead">{t(lang, 'talks.subtitle')}</p>
+
+      <div class="view-tabs" role="tablist" aria-label={t(lang, 'talks.title')}>
+        <button
+          class="tab-btn active"
+          type="button"
+          role="tab"
+          id="tab-btn-catalog"
+          aria-selected="true"
+          aria-controls="panel-catalog"
+        >
+          🎤 {t(lang, 'talks.tabCatalog')} ({talks.length})
+        </button>
+        <button
+          class="tab-btn"
+          type="button"
+          role="tab"
+          id="tab-btn-timeline"
+          aria-selected="false"
+          aria-controls="panel-timeline"
+        >
+          🗓️ {t(lang, 'talks.tabTimeline')} ({timeline.length})
+        </button>
+        <button
+          class="tab-btn"
+          type="button"
+          role="tab"
+          id="tab-btn-community"
+          aria-selected="false"
+          aria-controls="panel-community"
+        >
+          🤝 {t(lang, 'talks.tabCommunity')} ({communities.length})
+        </button>
+      </div>
+    </header>
+
+    <!-- Panel 1: Grouped Talks & Workshops Catalog -->
+    <section id="panel-catalog" role="tabpanel" aria-labelledby="tab-btn-catalog">
+      <div class="talks-stack">
+        {
+          talks.map((talk) => {
+            const sortedEvents = [...talk.data.events].sort(
+              (a, b) => b.date.valueOf() - a.date.valueOf()
+            );
+            return (
+              <article class="card talk-card" id={talk.data.id}>
+                <header class="talk-header">
+                  <div class="talk-meta-badges">
+                    <span
+                      class:list={[
+                        'badge',
+                        talk.data.type === 'workshop' ? 'badge-teal' : 'badge-brand',
+                      ]}
+                    >
+                      {talk.data.type === 'workshop'
+                        ? t(lang, 'talks.typeWorkshop')
+                        : t(lang, 'talks.typeTalk')}
+                    </span>
+                    <span class="badge">
+                      {sortedEvents.length === 1
+                        ? t(lang, 'talks.editionSingle')
+                        : t(lang, 'talks.editionsCount', { count: sortedEvents.length })}
+                    </span>
+                    {talk.data.languages.map((l) => (
+                      <span class="badge">{l.toUpperCase()}</span>
+                    ))}
+                  </div>
+                  <h2>{talk.data.title[lang]}</h2>
+                </header>
+
+                <div class="talk-body">
+                  <p class="talk-summary">{talk.data.summary[lang]}</p>
+
+                  <ul class="tag-list">
+                    {talk.data.tags.map((tag) => (
+                      <li class="badge">#{tag}</li>
+                    ))}
+                  </ul>
+
+                  <div class="resource-actions">
+                    {talk.data.slidesWebUrl && (
+                      <a
+                        class="btn btn-primary btn-sm"
+                        href={talk.data.slidesWebUrl}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        🖥️ {t(lang, 'talks.slidesFirebase')}
+                      </a>
+                    )}
+                    {talk.data.slidesPdfUrl && (
+                      <a
+                        class="btn btn-secondary btn-sm"
+                        href={talk.data.slidesPdfUrl}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        📄 {t(lang, 'talks.slidesPdf')}
+                      </a>
+                    )}
+                    {talk.data.slidesPptxUrl && (
+                      <a
+                        class="btn btn-secondary btn-sm"
+                        href={talk.data.slidesPptxUrl}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        📊 {t(lang, 'talks.slidesPptx')}
+                      </a>
+                    )}
+                    {talk.data.videoUrl && (
+                      <a
+                        class="btn btn-secondary btn-sm"
+                        href={talk.data.videoUrl}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        ▶️ {t(lang, 'talks.watchVideo')}
+                      </a>
+                    )}
+                    {talk.data.repoUrl && (
+                      <a
+                        class="btn btn-secondary btn-sm"
+                        href={talk.data.repoUrl}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        💻 {t(lang, 'talks.workshopRepo')}
+                      </a>
+                    )}
+                  </div>
+
+                  <div class="editions-box">
+                    <h3 class="editions-title">
+                      {t(lang, 'talks.whereDelivered')} ({sortedEvents.length})
+                    </h3>
+                    <ul class="editions-list">
+                      {sortedEvents.map((ev) => (
+                        <li class="edition-row">
+                          <span class="edition-date">{formatDate(ev.date, lang)}</span>
+                          <strong class="edition-name">{ev.name}</strong>
+                          <span class="edition-loc">📍 {ev.location}</span>
+                          <span class="badge">{ev.lang.toUpperCase()}</span>
+                          {ev.upcoming && (
+                            <span class="badge badge-amber">{t(lang, 'talks.upcoming')}</span>
+                          )}
+                          <span class="edition-links">
+                            {ev.slidesUrl && (
+                              <a href={ev.slidesUrl} target="_blank" rel="noopener">
+                                {t(lang, 'talks.editionSlides')} ↗
+                              </a>
+                            )}
+                            {ev.videoUrl && (
+                              <a href={ev.videoUrl} target="_blank" rel="noopener">
+                                {t(lang, 'talks.editionVideo')} ↗
+                              </a>
+                            )}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <p class="edit-hint">{t(lang, 'talks.editHint')}</p>
+    </section>
+
+    <!-- Panel 2: Chronological Event Timeline -->
+    <section id="panel-timeline" role="tabpanel" aria-labelledby="tab-btn-timeline" hidden>
+      <ol class="timeline-list">
+        {
+          timeline.map((ev) => (
+            <li class="card timeline-item">
+              <div class="timeline-top">
+                <time class="timeline-date" datetime={ev.date.toISOString()}>
+                  {formatDate(ev.date, lang)}
+                </time>
+                <span class="badge">{ev.location}</span>
+                <span
+                  class:list={[
+                    'badge',
+                    ev.talkType === 'workshop' ? 'badge-teal' : 'badge-brand',
+                  ]}
+                >
+                  {ev.talkType === 'workshop'
+                    ? t(lang, 'talks.typeWorkshop')
+                    : t(lang, 'talks.typeTalk')}
+                </span>
+                <span class="badge">{ev.lang.toUpperCase()}</span>
+              </div>
+              <h3>{ev.name}</h3>
+              <p class="timeline-talk-ref">{ev.talkTitle}</p>
+              <div class="timeline-actions">
+                {ev.canonicalSlides && (
+                  <a href={ev.canonicalSlides} target="_blank" rel="noopener">
+                    {t(lang, 'talks.editionSlides')} ↗
+                  </a>
+                )}
+                {ev.canonicalVideo && (
+                  <a href={ev.canonicalVideo} target="_blank" rel="noopener">
+                    {t(lang, 'talks.editionVideo')} ↗
+                  </a>
+                )}
+                {ev.repoUrl && (
+                  <a href={ev.repoUrl} target="_blank" rel="noopener">
+                    GitHub ↗
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Panel 3: Community Contributions -->
+    <section id="panel-community" role="tabpanel" aria-labelledby="tab-btn-community" hidden>
+      <p class="community-intro">{cvByLang[lang].communitiesIntro}</p>
+      <div class="card-grid">
+        {
+          communities.map((comm) => (
+            <article class="card">
+              <header>
+                <span class="badge badge-brand">{comm.role}</span>
+                <h3 style="margin-block-start: 0.55rem;">
+                  {comm.url ? (
+                    <a href={comm.url} target="_blank" rel="noopener">
+                      {comm.name} ↗
+                    </a>
+                  ) : (
+                    comm.name
+                  )}
+                </h3>
+              </header>
+              <p style="margin: 0; color: var(--text-secondary);">{comm.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  const panels = document.querySelectorAll<HTMLElement>('[role="tabpanel"]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.getAttribute('aria-controls');
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.classList.toggle('active', selected);
+        t.setAttribute('aria-selected', String(selected));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== targetId;
+      });
+    });
+  });
+</script>
+
+<style>
+  .view-tabs {
+    margin-block-start: 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .tab-btn {
+    padding: 0.55rem 1.05rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .tab-btn.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .tab-btn.active {
+    color: #090d16;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .tab-btn.active {
+      color: #090d16;
+    }
+  }
+
+  .talks-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .talk-card {
+    padding: 1.65rem;
+  }
+
+  .talk-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .talk-header h2 {
+    font-size: 1.4rem;
+    margin: 0;
+  }
+
+  .talk-meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .talk-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .talk-summary {
+    margin: 0;
+    color: var(--text-secondary);
+    max-inline-size: 74ch;
+  }
+
+  .resource-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .btn-sm {
+    padding: 0.48rem 0.95rem;
+    font-size: 0.86rem;
+  }
+
+  .editions-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.15rem;
+  }
+
+  .editions-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-block-end: 0.75rem;
+  }
+
+  .editions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .edition-row {
+    display: flex;
+    align-items: safe center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.9rem;
+    font-size: 0.92rem;
+    padding-block: 0.35rem;
+    border-block-end: 1px dashed var(--border-subtle);
+  }
+
+  .edition-row:last-child {
+    border-block-end: none;
+    padding-block-end: 0;
+  }
+
+  .edition-date {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    min-inline-size: 7.5rem;
+  }
+
+  .edition-loc {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+  }
+
+  .edition-links {
+    margin-inline-start: auto;
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .edit-hint {
+    margin-block-start: 1.5rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .timeline-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 1.15rem;
+  }
+
+  .timeline-top {
+    display: flex;
+    align-items: safe center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .timeline-date {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--brand);
+    font-weight: 600;
+  }
+
+  .timeline-item h3 {
+    font-size: 1.12rem;
+    margin: 0;
+  }
+
+  .timeline-talk-ref {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .timeline-actions {
+    display: flex;
+    gap: 0.85rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-block-start: auto;
+  }
+
+  .community-intro {
+    max-inline-size: 68ch;
+    color: var(--text-secondary);
+    font-size: 1.04rem;
+    margin-block-end: 1.5rem;
+  }
+</style>

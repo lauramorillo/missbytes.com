@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from './PostCard.astro';
+import { t, type Lang } from '../i18n/ui';
+import { getPostsByLang } from '../utils/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const posts = await getPostsByLang(lang);
+
+// Collect top tags by frequency
+const tagCounts = new Map<string, number>();
+for (const p of posts) {
+  for (const raw of p.data.tags) {
+    const k = raw.toLowerCase();
+    tagCounts.set(k, (tagCounts.get(k) ?? 0) + 1);
+  }
+}
+const topTags = [...tagCounts.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 10)
+  .map(([tag]) => tag);
+---
+
+<BaseLayout title={t(lang, 'blog.title')} description={t(lang, 'blog.subtitle')} lang={lang}>
+  <div class="container">
+    <header class="page-hero">
+      <h1>{t(lang, 'blog.title')}</h1>
+      <p class="lead">{t(lang, 'blog.subtitle')}</p>
+
+      <div class="filter-bar" role="toolbar" aria-label="Filter articles by topic">
+        <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">
+          {t(lang, 'blog.filterAll')} ({posts.length})
+        </button>
+        {
+          topTags.map((tag) => (
+            <button class="filter-pill" type="button" data-filter={tag} aria-pressed="false">
+              #{tag}
+            </button>
+          ))
+        }
+      </div>
+    </header>
+
+    <div class="card-grid" id="blog-grid">
+      {posts.map((post) => <PostCard post={post} lang={lang} />)}
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-pill');
+  const cards = document.querySelectorAll<HTMLElement>('#blog-grid .post-card');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.filter ?? 'all';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+
+      cards.forEach((card) => {
+        const tags = (card.dataset.tags ?? '').split(',');
+        const show = selected === 'all' || tags.includes(selected);
+        card.hidden = !show;
+      });
+    });
+  });
+</script>
+
+<style>
+  .filter-bar {
+    margin-block-start: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: 0.5rem;
+  }
+
+  .filter-pill {
+    padding: 0.42rem 0.88rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .filter-pill.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .filter-pill.active {
+    color: #090d16;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .filter-pill.active {
+      color: #090d16;
+    }
+  }
+</style>

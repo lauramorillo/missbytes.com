@@ -1,0 +1,6 @@
+# Optional redirects (supported automatically on Cloudflare Pages / Netlify)
+/sobre-mi            /cv/                301
+/es                  /                   301
+/es/*                /:splat             301
+https://blog.missbytes.com/*  https://missbytes.com/blog/:splat  301
+http://blog.missbytes.com/*   https://missbytes.com/blog/:splat  301
