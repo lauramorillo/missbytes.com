@@ -14,6 +14,13 @@ const { lang } = Astro.props;
 const talks = (await getCollection('talks')).sort((a, b) => a.data.order - b.data.order);
 const communities = cvByLang[lang].communities;
 
+const talkSessionsCount = talks
+  .filter((item) => item.data.type === 'talk')
+  .reduce((acc, item) => acc + item.data.events.length, 0);
+const workshopSessionsCount = talks
+  .filter((item) => item.data.type === 'workshop')
+  .reduce((acc, item) => acc + item.data.events.length, 0);
+
 const timeline = talks
   .flatMap((talk) =>
     talk.data.events.map((ev) => ({
@@ -47,15 +54,15 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
 
       <div class="gde-metrics-grid">
         <div class="card metric-tile">
-          <span class="metric-num text-aurora">53</span>
+          <span class="metric-num text-aurora">{talkSessionsCount}</span>
           <span class="metric-lbl">{t(lang, 'talks.statTalks')}</span>
         </div>
         <div class="card metric-tile">
-          <span class="metric-num text-aurora">25</span>
+          <span class="metric-num text-aurora">{workshopSessionsCount}</span>
           <span class="metric-lbl">{t(lang, 'talks.statWorkshops')}</span>
         </div>
         <div class="card metric-tile">
-          <span class="metric-num text-aurora">5.8k+</span>
+          <span class="metric-num text-aurora">5.5k+</span>
           <span class="metric-lbl">{t(lang, 'talks.statAttendees')}</span>
         </div>
         <div class="card metric-tile">
@@ -83,7 +90,7 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
           aria-selected="false"
           aria-controls="panel-timeline"
         >
-          🗓️ {t(lang, 'talks.tabTimeline')} (78)
+          🗓️ {t(lang, 'talks.tabTimeline')} ({timeline.length})
         </button>
         <button
           class="tab-btn"
@@ -373,14 +380,18 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
                   <span class="badge">{item.date.slice(0, 4)}</span>
                 </div>
                 <h3>
-                  <a class="card-link" href={item.url} target="_blank" rel="noopener">
-                    {item.title[lang]}
-                  </a>
+                  {item.url ? (
+                    <a class="card-link" href={item.url} target="_blank" rel="noopener">
+                      {item.title[lang]}
+                    </a>
+                  ) : (
+                    item.title[lang]
+                  )}
                 </h3>
               </header>
               <footer>
                 <span class="media-event">{item.event}</span>
-                <span class="media-arrow" aria-hidden="true">↗</span>
+                {item.url && <span class="media-arrow" aria-hidden="true">↗</span>}
               </footer>
             </article>
           ))

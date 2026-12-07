@@ -7,9 +7,9 @@ title:
   es: "Insert Coin, Play Google Cloud"
   en: "Insert Coin, Play Google Cloud"
 summary:
-  es: "¿Qué ocurre detrás de un videojuego online masivo o de millones de personas cazando criaturas virtuales por la calle? Exploramos cómo grandes títulos del gaming aprovechan Google Cloud para levantar salas al instante, tomar decisiones en tiempo real y sobrevivir a los mayores lanzamientos de la historia."
-  en: "What happens behind a massive online game or millions of players hunting virtual creatures in the streets? We break down how iconic gaming titles leverage Google Cloud to spin up lobbies instantly, make real-time decisions, and survive the biggest game launches in history."
-tags: ["Google Cloud", "Gaming", "Scalability", "Kubernetes", "Real-Time"]
+  es: "¿Qué ocurre detrás de un videojuego online masivo o de millones de personas cazando criaturas virtuales por la calle? Exploramos cómo grandes títulos del gaming aprovechan la infraestructura de Google Cloud para levantar salas al instante, escalar a millones de jugadores concurrentes y sobrevivir a los mayores lanzamientos de la historia."
+  en: "What goes on behind an online multiplayer game or millions of players hunting virtual creatures in the streets? We break down the massive infrastructure on Google Cloud that spins up game lobbies instantly, makes real-time decisions, and survives the biggest game launches in history."
+tags: ["Google Cloud", "Cloud Architecture", "Scalability", "Gaming", "Kubernetes"]
 languages: ["es", "en"]
 videoUrl: "https://www.youtube.com/watch?v=k0vOTmhI9xM&t=23s"
 events:

@@ -3,7 +3,7 @@ export interface MediaAppearance {
   event: string;
   date: string;
   kind: 'panel' | 'podcast' | 'interview';
-  url: string;
+  url?: string;
   youtubeId?: string;
 }
 
@@ -21,8 +21,8 @@ export const mediaAppearances: MediaAppearance[] = [
   },
   {
     title: {
-      es: 'Mesa Redonda sobre Inteligencia Artificial en el Escenario Pro',
-      en: 'Artificial Intelligence Expert Panel on the Pro Stage',
+      es: 'Mesa Redonda en el Escenario Pro · Gran Canaria Experience',
+      en: 'Expert Panel on the Pro Stage · Gran Canaria Experience',
     },
     event: 'Gran Canaria Experience 2026',
     date: '2026-09-14',
@@ -54,8 +54,8 @@ export const mediaAppearances: MediaAppearance[] = [
   },
   {
     title: {
-      es: '#LivewithAI: Uso profesional y personal de herramientas de IA',
-      en: '#LivewithAI: Practical AI Tools in Engineering & Daily Life',
+      es: 'GDG Spain Streaming: Entrevista sobre herramientas en el día a día',
+      en: 'GDG Spain Live Stream: Developer Tooling in Engineering & Daily Work',
     },
     event: 'GDG Spain Live Stream',
     date: '2025-09-29',
@@ -75,13 +75,12 @@ export const mediaAppearances: MediaAppearance[] = [
   },
   {
     title: {
-      es: 'Mesa redonda sobre sesgos de género en Inteligencia Artificial',
-      en: 'Roundtable on Gender & Algorithmic Bias in Artificial Intelligence',
+      es: 'Mesa redonda sobre sesgos de género en tecnología e IA',
+      en: 'Roundtable on Gender Bias in Technology & AI',
     },
     event: 'DevFest Tenerife 2022 · La Laguna',
     date: '2022-11-03',
     kind: 'panel',
-    url: 'https://gdg.community.dev/events/details/google-gdg-tenerife-presents-devfest22-ii-jornadas-de-computacion-en-la-nube-e-inteligencia-artificial/',
   },
   {
     title: {
@@ -113,7 +112,7 @@ export const mediaAppearances: MediaAppearance[] = [
     event: 'Tech&Ladies Podcast',
     date: '2020-12-15',
     kind: 'podcast',
-    url: 'https://anchor.fm/techladies/episodes/TechAndLadies---Podcast-01x01---Programas-de-excelencia-tcnica-enne2k/a-a44hgqb',
+    url: 'https://creators.spotify.com/pod/profile/techladies/episodes/TechAndLadies---Podcast-01x01---Programas-de-excelencia-tcnica-enne2k/a-a44hgqb',
   },
   {
     title: {
@@ -125,6 +124,17 @@ export const mediaAppearances: MediaAppearance[] = [
     kind: 'podcast',
     url: 'https://www.youtube.com/watch?v=N5Sfs0wZ5h4&t=8s',
     youtubeId: 'N5Sfs0wZ5h4',
+  },
+  {
+    title: {
+      es: 'Entrevista como ponente en Commit Conf',
+      en: 'Commit Conf Speaker Interview',
+    },
+    event: 'Commit Conf',
+    date: '2020-04-28',
+    kind: 'interview',
+    url: 'https://www.youtube.com/watch?v=9NjJ736fdsE',
+    youtubeId: '9NjJ736fdsE',
   },
   {
     title: {

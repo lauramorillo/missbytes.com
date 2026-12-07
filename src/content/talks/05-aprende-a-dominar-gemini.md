@@ -5,12 +5,12 @@ featured: false
 order: 5
 title:
   es: "Aprende a dominar Gemini"
-  en: "Mastering Gemini & Prompt Engineering"
+  en: "Learn to Master Gemini"
 summary:
-  es: "Guía práctica por el ecosistema de herramientas de IA generativa de Google para distintos perfiles técnicos, profundizando en prompt engineering, parámetros clave, estructuración de respuestas y buenas prácticas aplicables desde el primer minuto."
-  en: "Practical tour of Google's generative AI tooling ecosystem across developer profiles, diving into prompt engineering patterns, key model parameters, structured outputs, and production best practices."
-tags: ["Gemini", "Generative AI", "Prompt Engineering", "Vertex AI"]
-languages: ["es", "en"]
+  es: "Recorrido práctico por el ecosistema de herramientas de Google para desarrolladores a la hora de integrar modelos de lenguaje, configuraciones clave y buenas prácticas desde el primer momento."
+  en: "Practical tour of Google's developer ecosystem for integrating language models into applications, key parameters, and actionable engineering best practices."
+tags: ["Google Cloud", "Gemini", "Developer Tools"]
+languages: ["es"]
 videoUrl: "https://www.youtube.com/watch?v=TSgVGqB3JT8"
 events:
   - name: "DevFest Toledo 2025"
@@ -31,20 +31,20 @@ events:
     location: "Ourense, ES"
     lang: "es"
     attendees: 70
-    eventUrl: "https://gdg.community.dev/events/details/google-gdg-ourense-presents-google-devfest-2025/cohost-gdg-ourense"
+    eventUrl: "https://gdg.community.dev/events/details/google-gdg-ourense-presents-google-devfest-2025/cohost-gdg-ourense/"
   - name: "DevFest Girona 2025"
     date: 2025-11-15
     location: "Girona, ES"
     lang: "es"
     attendees: 60
-    eventUrl: "https://gdg.community.dev/events/details/google-gdg-girona-presents-devfest-girona-2025/cohost-gdg-girona"
+    eventUrl: "https://gdg.community.dev/events/details/google-gdg-girona-presents-devfest-girona-2025/cohost-gdg-girona/"
   - name: "Build with AI Zaragoza"
     date: 2025-07-10
     location: "Zaragoza, ES"
     lang: "es"
     attendees: 18
     eventUrl: "https://gdg.community.dev/events/details/google-gdg-zaragoza-presents-build-with-ai/"
-  - name: "Build with AI Madrid · GDG & WTM"
+  - name: "Build with AI Madrid · GDG & WTM Madrid"
     date: 2025-06-10
     location: "Madrid, ES"
     lang: "es"

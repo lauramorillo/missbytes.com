@@ -18,6 +18,13 @@ const latestGridPosts = otherPosts.slice(0, 3);
 
 const allTalks = (await getCollection('talks')).sort((a, b) => a.data.order - b.data.order);
 const featuredTalks = allTalks.filter((item) => item.data.featured);
+const talkSessionsCount = allTalks
+  .filter((item) => item.data.type === 'talk')
+  .reduce((acc, item) => acc + item.data.events.length, 0);
+const workshopSessionsCount = allTalks
+  .filter((item) => item.data.type === 'workshop')
+  .reduce((acc, item) => acc + item.data.events.length, 0);
+const totalSessions = talkSessionsCount + workshopSessionsCount;
 ---
 
 <BaseLayout title={profile.name} description={t(lang, 'home.heroSubtitle')} lang={lang}>
@@ -83,13 +90,19 @@ const featuredTalks = allTalks.filter((item) => item.data.featured);
 
     <!-- 4 Bento Impact Telemetry Cards -->
     <div class="card bento-stat">
-      <span class="stat-number text-aurora">78+</span>
+      <span class="stat-number text-aurora">{totalSessions}</span>
       <span class="stat-label">{t(lang, 'home.statsSessions')}</span>
-      <span class="stat-sub">{lang === 'es' ? '53 charlas · 25 talleres' : '53 talks · 25 workshops'}</span>
+      <span class="stat-sub">
+        {
+          lang === 'es'
+            ? `${talkSessionsCount} charlas · ${workshopSessionsCount} talleres`
+            : `${talkSessionsCount} talks · ${workshopSessionsCount} workshops`
+        }
+      </span>
     </div>
 
     <div class="card bento-stat">
-      <span class="stat-number text-aurora">5.8k+</span>
+      <span class="stat-number text-aurora">5.5k+</span>
       <span class="stat-label">{t(lang, 'home.statsAttendees')}</span>
       <span class="stat-sub">🇪🇸 🇩🇪 🇬🇧 🇮🇹 🇦🇩</span>
     </div>
@@ -97,7 +110,7 @@ const featuredTalks = allTalks.filter((item) => item.data.featured);
     <div class="card bento-stat">
       <span class="stat-number text-aurora">{posts.length}</span>
       <span class="stat-label">{t(lang, 'home.statsArticles')}</span>
-      <span class="stat-sub">Cloud · Gemini · Terraform</span>
+      <span class="stat-sub">Cloud · Kubernetes · Software</span>
     </div>
 
     <div class="card bento-stat">
@@ -115,7 +128,7 @@ const featuredTalks = allTalks.filter((item) => item.data.featured);
         <h2>{t(lang, 'home.featuredTalks')}</h2>
       </div>
       <a class="section-more" href={localePath(lang, '/talks/')}>
-        {t(lang, 'home.viewAllTalks')} →
+        {t(lang, 'home.viewAllTalks', { count: totalSessions })} →
       </a>
     </div>
 
