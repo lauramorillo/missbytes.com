@@ -46,7 +46,8 @@ const talks = defineCollection({
         date: z.coerce.date(),
         location: z.string(),
         lang: z.enum(['es', 'en']).default('es'),
-        upcoming: z.boolean().default(false),
+        attendees: z.number().optional(),
+        eventUrl: z.string().optional(),
         slidesUrl: z.string().optional(),
         videoUrl: z.string().optional(),
       })

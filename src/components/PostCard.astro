@@ -5,21 +5,26 @@ import { getPostUrl, estimateReadingTime, formatDate, type BlogEntry } from '../
 interface Props {
   post: BlogEntry;
   lang: Lang;
+  featured?: boolean;
 }
 
-const { post, lang } = Astro.props;
+const { post, lang, featured = false } = Astro.props;
 const url = getPostUrl(post);
 const mins = estimateReadingTime(post.body);
 const dateStr = formatDate(post.data.pubDate, lang);
 ---
 
-<article class="card post-card" data-tags={post.data.tags.join(',').toLowerCase()} data-source={post.data.source}>
+<article
+  class:list={['card', 'post-card', featured && 'post-card-featured card-aurora']}
+  data-tags={post.data.tags.join(',').toLowerCase()}
+  data-source={post.data.source}
+>
   {
     post.data.heroImage && (
       <img
         src={post.data.heroImage}
         alt={post.data.title}
-        loading="lazy"
+        loading={featured ? 'eager' : 'lazy'}
         decoding="async"
       />
     )
@@ -27,14 +32,10 @@ const dateStr = formatDate(post.data.pubDate, lang);
 
   <header class="post-card-header">
     <div class="post-meta-row">
+      {featured && <span class="badge badge-brand">✨ {t(lang, 'blog.featuredLabel')}</span>}
       <time datetime={post.data.pubDate.toISOString()}>{dateStr}</time>
       <span>·</span>
       <span>{mins} {t(lang, 'blog.minRead')}</span>
-      {
-        post.data.isTranslated && (
-          <span class="badge badge-amber">{t(lang, 'blog.translatedBadge')}</span>
-        )
-      }
     </div>
     <h3>
       <a class="card-link" href={url}>{post.data.title}</a>
@@ -47,6 +48,7 @@ const dateStr = formatDate(post.data.pubDate, lang);
     <ul class="tag-list">
       {post.data.tags.slice(0, 3).map((tag) => <li class="badge">#{tag}</li>)}
     </ul>
+    <span class="read-arrow" aria-hidden="true">→</span>
   </footer>
 </article>
 
@@ -58,7 +60,7 @@ const dateStr = formatDate(post.data.pubDate, lang);
   }
 
   .post-card-header h3 {
-    font-size: 1.16rem;
+    font-size: 1.2rem;
     margin: 0;
   }
 
@@ -66,9 +68,53 @@ const dateStr = formatDate(post.data.pubDate, lang);
     display: flex;
     align-items: safe center;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    font-size: 0.8rem;
+    gap: 0.45rem;
+    font-size: 0.78rem;
     color: var(--text-muted);
     font-family: var(--font-mono);
+  }
+
+  .read-arrow {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--brand);
+    transition: transform 0.18s ease;
+  }
+
+  .post-card:has(a.card-link:hover) .read-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Wide spotlight container query layout when featured spans multiple columns */
+  .post-card-featured {
+    grid-column: 1 / -1;
+  }
+
+  @container card (inline-size > 680px) {
+    .post-card-featured:has(> img) {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      grid-template-rows: auto 1fr auto;
+      column-gap: 1.85rem;
+      row-gap: 0.75rem;
+      align-items: center;
+    }
+
+    .post-card-featured:has(> img) > img {
+      grid-column: 1;
+      grid-row: 1 / 4;
+      block-size: 100%;
+      max-block-size: 270px;
+    }
+
+    .post-card-featured:has(> img) > header,
+    .post-card-featured:has(> img) > p,
+    .post-card-featured:has(> img) > footer {
+      grid-column: 2;
+    }
+
+    .post-card-featured > header h3 {
+      font-size: 1.55rem;
+    }
   }
 </style>
