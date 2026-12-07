@@ -9,6 +9,7 @@ interface Props {
   lang: Lang;
   alternateUrl?: string;
   ogImage?: string;
+  analyticsTag?: string;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   lang,
   alternateUrl,
   ogImage = '/images/profile.jpg',
+  analyticsTag,
 } = Astro.props;
 
 const otherLang: Lang = lang === 'es' ? 'en' : 'es';
@@ -87,6 +89,21 @@ function isCurrentNav(href: string): boolean {
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Cookieless analytics (Umami Cloud + GoatCounter), restricted to production domains -->
+    <script
+      is:inline
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="52896638-fc85-425c-86b7-90be1d7c2c1a"
+      data-domains="missbytes.com,www.missbytes.com"
+      data-tag={analyticsTag}
+    ></script>
+    <script
+      is:inline
+      data-goatcounter="https://lauramorillo.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
   </head>
   <body>
     <slot name="top-progress" />
