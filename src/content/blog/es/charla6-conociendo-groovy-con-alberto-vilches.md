@@ -8,7 +8,7 @@ originalLang: "es"
 isTranslated: false
 source: "wordpress"
 originalUrl: "https://blog.missbytes.com/?p=134"
-heroImage: "/images/blog/wp/2011-03-img_20110304_164353.jpg"
+heroImage: "/images/blog/wp/2011-03-img_20110304_155522.jpg"
 tags: ["charla6", "events", "resumen"]
 ---
 
@@ -19,8 +19,6 @@ El encargado de inaugurar esa iniciativa fue [Alberto Vilches](http://twitter.co
 <!--more-->Hubo gente que siguió en directo la charla a través de una página que se habilitó a tal efecto, e incluso algunos hicieron preguntas a distancia para que David Bonilla las retransmitiera. Pero si te lo perdiste no te preocupes, puedes encontrar el vídeo [aquí](http://www.ustream.tv/recorded/13082370). Apenas le faltan cinco minutillos que se perdieron por los nervios del directo y de la primera vez.
 
 Albertó empezó a contarnos cómo era su relación con Java y cómo su paso a Groovy.
-
-![](/images/blog/wp/2011-03-img_20110304_164353.jpg)
 
 Lo que nos contó fue que de Java les gusta su sintaxis de estilo C pero sin punteros y con recolector de basura, también que es multiplataforma y ser un lenguaje orientado a objetos. Para desarrollo de aplicaciones web en Java se tienen Servlets, JSP, JDBC... y muchas otras herramientas que hacen que sea un lenguaje bueno para la web. Además, más adelante empezaron a aparecer muchos patrones y muchas cosas en J2EE que hacían la vida más fácil, pero que a veces ofrecían soluciones a problemas que no tenían, introduciendo complejidad y se dependía demasiado del IDE que se utilizara para desarrollar. Para esos temas el OpenSource aportó muchas soluciones (Maven, Ant, Hibernate, Struts, Spring) pero el desarrollo seguía sin ser demasiado rápido.
 
@@ -45,7 +43,5 @@ A mí me pareció una charla estupenda y de la que pude sacar algunos puntos en 
 Es de agradecer que se hagan cosas de este estilo y también el estupendo catering que tuvimos gracias a SixServix y que nos sirvió de comida y de merienda post-charla. Espero poder asistir a otras, ¡aunque intentaré no acaparar siempre una plaza para mí!
 
 ![](/images/blog/wp/2011-03-img_20110304_155522.jpg)
-
-![](/images/blog/wp/2011-03-img_20110304_155533.jpg)
 
 ![](/images/blog/wp/2011-03-img_20110304_155739.jpg)

@@ -8,7 +8,7 @@ originalLang: "es"
 isTranslated: true
 source: "wordpress"
 originalUrl: "https://blog.missbytes.com/?p=134"
-heroImage: "/images/blog/wp/2011-03-img_20110304_164353.jpg"
+heroImage: "/images/blog/wp/2011-03-img_20110304_155522.jpg"
 tags: ["charla6", "events", "resumen"]
 ---
 
@@ -19,8 +19,6 @@ The person tasked with kicking off this initiative was [Alberto Vilches](http://
 <!--more-->Some people tuned in live through a dedicated streaming page set up for the occasion, and a few even sent in remote questions for David Bonilla to relay. If you missed it, don't worry—you can watch the recording [here](http://www.ustream.tv/recorded/13082370). Only the first five minutes or so are missing, lost to first-time live-broadcast jitters.
 
 Alberto began by telling us about his background with Java and how he made the leap to Groovy.
-
-![](/images/blog/wp/2011-03-img_20110304_164353.jpg)
 
 He talked about what people like about Java: its C-style syntax without pointers and with garbage collection, plus being cross-platform and object-oriented. For Java web development, you have Servlets, JSP, JDBC... and plenty of other tools that make it a solid language for the web. Later on, lots of patterns and J2EE frameworks emerged to make life easier, though at times they offered solutions to problems people didn't actually have—introducing extra complexity and heavy reliance on whichever IDE you used. Open source stepped in with plenty of answers for those pain points (Maven, Ant, Hibernate, Struts, Spring), yet development still wasn't particularly fast.
 
@@ -45,7 +43,5 @@ I thought it was a terrific talk and walked away with several clear takeaways th
 Huge kudos to SixServix for organizing events like this—and for the fantastic catering that served as both lunch and an afternoon spread after the talk. I hope I get the chance to attend future sessions, though I'll try not to hog a spot every single time!
 
 ![](/images/blog/wp/2011-03-img_20110304_155522.jpg)
-
-![](/images/blog/wp/2011-03-img_20110304_155533.jpg)
 
 ![](/images/blog/wp/2011-03-img_20110304_155739.jpg)
