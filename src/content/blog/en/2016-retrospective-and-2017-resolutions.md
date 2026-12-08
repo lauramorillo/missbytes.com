@@ -8,6 +8,7 @@ originalLang: "en"
 isTranslated: false
 source: "wordpress"
 originalUrl: "https://blog.missbytes.com/?p=425"
+heroImage: "/images/blog/wp/IMG_20160304_155559.jpg"
 tags: ["reflections"]
 ---
 
@@ -21,26 +22,16 @@ Because of that process I also considered a bit my 'personal brand'. I decided 
 
 For 2016 I had resolved that I wanted to colaborate more to fix the lack of women in tech. So I organised with other girls the first Women Techmakers event in Madrid where we managed to get 135 attendees, a 70% of women and 14 women speakers talking us about technology at different levels.
 
-<!-- Imagen original pendiente de recuperar del servidor antiguo (502): http://blog.missbytes.com/wp-content/uploads/2017/01/IMG_20160304_155559-3-300x225.jpg -> /images/blog/wp/IMG_20160304_155559-3-300x225.jpg -->
-
+![WTM Madrid 2016](/images/blog/wp/IMG_20160304_155559.jpg)
 *WTM Madrid 2016*
 
 To provide more visibility to women in tech I also decided that I wanted to be an example by being the first one trying to talk at more tech talks. The result I think that is pretty nice: I have talked in 10 events (T3chfest, WTM Madrid, WTM Cáceres, WTM Logroño, WTM Porto, Spanish GDG Summit, Software Craftmanship Barcelona, Codemotion, Devfest Asturias, Mujeres@Innovación), in 7 of them I talked about something technical (Rails, TDD, hexagonal architecture, Kubernetes and testing good practices) and in the remaining 3 I talked about the need of more women as role models in tech, Women Techmakers and also about my experience working at startups.
 
-<!-- Imagen original pendiente de recuperar del servidor antiguo (502): http://blog.missbytes.com/wp-content/uploads/2017/01/testing_android-300x300.jpg -> /images/blog/wp/testing_android-300x300.jpg -->
-
-*Android Testing in depth at Codemotion with Selene Pinillos*
-
-<!-- Imagen original pendiente de recuperar del servidor antiguo (502): http://blog.missbytes.com/wp-content/uploads/2017/01/devfest_asturias-300x225.jpg -> /images/blog/wp/devfest_asturias-300x225.jpg -->
-
-*At Devfest Asturias with Antonio De La Torre*
-
 Also throughout the year I have been helping to organise monthly meetings with GDG Madrid.
 
-In may, as I already [told](http://blog.missbytes.com/en/2016/05/19/google-io-day-1/), I repeated my experience at Google I/O. Nevertheless, this year I didn't enjoy it as much as the previous year partially because personally I was feeling a bit despondent due to the bas situation at Cabify and partially because of how they decided to organise. But I could still enjoy a few things, like the party that Uber had and where I went with my friends from GDG Porto and GDG Lleida.
+In may, as I already [told](/en/blog/google-io-day-1/), I repeated my experience at Google I/O. Nevertheless, this year I didn't enjoy it as much as the previous year partially because personally I was feeling a bit despondent due to the bas situation at Cabify and partially because of how they decided to organise. But I could still enjoy a few things, like the party that Uber had and where I went with my friends from GDG Porto and GDG Lleida.
 
-<!-- Imagen original pendiente de recuperar del servidor antiguo (502): http://blog.missbytes.com/wp-content/uploads/2017/01/IMG_20160520_185954-225x300.jpg -> /images/blog/wp/IMG_20160520_185954-225x300.jpg -->
-
+![Uber's party at San Francisco](/images/blog/wp/IMG_20160520_185954.jpg)
 *Uber's party at San Francisco*
 
 **2017 Resolutions:**

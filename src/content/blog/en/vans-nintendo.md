@@ -8,13 +8,13 @@ originalLang: "en"
 isTranslated: false
 source: "wordpress"
 originalUrl: "https://blog.missbytes.com/?p=381"
+heroImage: "/images/blog/wp/IMG_20120219_011608.jpg"
 tags: ["reflections"]
 ---
 
 It is a fact that in my family all the genes regarding fashion have ended in my sister [Carmen](https://labrujacontacondeaguja.com/), that's why I always take the opportunity to go shopping with her when she comes to Madrid to visit me or sometimes I use her as a personal shopper through Whatsapp when I wonder if a dress suits me or not.
 
-<!-- Imagen original pendiente de recuperar del servidor antiguo (502): http://blog.missbytes.com/wp-content/uploads/2016/06/IMG_20120219_011608-300x300.jpg -> /images/blog/wp/IMG_20120219_011608-300x300.jpg -->
-
+![Carmen and me with the Angry Nerds t-shirt](/images/blog/wp/IMG_20120219_011608.jpg)
 *Carmen and me with the Angry Nerds t-shirt*
 
 Nevertheless, I cannot avoid liking to get dress up and providing to my looks a personal touch. Often, that touch is reflected with some geek accessories like earrings printed with a 3D print, Angry Brids badges, Minion t-shirts or even [Angry Nerds](https://www.atlassian.com/angrynerds) t-shirts.

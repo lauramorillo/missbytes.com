@@ -17,8 +17,4 @@ Yo conocía este programa desde hace unos años por mi amigo y antiguo compañer
 
 Tengo claro que lo mío con Kubernetes fue amor a primera vista porque desde que lo probé supe que era una herramienta que quería conocer más y compartir. Eso me llevó el año pasado a dar diez charlas y talleres relacionados con Kubernetes y microservicios (además de otras cuantas relacionadas con Javascript o técnicas para hablar en público). También mi trabajo en [seedtag](https://www.seedtag.com/es/) (donde por cierto, estamos contratando :p) ha hecho que profundizara en otras herramientas como Datastore, Dataproc, GCS y BigQuery...¡y todo ello ha llevado a este reconocimiento!
 
-<!-- Imagen original pendiente de recuperar del servidor antiguo (502): http://blog.missbytes.com/wp-content/uploads/2018/04/codemotion-talk-e1523656025209-300x248.jpg -> /images/blog/wp/codemotion-talk-e1523656025209-300x248.jpg -->
-
-*Hablando en Codemotion de Raspberry Pi, Kubernetes y TensorFlow con Almo*
-
 Así que esta noticia me parecía una gran forma de retomar mi pobre olvidado blog, animaros a estar en continuo aprendizaje y compartir lo que aprendéis y recordaros que si en algún tema de estos os puedo ayudar o buscáis alguna ponente podéis contactarme.

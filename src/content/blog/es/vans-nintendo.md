@@ -8,13 +8,13 @@ originalLang: "es"
 isTranslated: false
 source: "wordpress"
 originalUrl: "https://blog.missbytes.com/?p=377"
+heroImage: "/images/blog/wp/IMG_20120219_011608.jpg"
 tags: ["reflections"]
 ---
 
 Está claro que en mi familia todos los genes de la moda fueron a parar a mi hermana [Carmen](https://labrujacontacondeaguja.com/), por eso aprovecho para salir de compras con ella cuando viene de visita por Madrid o a veces para utilizarla de *personal shopper* por Whatsapp cuando dudo sobre si un vestido me favorece.
 
-<!-- Imagen original pendiente de recuperar del servidor antiguo (502): http://blog.missbytes.com/wp-content/uploads/2016/06/IMG_20120219_011608-300x300.jpg -> /images/blog/wp/IMG_20120219_011608-300x300.jpg -->
-
+![Carmen y yo con la camiseta de los Angry Nerds](/images/blog/wp/IMG_20120219_011608.jpg)
 *Carmen y yo con la camiseta de los Angry Nerds*
 
 Sin embargo, una no deja de ser un poco coqueta y me gusta darle un toque personal a mis looks. A menudo ese toque se ve reflejado en algún complemento *geek* como unos pendientes creados con una impresora 3D, chapas de los Angry Birds, camisetas de los Minion o incluso de los [Angry Nerds](https://www.atlassian.com/angrynerds).

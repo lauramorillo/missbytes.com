@@ -9,7 +9,7 @@ Sitio web personal, CV interactivo, catálogo de charlas/talleres y blog técnic
   - Selector de idioma inteligente en la cabecera que cambia directamente a la traducción exacta del artículo que estás leyendo (`translationKey`).
 - **Todo el contenido migrado y traducido (56 entradas = 28 en ES + 28 en EN)**:
   - **4 artículos de Medium** + **16 imágenes descargadas en local**.
-  - **24 artículos únicos de WordPress** (36 entradas originales consolidadas + las 12 traducciones que faltaban para que todo esté en ambos idiomas) + **50 imágenes rescatadas en local**.
+  - **24 artículos únicos de WordPress** + **58 imágenes rescatadas en local**.
 - **Charlas, Talleres y Comunidad (`src/content/talks/`)**:
   - Modelo de dos niveles (**Charla/Taller → Ediciones**) ideal cuando impartes la misma charla o taller en múltiples eventos.
   - Tres vistas interactivas automáticas: **Catálogo agrupado** (con enlaces a slides en Firebase/Web, PDF, PPTX, YouTube y repositorio GitHub), **Historial cronológico de eventos** y **Comunidades**.
@@ -85,9 +85,6 @@ heroImage: "/images/blog/mi-post/portada.png"
 tags: ["google-cloud", "ai"]
 ---
 ```
-
-### 3. Nota sobre 13 imágenes antiguas de `blog.missbytes.com/wp-content/uploads/` (2016–2018)
-Durante la migración, las 50 imágenes alojadas en `files.wordpress.com` y las 16 de Medium se descargaron en local, pero `blog.missbytes.com` devolvía `502 Bad Gateway` para 13 fotos subidas entre 2016 y 2018. Se han dejado documentadas como comentario HTML (`<!-- Imagen original pendiente de recuperar... -->`) en sus respectivos posts para que no aparezcan iconos rotos; si recuperas la carpeta `wp-content/uploads/` por FTP/SSH, basta con copiar esos 13 archivos a `public/images/blog/wp/` y descomentar la etiqueta `![...](/images/blog/wp/...)`.
 
 ---
 
