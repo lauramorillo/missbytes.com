@@ -187,6 +187,10 @@ const dateStr = formatDate(post.data.pubDate, lang);
     box-shadow: var(--shadow-card);
   }
 
+  .prose :global(> p:first-child > img) {
+    margin-block-start: 0;
+  }
+
   .prose :global(img + em),
   .prose :global(p:has(> img) + p > em:only-child) {
     display: block;

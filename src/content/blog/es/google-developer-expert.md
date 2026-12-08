@@ -8,8 +8,11 @@ originalLang: "es"
 isTranslated: false
 source: "wordpress"
 originalUrl: "https://blog.missbytes.com/?p=482"
+heroImage: "/images/blog/wp/google-developer-experts-cover.png"
 tags: ["code", "events", "gde"]
 ---
+
+![Logo del programa Google Developer Experts](/images/blog/wp/google-developer-experts.png)
 
 El programa Google Developer Experts (GDE) es una iniciativa de Google para crear una red global de profesionales con gran experiencia en alguna de sus tecnologías y que tengan una gran relación con comunidades de desarrolladores y startups.
 
