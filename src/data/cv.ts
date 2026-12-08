@@ -1,11 +1,22 @@
+export interface SubRoleItem {
+  role: string;
+  period: string;
+  location?: string;
+  summary: string[];
+  highlights?: string[];
+  tags?: string[];
+}
+
 export interface ExperienceItem {
   role: string;
   company: string;
   period: string;
+  location?: string;
   current?: boolean;
   sabbatical?: boolean;
   summary: string[];
   highlights?: string[];
+  subRoles?: SubRoleItem[];
   tags: string[];
 }
 
@@ -15,6 +26,14 @@ export interface CommunityItem {
   period?: string;
   url?: string;
   description: string;
+}
+
+export interface CertificationItem {
+  name: string;
+  issuer: string;
+  period: string;
+  credentialUrl?: string;
+  note?: string;
 }
 
 export interface SkillGroup {
@@ -41,6 +60,7 @@ export interface CvData {
   experiences: ExperienceItem[];
   communitiesIntro: string;
   communities: CommunityItem[];
+  certifications: CertificationItem[];
   skillGroups: SkillGroup[];
   education: {
     degree: string;
@@ -64,21 +84,21 @@ const sharedLinks = {
 export const cvByLang: Record<'es' | 'en', CvData> = {
   es: {
     name: 'Laura Morillo-Velarde',
-    headline: 'Software & Cloud Platform Engineer · Google Developer Expert',
+    headline: 'Software & Cloud Platform Engineer · Tech Lead · Google Developer Expert',
     badge: 'Google Developer Expert · Google Cloud',
     statusPill: 'Periodo sabático · Contribuciones a la comunidad & Cloud',
-    location: 'España',
+    location: 'Zaragoza, España · Remoto',
     avatar: '/images/profile.jpg',
     bio: [
-      'Ingeniera de software y plataformas cloud desde 2007. A lo largo de casi dos décadas he diseñado, desarrollado y operado servicios backend e infraestructuras cloud a gran escala, trabajando con distintos lenguajes y arquitecturas según las necesidades de cada etapa. Tras diez años en Seedtag, desde junio de 2026 disfruto de un periodo sabático dedicado a fomentar mis contribuciones a la comunidad tecnológica, construir proyectos propios y compartir aprendizajes prácticos.',
-      'Como Google Developer Expert en Google Cloud desde 2018 he impartido más de 70 charlas y talleres prácticos ante más de 5.500 asistentes en 5 países y 25+ ciudades, además de colaborar en la organización de comunidades y mentoría para impulsar la diversidad en el sector.',
+      'Ingeniera de software y plataformas cloud desde 2007 y Google Cloud Certified Professional Cloud Architect. A lo largo de casi dos décadas he diseñado, desarrollado y operado servicios backend de alta concurrencia e infraestructuras cloud-native a gran escala, combinando la ingeniería práctica con más de cinco años de liderazgo técnico de equipos, selección y onboarding.',
+      'Tras diez años en Seedtag evolucionando desde Backend Developer hasta Tech Lead y Platform Engineer, desde junio de 2026 disfruto de un periodo sabático centrado en fomentar mis contribuciones a la comunidad tecnológica, crear proyectos propios y diseñar formación técnica práctica. Como Google Developer Expert en Google Cloud desde 2018 he impartido más de 70 charlas y talleres ante más de 5.500 asistentes en 5 países y 25+ ciudades.',
     ],
     specialtiesLabel: 'Especialidades',
     specialties: [
       'Desarrollo de Software & Backend',
       'Plataformas Cloud & Kubernetes (GKE)',
-      'Arquitecturas Serverless & Terraform',
-      'Testing, Agile & Comunidad',
+      'Liderazgo Técnico & Mentoría',
+      'Divulgación Técnica & Comunidad',
     ],
     links: sharedLinks,
     experiences: [
@@ -86,95 +106,142 @@ export const cvByLang: Record<'es' | 'en', CvData> = {
         role: 'Periodo Sabático · Contribuciones a la Comunidad & Divulgación Cloud',
         company: 'Independiente · Google Developer Expert',
         period: 'Jun 2026 – Actualidad',
+        location: 'Zaragoza, España',
         current: true,
         sabbatical: true,
         summary: [
-          'Etapa sabática tras diez años desarrollando servicios y plataformas en producción, enfocada en aportar a la comunidad tecnológica, diseñar charlas y talleres prácticos sobre Google Cloud y desarrollo de software, y experimentar con proyectos open source.',
+          'Etapa sabática tras diez años desarrollando servicios y plataformas en producción, enfocada en aportar a la comunidad tecnológica, diseñar charlas y talleres prácticos sobre Google Cloud y desarrollo de software, profundizar en ciberseguridad/DevSecOps y construir proyectos open source.',
         ],
         highlights: [
           'Ponente y formadora en conferencias y comunidades europeas (DevFest Múnich, DevFest Andorra, BiznagaFest Málaga, DevFest Madrid, Mallorca, Alicante, Burgos, Mobile World Capital Barcelona, Gran Canaria Experience…).',
-          'Diseño de talleres prácticos de despliegue cloud (de VMs a Cloud Run) y proyectos open source alrededor de Google Cloud, Terraform y DevSecOps.',
-          'Colaboración activa con comunidades GDG y Women Techmakers, mentoría y publicación de artículos técnicos.',
+          'Diseño de talleres prácticos de despliegue cloud (de VMs a Cloud Run), experiencias formativas interactivas y herramientas open source alrededor de Google Cloud, Terraform y DevSecOps.',
+          'Co-organización de GDG Zaragoza (DevFest Zaragoza), mentoría de ponentes y publicación de artículos técnicos.',
         ],
-        tags: ['Google Cloud', 'Cloud Architecture', 'Serverless', 'Terraform', 'DevSecOps', 'Community'],
+        tags: ['Google Cloud', 'Cloud Architecture', 'Serverless', 'Terraform', 'DevSecOps', 'Technical Training'],
       },
       {
-        role: 'Platform & Software Engineer',
+        role: 'Platform Engineer · Tech Lead · Backend Developer',
         company: 'Seedtag',
-        period: '2016 – Jun 2026',
+        period: 'Jun 2016 – Jun 2026 · 10 años',
+        location: 'Madrid / Zaragoza · Remoto',
         summary: [
-          'Seedtag es la empresa líder en publicidad contextual en Europa. Durante diez años formé parte del equipo de ingeniería acompañando el crecimiento de la plataforma desde microservicios core en Node.js, MongoDB y Docker hasta una infraestructura cloud-native capaz de procesar terabytes diarios de eventos.',
-          'Trabajo centrado en desarrollo backend e ingeniería de plataforma sobre Google Cloud, clústeres de Kubernetes (GKE multirregión), infraestructura como código con Terraform, observabilidad con Prometheus y automatización CI/CD.',
+          'Seedtag es la plataforma líder en publicidad contextual en Europa y Latinoamérica. Durante una década acompañé el crecimiento técnico de la compañía desde sus primeros microservicios hasta una arquitectura cloud-native capaz de procesar terabytes diarios de eventos en tiempo real.',
         ],
-        tags: ['Google Cloud', 'GKE / Kubernetes', 'Terraform', 'Node.js', 'Prometheus', 'Docker', 'MongoDB'],
+        subRoles: [
+          {
+            role: 'Platform Engineer',
+            period: 'Oct 2022 – Jun 2026 · 3 años 9 meses',
+            location: 'Zaragoza · En remoto',
+            summary: [
+              'Ingeniería de plataforma sobre Google Cloud y clústeres de Kubernetes (GKE multirregión) dando soporte a servicios críticos de baja latencia y alto volumen de tráfico.',
+              'Automatización y gobierno de infraestructura como código con Terraform, evolución de pipelines de CI/CD, observabilidad y monitorización con Prometheus, buenas prácticas de seguridad y herramientas internas para mejorar la productividad y autonomía de los equipos de desarrollo.',
+            ],
+            tags: ['Google Cloud', 'GKE / Kubernetes', 'Terraform', 'CI/CD', 'Prometheus', 'Docker'],
+          },
+          {
+            role: 'Tech Lead',
+            period: 'Oct 2017 – Oct 2022 · 5 años 1 mes',
+            location: 'Zaragoza',
+            summary: [
+              'Responsable técnica del equipo encargado del diseño, desarrollo y evolución de la Supply Side Platform (SSP) de Seedtag para conectar el inventario con múltiples fuentes de demanda programática a gran escala.',
+              'Toma de decisiones de arquitectura y desarrollo práctico con Node.js, TypeScript, MongoDB, BigQuery, Apache Spark y Scala sobre Google Kubernetes Engine.',
+            ],
+            highlights: [
+              'Acompañamiento y mentoría técnica continua a los integrantes del equipo para impulsar su crecimiento profesional y la calidad del producto.',
+              'Participación activa en los procesos de selección técnica de nuevos miembros del equipo y diseño y ejecución de su proceso de onboarding posterior.',
+            ],
+            tags: ['Tech Leadership', 'Node.js', 'TypeScript', 'BigQuery', 'Apache Spark', 'Scala', 'MongoDB', 'Hiring & Onboarding'],
+          },
+          {
+            role: 'Backend Developer',
+            period: 'Jun 2016 – Oct 2017 · 1 año 5 meses',
+            location: 'Madrid',
+            summary: [
+              'Desarrollo de servicios backend de alta concurrencia con Node.js, JavaScript, TypeScript, Scala y Apache Spark, participando en la transición desde una arquitectura monolítica hacia un ecosistema de microservicios desplegado sobre Docker y Google Kubernetes Engine (GKE).',
+            ],
+            tags: ['Node.js', 'TypeScript', 'Scala', 'Apache Spark', 'Microservices', 'GKE'],
+          },
+        ],
+        tags: ['Google Cloud', 'GKE / Kubernetes', 'Terraform', 'Node.js', 'TypeScript', 'BigQuery', 'Apache Spark', 'Scala', 'Prometheus', 'MongoDB'],
       },
       {
         role: 'Software Developer',
         company: 'Cabify',
-        period: '2015 – 2016',
+        period: 'Mar 2015 – May 2016',
+        location: 'Madrid',
         summary: [
-          'Plataforma de movilidad urbana orientada a crear una alternativa de transporte segura y eficiente en ciudades. Rol centrado principalmente en el desarrollo backend y APIs, con incursiones en el ecosistema móvil Android.',
+          'Desarrollo de servicios backend y APIs REST en una plataforma de movilidad urbana de alto crecimiento, trabajando principalmente con Ruby, Ruby on Rails, CouchDB y Backbone.js, además de colaboraciones puntuales con el ecosistema Android.',
         ],
         tags: ['Ruby', 'Ruby on Rails', 'APIs REST', 'CouchDB', 'Backbone.js', 'Android'],
       },
       {
         role: 'Ruby on Rails Developer',
         company: 'Platform161',
-        period: '2012 – 2015',
+        period: 'Nov 2012 – Mar 2015',
+        location: 'Madrid',
         summary: [
-          'Desarrollo y operación de una plataforma de publicidad programática Real-Time Bidding (RTB): aplicación Ruby on Rails orientada a clientes y equipo interno (CRM, campañas, creatividades y módulos avanzados de reporting) e implantación de integración continua con Bamboo y herramientas Atlassian.',
+          'Desarrollo y operación de una plataforma internacional de publicidad programática Real-Time Bidding (RTB): aplicación Ruby on Rails orientada a clientes y equipo interno (CRM, gestión de campañas y creatividades, y módulos avanzados de reporting), además de implantar integración continua con Bamboo y el ecosistema Atlassian (Jira, Confluence, Fisheye, Crucible).',
         ],
-        tags: ['Ruby on Rails', 'CI/CD', 'Bamboo', 'Jira', 'CRM & Reporting'],
+        tags: ['Ruby on Rails', 'RTB / AdTech', 'CI/CD', 'Bamboo', 'Atlassian Suite', 'CRM & Reporting'],
       },
       {
-        role: 'Developer',
+        role: 'Ruby on Rails Developer',
         company: 'ASPgems',
-        period: '2012',
+        period: 'Abr 2012 – Oct 2012',
+        location: 'Madrid',
         summary: [
-          'Participación en un producto interno de gestión legal y administrativa para agencias y en una solución de escritorio remoto web para el área inmobiliaria de BBVA integrando backend en Rails con frontend en ExtJS.',
+          'Desarrollo en Ruby on Rails para un producto interno de gestión legal y administrativa de agencias y para una solución web de escritorio remoto destinada al área inmobiliaria de BBVA integrando backend en Rails con frontend en ExtJS.',
         ],
         tags: ['Ruby on Rails', 'ExtJS', 'Web Apps'],
       },
       {
-        role: 'Program Analyst',
+        role: 'Program Analyst / Agile Developer',
         company: 'Wiseri',
-        period: '2011 – 2012',
+        period: 'Feb 2011 – Abr 2012',
+        location: 'Madrid',
         summary: [
-          'Desarrollo de extremo a extremo de wiseri.com, un portal de empleo basado en crowdsourcing, aplicando prácticas de eXtreme Programming (XP), TDD, programación en parejas e integración continua con Jenkins.',
+          'Desarrollo integral de wiseri.com, un portal de selección tecnológica basado en crowdsourcing, colaborando de extremo a extremo desde la definición de producto hasta la operación en producción aplicando eXtreme Programming (XP), TDD, programación en parejas e integración continua con Jenkins sobre Groovy & Grails, Spring, Hibernate y MySQL.',
         ],
-        tags: ['Groovy & Grails', 'Spring', 'Hibernate', 'MySQL', 'XP', 'TDD', 'Jenkins'],
+        tags: ['Groovy & Grails', 'Spring', 'Hibernate', 'MySQL', 'XP', 'TDD', 'Pair Programming', 'Jenkins'],
       },
       {
-        role: 'Program Analyst',
+        role: 'Program Analyst / Java Developer',
         company: 'IPSA',
-        period: '2007 – 2011',
+        period: 'Feb 2007 – Feb 2011',
+        location: 'Madrid',
         summary: [
-          'Diseño y desarrollo de aplicaciones web corporativas y gestores documentales sobre tecnologías JSE y JEE (MVC Stripes, Ajax, jQuery, GWT/SmartGWT) en Tomcat, GlassFish y Jetty.',
+          'Diseño y desarrollo de aplicaciones web corporativas, servicios web SOAP/REST (JAX-WS, JAX-RS/Jersey) y herramientas de digitalización y gestión documental para banca sobre tecnologías JSE/JEE (Stripes MVC, Ajax, GWT/SmartGWT, NetBeans RCP) en Tomcat, GlassFish y Jetty.',
         ],
         highlights: [
-          'Test-Driven Development (TDD) como técnica central de diseño y pruebas.',
-          'Pruebas unitarias y de persistencia con JUnit, DbUnit, Mockito y EasyMock.',
-          'Behaviour-Driven Development (BDD) con Cucumber y Maven, y pruebas E2E con Selenium.',
+          'Trabajo en equipo ágil con Scrum y prácticas de eXtreme Programming: Test-Driven Development (TDD) con JUnit, DbUnit, Mockito y EasyMock.',
+          'Behaviour-Driven Development (BDD) integrando Cucumber con Maven, pruebas E2E con Selenium, integración continua con Hudson y calidad de código con Sonar.',
         ],
-        tags: ['Java / JEE', 'TDD', 'BDD', 'Cucumber', 'Selenium', 'JUnit', 'Scrum'],
+        tags: ['Java / JEE', 'REST & SOAP', 'TDD', 'BDD', 'Cucumber', 'Selenium', 'Maven', 'Sonar', 'Scrum'],
       },
     ],
     communitiesIntro:
-      'Además de mi trabajo técnico, disfruto ayudando a organizar comunidades, mentorizando nuevas voces y colaborando con iniciativas centradas en dar visibilidad y reducir la brecha de mujeres en tecnología.',
+      'Además de mi trabajo de ingeniería, disfruto organizando comunidades técnicas, mentorizando nuevas voces y colaborando con iniciativas centradas en dar visibilidad y reducir la brecha de género en tecnología.',
     communities: [
       {
         name: 'Google Developer Expert (GDE) · Google Cloud',
         role: 'Cloud GDE desde 2018 · 71 charlas y talleres',
         url: 'https://developers.google.com/community/experts',
         description:
-          'Reconocida por Google en tecnologías Cloud. Más de 5.500 asistentes en conferencias, universidades y talleres prácticos sobre arquitectura cloud, Kubernetes (GKE), microservicios, serverless, observabilidad y datos en España, Alemania, Reino Unido, Italia y Andorra.',
+          'Reconocida por Google por experiencia técnica y divulgación en Google Cloud. Más de 5.500 asistentes en conferencias, universidades y talleres prácticos sobre arquitectura cloud, Kubernetes (GKE), serverless, datos y DevSecOps en España, Alemania, Reino Unido, Italia y Andorra.',
+      },
+      {
+        name: 'GDG Zaragoza',
+        role: 'Co-organizadora',
+        url: 'https://gdg.community.dev/gdg-zaragoza/',
+        description:
+          'Co-organización de encuentros técnicos locales y del festival anual DevFest Zaragoza (incluyendo iniciativas de conciliación familiar como DevFest Kids) para acercar la tecnología y crear red local en Aragón.',
       },
       {
         name: 'GDG Madrid & Women Techmakers',
         role: 'Organizadora GDG & Women Techmakers Lead',
         url: 'https://www.meetup.com/es-es/gdgmadrid/',
         description:
-          'Grupo sin ánimo de lucro para aprender y compartir experiencias sobre desarrollo y tecnologías cloud mediante actividades mensuales, DevFests y Study Jams con foco especial en la diversidad de asistentes y ponentes.',
+          'Impulso de actividades mensuales, DevFests y Study Jams sin ánimo de lucro en Madrid con foco especial en la diversidad de asistentes y ponentes técnicos.',
       },
       {
         name: 'Mentoría de Ponentes y Talento Femenino en Tech',
@@ -184,32 +251,51 @@ export const cvByLang: Record<'es' | 'en', CvData> = {
       },
       {
         name: 'AgileGirls & Tech&Ladies',
-        role: 'Fundadora de AgileGirls (2010) & Colaboradora en Tech&Ladies',
+        role: 'Fundadora de AgileGirls & Colaboradora en Tech&Ladies',
         description:
-          'Comunidades impulsadas para aumentar la presencia y visibilidad de mujeres en eventos técnicos mediante talleres prácticos (TDD, Ruby, Python, Historias de Usuario, Arduino…), encuentros y red de referentes.',
+          'Comunidades creadas para aumentar la presencia y visibilidad de mujeres en eventos técnicos mediante talleres prácticos (TDD, Ruby, Python, Historias de Usuario, Arduino…), encuentros y red de referentes.',
+      },
+    ],
+    certifications: [
+      {
+        name: 'Google Cloud Certified – Professional Cloud Architect',
+        issuer: 'Google Cloud',
+        period: 'Dic 2023 – Sep 2027',
+        credentialUrl: 'https://www.credly.com/badges/fe89dc36-3ed7-49ff-8abe-bff764f898b5',
+      },
+      {
+        name: 'Google Cybersecurity Specialization (4 módulos)',
+        issuer: 'Google · Coursera',
+        period: '2026',
+        note: 'Foundations of Cybersecurity · Manage Security Risks · Networks & Network Security · Linux & SQL',
       },
     ],
     skillGroups: [
       {
         category: 'Plataforma Cloud & Infraestructura',
-        items: ['Google Cloud (GCP)', 'Kubernetes / GKE', 'Cloud Run & Cloud Functions', 'Terraform / HCL', 'Docker', 'Prometheus & Observabilidad', 'CI/CD'],
+        items: ['Google Cloud (GCP)', 'Kubernetes / GKE', 'Cloud Run & Serverless', 'Terraform / IaC', 'Docker', 'Prometheus & Observabilidad', 'CI/CD', 'DevSecOps'],
       },
       {
         category: 'Desarrollo de Software & Backend',
-        items: ['Node.js / JavaScript / TypeScript', 'Python', 'Ruby & Ruby on Rails', 'Java', 'Microservicios & APIs REST', 'HTML5 & CSS'],
+        items: ['Node.js', 'TypeScript & JavaScript', 'Python', 'Scala', 'Ruby & Ruby on Rails', 'Java', 'Microservicios & APIs REST'],
       },
       {
-        category: 'Datos & Servicios Gestionados',
-        items: ['BigQuery', 'Firestore / Cloud Datastore', 'MongoDB', 'MySQL', 'Vertex AI & Cloud APIs'],
+        category: 'Datos & Procesamiento a Escala',
+        items: ['BigQuery', 'Apache Spark', 'MongoDB', 'Firestore / Datastore', 'SQL / AlloyDB / MySQL', 'Vertex AI & Cloud APIs'],
       },
       {
-        category: 'Calidad, Seguridad & Metodologías',
-        items: ['TDD & BDD', 'Testing Automatizado', 'DevSecOps', 'eXtreme Programming (XP)', 'Scrum & Agile'],
+        category: 'Liderazgo, Calidad & Comunidad',
+        items: ['Tech Leadership', 'Hiring & Onboarding', 'TDD & BDD', 'eXtreme Programming (XP)', 'Formación Técnica & Talleres', 'Public Speaking / DevRel'],
       },
     ],
     education: [
       {
-        degree: 'Ingeniería en Informática',
+        degree: 'Ingeniería Técnica en Informática de Sistemas',
+        institution: 'Universidad Rey Juan Carlos (URJC)',
+        period: '2006 – 2007',
+      },
+      {
+        degree: 'Ingeniería Técnica en Informática de Sistemas',
         institution: 'Universidad de Córdoba',
         period: '2004 – 2007',
       },
@@ -223,21 +309,21 @@ export const cvByLang: Record<'es' | 'en', CvData> = {
 
   en: {
     name: 'Laura Morillo-Velarde',
-    headline: 'Software & Cloud Platform Engineer · Google Developer Expert',
+    headline: 'Software & Cloud Platform Engineer · Tech Lead · Google Developer Expert',
     badge: 'Google Developer Expert · Google Cloud',
     statusPill: 'Sabbatical period · Community contributions & Cloud',
-    location: 'Spain',
+    location: 'Zaragoza, Spain · Remote',
     avatar: '/images/profile.jpg',
     bio: [
-      'Software and cloud platform engineer since 2007. Across nearly two decades I have designed, built, and operated high-throughput backend applications and cloud infrastructures across multiple languages and paradigms. After ten years at Seedtag, since June 2026 I am on a sabbatical period focused on fostering my contributions to the tech community, building open-source side projects, and sharing practical engineering lessons.',
-      'As a Google Developer Expert in Google Cloud since 2018, I have delivered over 70 conference talks and hands-on workshops reaching 5,500+ attendees across 5 countries and 25+ cities, alongside organizing communities and mentoring to support diversity in tech.',
+      'Software and cloud platform engineer since 2007 and Google Cloud Certified Professional Cloud Architect. Across nearly two decades I have designed, built, and operated high-concurrency backend systems and large-scale cloud-native infrastructures—combining hands-on engineering with 5+ years of technical team leadership, technical hiring, and engineer onboarding.',
+      'After ten years at Seedtag growing from Backend Developer to Tech Lead and Platform Engineer, since June 2026 I am on a sabbatical period focused on fostering my contributions to the tech community, building open-source tools, and delivering practical technical training. As a Google Developer Expert in Google Cloud since 2018, I have delivered 70+ talks and hands-on workshops to 5,500+ attendees across 5 countries and 25+ cities.',
     ],
     specialtiesLabel: 'Core Focus',
     specialties: [
       'Software & Backend Engineering',
       'Cloud Platforms & Kubernetes (GKE)',
-      'Serverless Architectures & Terraform',
-      'Testing, Agile & Community',
+      'Technical Leadership & Mentoring',
+      'Technical Advocacy & Training',
     ],
     links: sharedLinks,
     experiences: [
@@ -245,77 +331,117 @@ export const cvByLang: Record<'es' | 'en', CvData> = {
         role: 'Career Sabbatical · Community Contributions & Cloud Advocacy',
         company: 'Independent · Google Developer Expert',
         period: 'Jun 2026 – Present',
+        location: 'Zaragoza, Spain',
         current: true,
         sabbatical: true,
         summary: [
-          'Sabbatical chapter after ten years building and scaling production platforms—focused on giving back to the developer community, delivering practical talks and workshops on Google Cloud and software engineering, and building open-source projects.',
+          'Sabbatical chapter after ten years building and operating production platforms—focused on giving back to the developer community, designing practical talks and hands-on workshops on Google Cloud and software engineering, deepening cybersecurity/DevSecOps skills, and building open-source tooling.',
         ],
         highlights: [
-          'Speaker and workshop facilitator across European conferences (DevFest Munich, DevFest Andorra, BiznagaFest Málaga, DevFest Madrid, Mallorca, Alicante, Burgos, Mobile World Capital Barcelona, Gran Canaria Experience…).',
-          'Designing hands-on cloud deployment workshops (from VMs to Cloud Run) and open-source tooling around Google Cloud, Terraform, and DevSecOps.',
-          'Active collaboration with GDG and Women Techmakers communities, speaker mentoring, and technical writing.',
+          'Speaker and workshop trainer across European tech conferences (DevFest Munich, DevFest Andorra, BiznagaFest Málaga, DevFest Madrid, Mallorca, Alicante, Burgos, Mobile World Capital Barcelona, Gran Canaria Experience…).',
+          'Created hands-on cloud deployment workshops (from VMs to Cloud Run), interactive learning labs, and open-source tools around Google Cloud, Terraform, and DevSecOps.',
+          'Co-organizing GDG Zaragoza (DevFest Zaragoza), mentoring speakers, and publishing technical engineering articles.',
         ],
-        tags: ['Google Cloud', 'Cloud Architecture', 'Serverless', 'Terraform', 'DevSecOps', 'Community'],
+        tags: ['Google Cloud', 'Cloud Architecture', 'Serverless', 'Terraform', 'DevSecOps', 'Technical Training'],
       },
       {
-        role: 'Platform & Software Engineer',
+        role: 'Platform Engineer · Tech Lead · Backend Developer',
         company: 'Seedtag',
-        period: '2016 – Jun 2026',
+        period: 'Jun 2016 – Jun 2026 · 10 yrs',
+        location: 'Madrid / Zaragoza · Remote',
         summary: [
-          'Seedtag is Europe’s leading contextual advertising company. Over ten years on the engineering team I helped evolve the platform from core Node.js, MongoDB, and Docker microservices into a cloud-native architecture processing terabytes of daily events.',
-          'Focused on backend development and cloud platform engineering on Google Cloud, multi-region Kubernetes (GKE), Infrastructure as Code with Terraform, Prometheus observability, and CI/CD automation.',
+          'Seedtag is the leading contextual advertising company across Europe and Latin America. Over a decade on the engineering team, I helped evolve the platform from its earliest microservices into a cloud-native architecture processing terabytes of daily real-time events.',
         ],
-        tags: ['Google Cloud', 'GKE / Kubernetes', 'Terraform', 'Node.js', 'Prometheus', 'Docker', 'MongoDB'],
+        subRoles: [
+          {
+            role: 'Platform Engineer',
+            period: 'Oct 2022 – Jun 2026 · 3 yrs 9 mos',
+            location: 'Zaragoza · Remote',
+            summary: [
+              'Cloud platform engineering on Google Cloud and multi-region Kubernetes (GKE) clusters powering high-throughput, low-latency production workloads.',
+              'Automated and governed Infrastructure as Code with Terraform, evolved CI/CD pipelines, built Prometheus observability and monitoring, strengthened cloud security practices, and delivered internal developer tooling to boost engineering velocity and team autonomy.',
+            ],
+            tags: ['Google Cloud', 'GKE / Kubernetes', 'Terraform', 'CI/CD', 'Prometheus', 'Docker'],
+          },
+          {
+            role: 'Tech Lead',
+            period: 'Oct 2017 – Oct 2022 · 5 yrs 1 mo',
+            location: 'Zaragoza, Spain',
+            summary: [
+              'Technical Lead for the team designing, building, and scaling Seedtag’s Supply Side Platform (SSP) to connect publisher inventory with multiple programmatic demand sources at high throughput.',
+              'Drove architectural decisions alongside hands-on engineering with Node.js, TypeScript, MongoDB, BigQuery, Apache Spark, and Scala running on Google Kubernetes Engine.',
+            ],
+            highlights: [
+              'Mentored engineers continuously to grow their technical judgment, engineering practices, and product impact.',
+              'Actively participated in technical hiring and candidate evaluations, and designed and led the onboarding process for new team members.',
+            ],
+            tags: ['Tech Leadership', 'Node.js', 'TypeScript', 'BigQuery', 'Apache Spark', 'Scala', 'MongoDB', 'Hiring & Onboarding'],
+          },
+          {
+            role: 'Backend Developer',
+            period: 'Jun 2016 – Oct 2017 · 1 yr 5 mos',
+            location: 'Madrid, Spain',
+            summary: [
+              'Developed high-concurrency backend services with Node.js, JavaScript, TypeScript, Scala, and Apache Spark, helping transition the early monolithic platform into a microservices architecture running on Docker and Google Kubernetes Engine (GKE).',
+            ],
+            tags: ['Node.js', 'TypeScript', 'Scala', 'Apache Spark', 'Microservices', 'GKE'],
+          },
+        ],
+        tags: ['Google Cloud', 'GKE / Kubernetes', 'Terraform', 'Node.js', 'TypeScript', 'BigQuery', 'Apache Spark', 'Scala', 'Prometheus', 'MongoDB'],
       },
       {
         role: 'Software Developer',
         company: 'Cabify',
-        period: '2015 – 2016',
+        period: 'Mar 2015 – May 2016',
+        location: 'Madrid, Spain',
         summary: [
-          'Urban mobility platform creating a safe and efficient city transportation marketplace. Focused primarily on server-side engineering and REST APIs, while also collaborating with the Android ecosystem.',
+          'Built server-side services and REST APIs for a high-growth urban mobility marketplace using Ruby, Ruby on Rails, CouchDB, and Backbone.js, alongside cross-functional work with the Android ecosystem.',
         ],
         tags: ['Ruby', 'Ruby on Rails', 'REST APIs', 'CouchDB', 'Backbone.js', 'Android'],
       },
       {
         role: 'Ruby on Rails Developer',
         company: 'Platform161',
-        period: '2012 – 2015',
+        period: 'Nov 2012 – Mar 2015',
+        location: 'Madrid, Spain',
         summary: [
-          'Developed and operated an online Real-Time Bidding (RTB) advertising platform (CRM, campaign/creative management, and extensive reporting) and helped establish continuous integration with Bamboo and the Atlassian suite.',
+          'Developed and operated an online Real-Time Bidding (RTB) programmatic advertising platform—building the customer- and staff-facing Ruby on Rails application (CRM, campaign and creative management, and extensive analytics reporting) and setting up continuous integration with Bamboo and the Atlassian suite (Jira, Confluence, Fisheye, Crucible).',
         ],
-        tags: ['Ruby on Rails', 'CI/CD', 'Bamboo', 'Jira', 'CRM & Reporting'],
+        tags: ['Ruby on Rails', 'RTB / AdTech', 'CI/CD', 'Bamboo', 'Atlassian Suite', 'CRM & Reporting'],
       },
       {
-        role: 'Developer',
+        role: 'Ruby on Rails Developer',
         company: 'ASPgems',
-        period: '2012',
+        period: 'Apr 2012 – Oct 2012',
+        location: 'Madrid, Spain',
         summary: [
-          'Contributed to an internal legal/administrative agency product and built a web-based remote desktop platform for BBVA’s real-estate division integrating a Rails backend with an ExtJS frontend.',
+          'Developed Ruby on Rails applications including an internal legal/administrative management product for agencies and a web-based remote desktop platform for BBVA’s real-estate division integrating a Rails backend with an ExtJS frontend.',
         ],
         tags: ['Ruby on Rails', 'ExtJS', 'Web Apps'],
       },
       {
-        role: 'Program Analyst',
+        role: 'Program Analyst / Agile Developer',
         company: 'Wiseri',
-        period: '2011 – 2012',
+        period: 'Feb 2011 – Apr 2012',
+        location: 'Madrid, Spain',
         summary: [
-          'End-to-end engineering for wiseri.com, a crowdsourced job portal, practicing eXtreme Programming (XP), TDD, pair programming, and continuous integration with Jenkins.',
+          'End-to-end product engineering for wiseri.com, a crowdsourced tech recruiting portal—owning features from inception to production while practicing eXtreme Programming (XP), TDD, pair programming, and continuous integration with Jenkins on Groovy & Grails, Spring, Hibernate, and MySQL.',
         ],
-        tags: ['Groovy & Grails', 'Spring', 'Hibernate', 'MySQL', 'XP', 'TDD', 'Jenkins'],
+        tags: ['Groovy & Grails', 'Spring', 'Hibernate', 'MySQL', 'XP', 'TDD', 'Pair Programming', 'Jenkins'],
       },
       {
-        role: 'Program Analyst',
+        role: 'Program Analyst / Java Developer',
         company: 'IPSA',
-        period: '2007 – 2011',
+        period: 'Feb 2007 – Feb 2011',
+        location: 'Madrid, Spain',
         summary: [
-          'Designed and developed enterprise web applications and document-management systems on JSE and JEE technologies (Stripes MVC, Ajax, jQuery, GWT/SmartGWT) across Tomcat, GlassFish, and Jetty.',
+          'Designed and developed enterprise web applications, SOAP/REST web services (JAX-WS, JAX-RS/Jersey), and banking document digitization systems using JSE/JEE technologies (Stripes MVC, Ajax, GWT/SmartGWT, NetBeans RCP) across Tomcat, GlassFish, and Jetty.',
         ],
         highlights: [
-          'Test-Driven Development (TDD) as a core development and testing discipline.',
-          'Unit and database testing with JUnit, DbUnit, Mockito, and EasyMock.',
-          'Behaviour-Driven Development (BDD) with Cucumber & Maven, plus automated browser E2E testing with Selenium.',
+          'Worked in an agile Scrum team practicing eXtreme Programming: Test-Driven Development (TDD) with JUnit, DbUnit, Mockito, and EasyMock.',
+          'Implemented Behaviour-Driven Development (BDD) integrating Cucumber with Maven, browser E2E testing with Selenium, CI with Hudson, and code quality analysis with Sonar.',
         ],
-        tags: ['Java / JEE', 'TDD', 'BDD', 'Cucumber', 'Selenium', 'JUnit', 'Scrum'],
+        tags: ['Java / JEE', 'REST & SOAP', 'TDD', 'BDD', 'Cucumber', 'Selenium', 'Maven', 'Sonar', 'Scrum'],
       },
     ],
     communitiesIntro:
@@ -326,49 +452,75 @@ export const cvByLang: Record<'es' | 'en', CvData> = {
         role: 'Cloud GDE since 2018 · 71 talks & workshops',
         url: 'https://developers.google.com/community/experts',
         description:
-          'Recognized by Google for Cloud expertise. Reached 5,500+ attendees across conferences, universities, and hands-on workshops on cloud architecture, Kubernetes (GKE), microservices, serverless, observability, and data in Spain, Germany, the UK, Italy, and Andorra.',
+          'Recognized by Google for technical expertise and advocacy in Google Cloud. Reached 5,500+ attendees across conferences, universities, and hands-on workshops on cloud architecture, Kubernetes (GKE), serverless, data, and DevSecOps across Spain, Germany, the UK, Italy, and Andorra.',
+      },
+      {
+        name: 'GDG Zaragoza',
+        role: 'Co-organizer',
+        url: 'https://gdg.community.dev/gdg-zaragoza/',
+        description:
+          'Co-organizing local developer meetups and the annual DevFest Zaragoza conference (including family-friendly spaces such as DevFest Kids) to strengthen the local engineering community in Aragón.',
       },
       {
         name: 'GDG Madrid & Women Techmakers',
         role: 'GDG Organizer & Women Techmakers Lead',
         url: 'https://www.meetup.com/es-es/gdgmadrid/',
         description:
-          'Non-profit developer group organizing monthly tech meetups, DevFests, and Study Jams with a dedicated focus on speaker and attendee diversity.',
+          'Organized monthly tech meetups, DevFests, and Study Jams in Madrid with a dedicated focus on speaker and attendee diversity.',
       },
       {
         name: 'Speaker & Women-in-Tech Mentorship',
         role: 'Mentor at Women Developer Academy, Road to GDE & Commit Conf',
         description:
-          '1:1 mentoring supporting women in technology and first-time conference speakers in preparing technical talks, growing community impact, and applying to the Google Developer Experts program.',
+          '1:1 mentoring supporting women in technology and first-time conference speakers in preparing technical talks, growing community visibility, and applying to the Google Developer Experts program.',
       },
       {
         name: 'AgileGirls & Tech&Ladies',
-        role: 'AgileGirls Founder (2010) & Tech&Ladies Organizer',
+        role: 'AgileGirls Founder & Tech&Ladies Collaborator',
         description:
           'Communities built to expand the presence and visibility of women at technical events through hands-on workshops (TDD, Ruby, Python, User Stories, Arduino…), meetups, and peer networks.',
+      },
+    ],
+    certifications: [
+      {
+        name: 'Google Cloud Certified – Professional Cloud Architect',
+        issuer: 'Google Cloud',
+        period: 'Dec 2023 – Sep 2027',
+        credentialUrl: 'https://www.credly.com/badges/fe89dc36-3ed7-49ff-8abe-bff764f898b5',
+      },
+      {
+        name: 'Google Cybersecurity Specialization (4 courses)',
+        issuer: 'Google · Coursera',
+        period: '2026',
+        note: 'Foundations of Cybersecurity · Manage Security Risks · Networks & Network Security · Linux & SQL',
       },
     ],
     skillGroups: [
       {
         category: 'Cloud Platform & Infrastructure',
-        items: ['Google Cloud (GCP)', 'Kubernetes / GKE', 'Cloud Run & Cloud Functions', 'Terraform / HCL', 'Docker', 'Prometheus & Observability', 'CI/CD'],
+        items: ['Google Cloud (GCP)', 'Kubernetes / GKE', 'Cloud Run & Serverless', 'Terraform / IaC', 'Docker', 'Prometheus & Observability', 'CI/CD', 'DevSecOps'],
       },
       {
         category: 'Software & Backend Engineering',
-        items: ['Node.js / JavaScript / TypeScript', 'Python', 'Ruby & Ruby on Rails', 'Java', 'Microservices & REST APIs', 'HTML5 & CSS'],
+        items: ['Node.js', 'TypeScript & JavaScript', 'Python', 'Scala', 'Ruby & Ruby on Rails', 'Java', 'Microservices & REST APIs'],
       },
       {
-        category: 'Data & Managed Cloud Services',
-        items: ['BigQuery', 'Firestore / Cloud Datastore', 'MongoDB', 'MySQL', 'Vertex AI & Cloud APIs'],
+        category: 'Data & High-Scale Processing',
+        items: ['BigQuery', 'Apache Spark', 'MongoDB', 'Firestore / Datastore', 'SQL / AlloyDB / MySQL', 'Vertex AI & Cloud APIs'],
       },
       {
-        category: 'Quality, Security & Practices',
-        items: ['TDD & BDD', 'Automated Testing', 'DevSecOps', 'eXtreme Programming (XP)', 'Scrum & Agile'],
+        category: 'Leadership, Quality & Advocacy',
+        items: ['Tech Leadership', 'Hiring & Onboarding', 'TDD & BDD', 'eXtreme Programming (XP)', 'Technical Workshops & Training', 'Public Speaking / DevRel'],
       },
     ],
     education: [
       {
-        degree: 'Computer Science',
+        degree: 'B.Eng. in Computer Systems Engineering (Ingeniería Técnica)',
+        institution: 'Rey Juan Carlos University (URJC)',
+        period: '2006 – 2007',
+      },
+      {
+        degree: 'B.Eng. in Computer Systems Engineering (Ingeniería Técnica)',
         institution: 'University of Córdoba',
         period: '2004 – 2007',
       },
