@@ -1,6 +1,6 @@
 ---
 title: "¡Bienvenid@s!"
-description: "Hola a tod@s"
+description: "Entrada inaugural de mi primer blog técnico en noviembre de 2010: mis primeros pasos compartiendo código, aprendizaje y visibilidad femenina en tecnología."
 pubDate: 2010-11-10
 lang: "es"
 translationKey: "wp-bienvenidos"
@@ -10,6 +10,8 @@ source: "wordpress"
 originalUrl: "https://blog.missbytes.com/?p=8"
 tags: ["reflections"]
 ---
+
+*Nota: Esta fue la entrada inaugural con la que abrí mi primer blog técnico en noviembre de 2010.*
 
 Hola a tod@s!
 

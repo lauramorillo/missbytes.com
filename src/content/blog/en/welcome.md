@@ -1,6 +1,6 @@
 ---
 title: "Welcome!"
-description: "Hello everyone!"
+description: "Inaugural post from my very first tech blog in November 2010: my early days sharing code, learning experiences, and visibility for women in tech."
 pubDate: 2010-11-10
 lang: "en"
 translationKey: "wp-bienvenidos"
@@ -10,6 +10,8 @@ source: "wordpress"
 originalUrl: "https://blog.missbytes.com/?p=8"
 tags: ["reflections"]
 ---
+
+*Note: This was the inaugural post that launched my very first tech blog back in November 2010.*
 
 Hello everyone!
 
