@@ -20,7 +20,7 @@ These images are based on [stereograms](http://es.wikipedia.org/wiki/Estereogram
 
 I discovered them about 17 years ago when I was a kid and my father gave me my first Magic Eye book, and I still find them fascinating. What I discovered today, though—even if I'm sure it has been around for a long time—is [this page](http://www.flash-gear.com/stereo/) where you can draw your own images, and I couldn't resist the temptation to create one that I hope those of you who give it a try will like.
 
-![](/images/blog/wp/2011-01-ojomagico.gif)
+![Autostereogram with a repeating red, orange, and purple pattern hiding a three-dimensional shape drawn by the author](/images/blog/wp/2011-01-ojomagico.gif)
 
 For those of you who feel like trying to see it and aren't familiar with the techniques, here they are:
 

@@ -49,10 +49,10 @@ const totalSessions = talkSessionsCount + workshopSessionsCount;
 
       <div class="hero-cta-row">
         <a class="btn btn-primary" href={localePath(lang, '/talks/')}>
-          <span>🎤 {t(lang, 'home.ctaTalks')}</span>
+          <span><span aria-hidden="true">🎤 </span>{t(lang, 'home.ctaTalks')}</span>
         </a>
         <a class="btn btn-secondary" href={localePath(lang, '/blog/')}>
-          <span>✍️ {t(lang, 'home.ctaBlog')}</span>
+          <span><span aria-hidden="true">✍️ </span>{t(lang, 'home.ctaBlog')}</span>
         </a>
         <a class="btn btn-secondary" href={localePath(lang, '/cv/')}>
           <span>{t(lang, 'home.ctaCv')}</span>
@@ -84,7 +84,7 @@ const totalSessions = talkSessionsCount + workshopSessionsCount;
         <span>{profile.headline}</span>
       </div>
 
-      <ul class="tag-list identity-tags">
+      <ul class="tag-list identity-tags" role="list">
         {profile.specialties.map((sp) => <li class="badge">{sp}</li>)}
       </ul>
     </aside>
@@ -125,7 +125,7 @@ const totalSessions = talkSessionsCount + workshopSessionsCount;
   <section class="home-section container">
     <div class="section-heading">
       <div>
-        <span class="section-kicker">GDE · ON STAGE</span>
+        <span class="section-kicker" lang="en">GDE · ON STAGE</span>
         <h2>{t(lang, 'home.featuredTalks')}</h2>
       </div>
       <a class="section-more" href={localePath(lang, '/talks/')}>
@@ -171,9 +171,9 @@ const totalSessions = talkSessionsCount + workshopSessionsCount;
               <p class="snippet">{talk.data.summary[lang]}</p>
 
               <footer>
-                <ul class="tag-list">
+                <ul class="tag-list" role="list">
                   {talk.data.events.slice(0, 3).map((ev) => (
-                    <li class="badge">📍 {ev.name}</li>
+                    <li class="badge"><span aria-hidden="true">📍 </span>{ev.name}</li>
                   ))}
                   {talk.data.events.length > 3 && (
                     <li class="badge">+{talk.data.events.length - 3}</li>
@@ -191,7 +191,7 @@ const totalSessions = talkSessionsCount + workshopSessionsCount;
   <section class="home-section container">
     <div class="section-heading">
       <div>
-        <span class="section-kicker">ENGINEERING NOTES</span>
+        <span class="section-kicker" lang="en">ENGINEERING NOTES</span>
         <h2>{t(lang, 'home.latestPosts')}</h2>
       </div>
       <a class="section-more" href={localePath(lang, '/blog/')}>

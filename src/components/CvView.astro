@@ -128,7 +128,7 @@ const cv = cvByLang[lang];
                                 </ul>
                               )}
                               {sub.tags && (
-                                <ul class="tag-list subrole-tags">
+                                <ul class="tag-list subrole-tags" role="list">
                                   {sub.tags.map((st) => (
                                     <li class="badge">{st}</li>
                                   ))}
@@ -143,7 +143,7 @@ const cv = cvByLang[lang];
 
                   {!exp.subRoles && (
                     <footer>
-                      <ul class="tag-list">
+                      <ul class="tag-list" role="list">
                         {exp.tags.map((tag) => (
                           <li class="badge">{tag}</li>
                         ))}
@@ -206,7 +206,9 @@ const cv = cvByLang[lang];
                       target="_blank"
                       rel="noopener"
                     >
-                      ✓ {t(lang, 'cv.verifyCredential')} ↗
+                      <span aria-hidden="true">✓ </span>{t(lang, 'cv.verifyCredential')}
+                      <span class="sr-only"> — {cert.name}</span>
+                      <span aria-hidden="true"> ↗</span>
                     </a>
                   )}
                 </div>
@@ -222,7 +224,7 @@ const cv = cvByLang[lang];
               cv.skillGroups.map((group) => (
                 <div class="skill-group">
                   <h3>{group.category}</h3>
-                  <ul class="tag-list">
+                  <ul class="tag-list" role="list">
                     {group.items.map((item) => (
                       <li class="badge">{item}</li>
                     ))}
@@ -252,7 +254,7 @@ const cv = cvByLang[lang];
 
         <section class="card">
           <h2 class="sidebar-title">{t(lang, 'cv.languages')}</h2>
-          <ul class="simple-list">
+          <ul class="simple-list" role="list">
             {
               cv.languages.map((l) => (
                 <li>
@@ -266,7 +268,7 @@ const cv = cvByLang[lang];
 
         <section class="card no-print">
           <h2 class="sidebar-title">{t(lang, 'cv.interests')}</h2>
-          <ul class="tag-list">
+          <ul class="tag-list" role="list">
             {cv.interests.map((i) => <li class="badge">{i}</li>)}
           </ul>
         </section>

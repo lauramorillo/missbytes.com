@@ -42,6 +42,6 @@ I thought it was a terrific talk and walked away with several clear takeaways th
 
 Huge kudos to SixServix for organizing events like this—and for the fantastic catering that served as both lunch and an afternoon spread after the talk. I hope I get the chance to attend future sessions, though I'll try not to hog a spot every single time!
 
-![](/images/blog/wp/2011-03-img_20110304_155522.jpg)
+![Attendees chatting around a catering table with snacks, Spanish omelette, and drinks after the Charla6 talk at SixServix](/images/blog/wp/2011-03-img_20110304_155522.jpg)
 
-![](/images/blog/wp/2011-03-img_20110304_155739.jpg)
+![Handwritten sign reading Publicidad sutil with an arrow pointing to the printed SixServix logo on the wall](/images/blog/wp/2011-03-img_20110304_155739.jpg)

@@ -18,19 +18,19 @@ It never ceases to amaze me how so many people, with barely a couple of guidelin
 
 On Friday afternoon, after a brief introduction, we jumped straight into action!
 
-![](/images/blog/wp/2010-11-p6090010.jpg)
+![Agile Open Spain 2010 attendees seated in a wide circle of chairs during the Friday opening session](/images/blog/wp/2010-11-p6090010.jpg)
 
 <!--more-->There were lots of session proposals, and I think that among my New Year's resolutions—as I eat the traditional twelve grapes this December 31st—I'm going to commit to proposing one at AOS 2011 (yes, I just got back from this one and I'm already thinking about next year's, though I'm sure I'm not the only one).
 
-![](/images/blog/wp/2010-11-p6090019-e1289769061461.jpg)
+![Participants pitching session proposals with a microphone beside the schedule grid and paper sheets on the wall](/images/blog/wp/2010-11-p6090019-e1289769061461.jpg)
 
 Once all the proposals had been pitched, it was time for everyone to do their part by voting on which talks they wanted to attend so we could schedule the sessions across the available rooms based on our colored dots. There was no problem with multiple sessions sharing a room or even taking place in the cafeteria—we didn't want a single one left out!
 
-![](/images/blog/wp/2010-11-p6090021.jpg)
+![Attendees gathered along the wall of proposed talks placing colored sticker dots to vote for their favorite sessions](/images/blog/wp/2010-11-p6090021.jpg)
 
 And here's how our board turned out!
 
-![](/images/blog/wp/2010-11-p6090024.jpg)
+![Completed Open Space schedule grid filled with handwritten session cards covered in green voting dots across time slots](/images/blog/wp/2010-11-p6090024.jpg)
 
 At that point, the only thing missing to round off such a great day was a bit of nighttime agility: dinner in good company.
 
@@ -95,7 +95,7 @@ We started with Raquel's introduction on her view of evangelism and a set of gui
 
 After she finished presenting her perspective, we gathered questions and real-world challenges from the group and voted on the most interesting ones to discuss. In the photo below you can see the topics that came up—I hope many of them get picked back up on the mailing list, because it was a shame we couldn't cover them all.
 
-![](/images/blog/wp/2010-11-p6100030.jpg)
+![Green chalkboard listing chalk-written questions and vote counts on real-world challenges faced by change agents](/images/blog/wp/2010-11-p6100030.jpg)
 
 **Enrique Comba - Inceptions**
 
@@ -127,21 +127,21 @@ I didn't want to miss the chance to put out a call to the women at the event—a
 
 Below are photos of some of the women who attended, including one of the event organizers, [@amaliahern](http://twitter.com/#!/amaliahern). Not everyone who attended is pictured since a few had already had to leave, though at least we have proof that women in tech—as Galicians say about witches (*meigas*)—really do exist!
 
-![](/images/blog/wp/2010-11-p6100034.jpg)
+![Seven women attending Agile Open Spain 2010 posing together smiling in front of the hall's wood-paneled wall](/images/blog/wp/2010-11-p6100034.jpg)
 
-![](/images/blog/wp/2010-11-p6100035-e1289780568555.jpg)
+![Event organizer Amalia Hernández smiling while holding a white paper bag near the registration tables](/images/blog/wp/2010-11-p6100035-e1289780568555.jpg)
 
 Naturally, nighttime agility couldn't be missed that evening either! In the end, so many of us gathered together that it felt almost like a big extended family—the kind you can't get together very often, yet when everyone finally reunites for Christmas dinner, you have an absolute blast. I think that's just what happens when you bring together so many very different people who share so much in common.
 
-![](/images/blog/wp/2010-11-p6100037.jpg)
+![Group of attendees enjoying dinner together at a long restaurant table beneath an illustrated wall of bottles and glasses](/images/blog/wp/2010-11-p6100037.jpg)
 
-![](/images/blog/wp/2010-11-p6100038.jpg)
+![Attendees smiling around another restaurant table over after-dinner coffee during Saturday's evening gathering](/images/blog/wp/2010-11-p6100038.jpg)
 
-![](/images/blog/wp/2010-11-p6100039.jpg)
+![Participants deep in conversation across neighboring restaurant tables during the Saturday night community dinner](/images/blog/wp/2010-11-p6100039.jpg)
 
-![](/images/blog/wp/2010-11-p6100041.jpg)
+![Three attendees posing with smiles and a glass of beer at a bar after the Agile Open Spain dinner](/images/blog/wp/2010-11-p6100041.jpg)
 
-![](/images/blog/wp/2010-11-p6100045.jpg)
+![Four attendees playing an energetic doubles match at a red foosball table during the post-dinner outing](/images/blog/wp/2010-11-p6100045.jpg)
 
 In conclusion, once again I finish a weekend like this brimming with positive feelings.
 

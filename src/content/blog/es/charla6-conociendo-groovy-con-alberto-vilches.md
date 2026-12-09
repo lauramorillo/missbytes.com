@@ -42,6 +42,6 @@ A mí me pareció una charla estupenda y de la que pude sacar algunos puntos en 
 
 Es de agradecer que se hagan cosas de este estilo y también el estupendo catering que tuvimos gracias a SixServix y que nos sirvió de comida y de merienda post-charla. Espero poder asistir a otras, ¡aunque intentaré no acaparar siempre una plaza para mí!
 
-![](/images/blog/wp/2011-03-img_20110304_155522.jpg)
+![Asistentes conversando alrededor de una mesa con aperitivos, tortilla y bebidas tras la sesión de Charla6 en SixServix](/images/blog/wp/2011-03-img_20110304_155522.jpg)
 
-![](/images/blog/wp/2011-03-img_20110304_155739.jpg)
+![Cartel escrito a mano con el texto Publicidad sutil y una flecha apuntando al logotipo impreso de SixServix](/images/blog/wp/2011-03-img_20110304_155739.jpg)

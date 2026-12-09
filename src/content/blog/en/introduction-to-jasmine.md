@@ -78,11 +78,11 @@ it devuelve 0 cuando recibe una cadena vacía <<< FAILURE!
 
 We can also view the output generated in the file *target/jasmine/ManualSpecRunner.html.*
 
-*![](/images/blog/wp/2010-11-runnerconfallo.jpg)*
+*![Jasmine test runner in red showing one spec failure with ReferenceError because Add is not defined](/images/blog/wp/2010-11-runnerconfallo.jpg)*
 
 Since we haven't defined the `Add` method yet, it can't find it. So let's create a JavaScript file in *Other Sources/Javascript* with that method. In it, we define the function `Add(cadenaASumar)`, leave it empty for now, and run the tests again. If we refresh *ManualSpecRunner.html*, we see that the error has changed and now tells us that the expected result wasn't obtained.
 
-![](/images/blog/wp/2010-11-runnerconfallo2.jpg)
+![Jasmine test runner in red showing the failure Expected undefined to be 0 for the string_calculator spec](/images/blog/wp/2010-11-runnerconfallo2.jpg)
 
 The simplest way to make the test pass is to have the method always return `'0'`, leaving the code like this:
 
@@ -92,7 +92,7 @@ The simplest way to make the test pass is to have the method always return `'0'`
 
 And to check that it works, we don't even need to run the test command again—simply refreshing *ManualSpecRunner.html* is enough, because since we only modified existing JavaScript files, all changes are picked up automatically, and at last we see a nice green result!
 
-![](/images/blog/wp/2010-11-runnersinfallo.jpg)
+![Jasmine test runner in green confirming one spec passing with zero failures](/images/blog/wp/2010-11-runnersinfallo.jpg)
 
 I think that gives a solid introduction to Jasmine, so as homework I'll leave it to you to try continuing the kata.
 

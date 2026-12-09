@@ -32,7 +32,7 @@ And off we went!
 
 The first session I joined was titled ***"Doctor, Doctor... Anemic Model"*** and had been proposed by [Kinisoftware](http://twitter.com/kinisoftware) and [Jacegu](http://twitter.com/jacegu).
 
-![](/images/blog/wp/2011-01-img_20110108_102959.jpg)
+![Kinisoftware and Jacegu in Eden t-shirts seated in front of a projection screen facilitating the anemic model session](/images/blog/wp/2011-01-img_20110108_102959.jpg)
 
 It kicked off with a simple, straightforward definition of what an anemic domain model is: having domain objects with nothing more than getter and setter methods and no further logic—pure data containers. We started discussing why this data model is problematic, and several arguments came up:
 
@@ -52,7 +52,7 @@ It's hard, but we have to try putting it into practice!
 
 The next session I attended was ***"Mocking"***, proposed by [Emma](http://twitter.com/hell03610).
 
-![](/images/blog/wp/2011-01-img_20110108_114856.jpg)
+![Emma speaking from a circle of chairs while leading the discussion session on mocking and test doubles](/images/blog/wp/2011-01-img_20110108_114856.jpg)
 
 This session started from the question of whether testing with mocks is a good idea or not. At first we didn't quite understand where the doubt was coming from, until we started clarifying terminology: before debating whether to mock or not, we had to go over the different kinds of [test doubles](http://www.martinfowler.com/bliki/TestDouble.html), which some of us hadn't been distinguishing strictly, though they meant different things in the framing of the talk:
 
@@ -70,7 +70,7 @@ All in all, I think the takeaway from this session was that you should use each 
 
 The next session I jumped into was ***"Expressive Code"***, also proposed by [Kinisoftware](http://twitter.com/kinisoftware) and [Jacegu](http://twitter.com/jacegu), who had been discussing it for a while with [Alberto Peña](http://twitter.com/plagelao) (whom the flu unfortunately kept in bed for most of the day).
 
-![](/images/blog/wp/2011-01-img_20110108_130240.jpg)
+![Small group of developers debating in a circle beside a staircase during the expressive code session](/images/blog/wp/2011-01-img_20110108_130240.jpg)
 
 The idea behind this session was to talk about [Clean Code](http://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882), a book many believe should be handed to every programmer the moment they learn how to code.
 
@@ -90,9 +90,9 @@ During the next slot, I wanted to join a very interesting session proposed by [G
 
 For the final session, though, I knew for sure I wanted to see a bit of Clojure, so I joined ***"Clojure Koans"***.
 
-![](/images/blog/wp/2011-01-img_20110108_165603.jpg)
+![Attendees following the hands-on Clojure Koans randori session around a laptop connected to a projector](/images/blog/wp/2011-01-img_20110108_165603.jpg)
 
-![](/images/blog/wp/2011-01-img_20110108_165609.jpg)
+![Participant standing beside the projection screen displaying Clojure Koans equality exercises while others watch](/images/blog/wp/2011-01-img_20110108_165609.jpg)
 
 In this session, armed with far more enthusiasm than experience, we rolled up our sleeves and experimented with the [Clojure Koans](http://skim.la/2010/07/28/clojure-koans-is-awesome/) using a [randori](http://www.weromans.com/grasping_freedom) format. Even though we only had time to work through a handful of them, it was a great first taste of Clojure—coming primarily from object-oriented languages, a first look at Clojure is pretty intimidating, haha.
 

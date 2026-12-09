@@ -68,7 +68,7 @@ const dateStr = formatDate(post.data.pubDate, lang);
 
       <h1>{post.data.title}</h1>
 
-      <ul class="tag-list">
+      <ul class="tag-list" role="list">
         {post.data.tags.map((tag) => <li class="badge badge-brand">#{tag}</li>)}
       </ul>
     </header>

@@ -18,19 +18,19 @@ No deja de sorprenderme que tanta gente con apenas un par de directrices y mucha
 
 El viernes por la tarde, tras una pequeña introducción, ¡pasamos a la acción!
 
-![](/images/blog/wp/2010-11-p6090010.jpg)
+![Asistentes del Agile Open Spain 2010 sentados en un gran círculo de sillas durante la apertura del viernes](/images/blog/wp/2010-11-p6090010.jpg)
 
 <!--more-->Hubo muchas propuestas de charlas y creo que entre mis propósito de año nuevo, cuando me esté comiendo las uvas este 31 de diciembre, me voy a comprometer a presentar una en el Aos2011 (acabo de volver de una y ya estoy pensando en la del año que viene, cierto, pero seguro que no soy la única a la que le pasa).
 
-![](/images/blog/wp/2010-11-p6090019-e1289769061461.jpg)
+![Participantes presentando propuestas de charlas con micrófono junto al panel horario y las hojas pegadas en la pared](/images/blog/wp/2010-11-p6090019-e1289769061461.jpg)
 
 Cuando todas las propuestas estuvieron hechas, llegó el momento de que cada uno aportara su granito de arena indicando a qué charlas prefería ir para poder organizar, en base a nuestros puntos de colores, las charlas en las salas disponibles. No había problema en que varias charlas convivieran en una misma sala o incluso que tuvieran lugar en la cafetería, ¡no queríamos que ninguna se quedara fuera!
 
-![](/images/blog/wp/2010-11-p6090021.jpg)
+![Asistentes agrupados frente a la pared de charlas propuestas votando sus sesiones preferidas con pegatinas de colores](/images/blog/wp/2010-11-p6090021.jpg)
 
 ¡Y así quedó nuestro tablón!
 
-![](/images/blog/wp/2010-11-p6090024.jpg)
+![Cuadrícula del tablón de sesiones completa con las charlas organizadas por franjas horarias y llenas de puntos verdes](/images/blog/wp/2010-11-p6090024.jpg)
 
 Ya lo único que faltaba para terminar un día tan bueno era un poco de agilidad nocturna, una cenita con buena compañía.
 
@@ -95,7 +95,7 @@ Empezamos con una introducción que Raquel hizo sobre su visión de la evangeliz
 
 Cuando terminó de presentar su visión hicimos una ronda de propuesta de dudas o problemas al respecto y votamos los que nos parecían más interesantes para empezar a discutir sobre ellos. En la foto podeis ver los temas que salieron y espero que muchos de ellos se retomen en la lista porque fue una pena que no se pudieran tratar todos.
 
-![](/images/blog/wp/2010-11-p6100030.jpg)
+![Pizarra verde con preguntas escritas con tiza y votadas sobre retos reales al actuar como agente del cambio](/images/blog/wp/2010-11-p6100030.jpg)
 
 **Enrique Comba - Inceptions**
 
@@ -127,21 +127,21 @@ No quise perder la oportunidad de hacer un llamamiento a las chicas del evento q
 
 Aquí podeis ver fotos de algunas de las asistentes e  incluso alguna organizadora del evento como [@amaliahern](http://twitter.com/#!/amaliahern). No aparecemos todas las que estuvimos porque algunas se habían tenido que marchar, pero al menos tenemos pruebas de que las chicas en la informática, como dicen los gallegos de las meigas, ¡haberlas haylas!
 
-![](/images/blog/wp/2010-11-p6100034.jpg)
+![Siete mujeres asistentes al Agile Open Spain 2010 posando juntas sonrientes frente a la pared de madera del salón](/images/blog/wp/2010-11-p6100034.jpg)
 
-![](/images/blog/wp/2010-11-p6100035-e1289780568555.jpg)
+![Amalia Hernández, organizadora del evento, sonriendo mientras sostiene una bolsa blanca de papel junto a las mesas](/images/blog/wp/2010-11-p6100035-e1289780568555.jpg)
 
 Por supuesto esa noche tampoco pudo faltar la agilidad nocturna, porque al final nos juntamos tantos, que somos casi como una gran familia a la que no se puede reunir siempre, pero cuando llegan las cenas de Navidad en las que se juntan, se lo pasan en grande, que creo que es lo que pasa cuando juntas a tantas personas tan distintas pero con tanto en común.
 
-![](/images/blog/wp/2010-11-p6100037.jpg)
+![Grupo de asistentes compartiendo cena en una mesa larga de restaurante bajo un mural ilustrado con botellas y copas](/images/blog/wp/2010-11-p6100037.jpg)
 
-![](/images/blog/wp/2010-11-p6100038.jpg)
+![Asistentes sonriendo alrededor de otra mesa del restaurante durante los cafés posteriores a la cena del sábado](/images/blog/wp/2010-11-p6100038.jpg)
 
-![](/images/blog/wp/2010-11-p6100039.jpg)
+![Participantes conversando animadamente entre varias mesas del restaurante durante la cena de hermandad del evento](/images/blog/wp/2010-11-p6100039.jpg)
 
-![](/images/blog/wp/2010-11-p6100041.jpg)
+![Tres asistentes posando sonrientes con una caña en un bar tras la cena del Agile Open Spain](/images/blog/wp/2010-11-p6100041.jpg)
 
-![](/images/blog/wp/2010-11-p6100045.jpg)
+![Cuatro asistentes jugando una partida de futbolín por parejas en un local nocturno tras la cena](/images/blog/wp/2010-11-p6100045.jpg)
 
 En conclusión, yo una vez más, termino un fin de semana como este cargada de buenas sensaciones.
 

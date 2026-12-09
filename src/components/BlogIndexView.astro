@@ -27,11 +27,11 @@ const topTags = [...tagCounts.entries()]
 <BaseLayout title={t(lang, 'blog.title')} description={t(lang, 'blog.subtitle')} lang={lang}>
   <div class="container">
     <header class="page-hero">
-      <span class="hero-tag">ENGINEERING &amp; CLOUD ARCHIVE</span>
+      <span class="hero-tag" lang="en">ENGINEERING &amp; CLOUD ARCHIVE</span>
       <h1>{t(lang, 'blog.title')}</h1>
       <p class="lead">{t(lang, 'blog.subtitle')}</p>
 
-      <div class="filter-bar" role="toolbar" aria-label="Filter articles by topic">
+      <div class="filter-bar" role="group" aria-label={t(lang, 'blog.filterGroupAria')}>
         <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">
           {t(lang, 'blog.filterAll')} ({posts.length})
         </button>
@@ -43,6 +43,12 @@ const topTags = [...tagCounts.entries()]
           ))
         }
       </div>
+      <p
+        id="blog-filter-status"
+        class="sr-only"
+        aria-live="polite"
+        data-template={t(lang, 'blog.filterResultsStatus')}
+      ></p>
     </header>
 
     <div class="card-grid" id="blog-grid">
@@ -54,6 +60,7 @@ const topTags = [...tagCounts.entries()]
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-pill');
   const cards = document.querySelectorAll<HTMLElement>('#blog-grid .post-card');
+  const statusEl = document.getElementById('blog-filter-status');
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -64,15 +71,22 @@ const topTags = [...tagCounts.entries()]
         b.setAttribute('aria-pressed', String(active));
       });
 
+      let visibleCount = 0;
       cards.forEach((card, idx) => {
         const tags = (card.dataset.tags ?? '').split(',');
         const show = selected === 'all' || tags.includes(selected);
         card.hidden = !show;
+        if (show) visibleCount++;
         if (idx === 0) {
           card.classList.toggle('post-card-featured', selected === 'all');
           card.classList.toggle('card-aurora', selected === 'all');
         }
       });
+
+      if (statusEl) {
+        const tpl = statusEl.dataset.template ?? '{count}';
+        statusEl.textContent = tpl.replace('{count}', String(visibleCount));
+      }
     });
   });
 </script>
@@ -116,9 +130,15 @@ const topTags = [...tagCounts.entries()]
   }
 
   .filter-pill.active {
-    background: linear-gradient(125deg, #6d28d9, #0891b2);
+    background: linear-gradient(125deg, #6d28d9, #0e7490);
     border-color: transparent;
     color: #ffffff;
     box-shadow: 0 6px 18px -5px rgba(109, 40, 217, 0.5);
+  }
+
+  @media (pointer: coarse) {
+    .filter-pill {
+      min-block-size: 2.5rem;
+    }
   }
 </style>

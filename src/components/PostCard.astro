@@ -23,7 +23,7 @@ const dateStr = formatDate(post.data.pubDate, lang);
     post.data.heroImage && (
       <img
         src={post.data.heroImage}
-        alt={post.data.title}
+        alt=""
         loading={featured ? 'eager' : 'lazy'}
         decoding="async"
       />
@@ -45,7 +45,7 @@ const dateStr = formatDate(post.data.pubDate, lang);
   <p class="snippet">{post.data.description}</p>
 
   <footer>
-    <ul class="tag-list">
+    <ul class="tag-list" role="list">
       {post.data.tags.slice(0, 3).map((tag) => <li class="badge">#{tag}</li>)}
     </ul>
     <span class="read-arrow" aria-hidden="true">→</span>

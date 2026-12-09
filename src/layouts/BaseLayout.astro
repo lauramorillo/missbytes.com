@@ -154,6 +154,7 @@ function isCurrentNav(href: string): boolean {
     ></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">{t(lang, 'nav.skipToContent')}</a>
     <slot name="top-progress" />
 
     <header class="site-header" id="site-header">
@@ -253,7 +254,7 @@ function isCurrentNav(href: string): boolean {
             class="control-pill lang-pill"
             href={switchHref}
             hreflang={otherLang}
-            title={t(lang, 'nav.langSwitch')}
+            aria-label={`${t(lang, 'nav.langSwitchShort')} · ${t(lang, 'nav.langSwitch')}`}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="10" />
@@ -301,7 +302,7 @@ function isCurrentNav(href: string): boolean {
       })();
     </script>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
 

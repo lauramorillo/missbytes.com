@@ -20,7 +20,7 @@ Estas imágenes están basadas en [esteogramas](http://es.wikipedia.org/wiki/Est
 
 Yo los descubrí hace unos 17 años, cuando siendo niña mi padre me regaló el primer libro de Ojo Mágico y aún me sigue resultando algo muy curioso. Pero lo que he descubierto hoy, aunque seguro que existe desde hace mucho, es [esta página](http://www.flash-gear.com/stereo/) en la que puedes dibujar tus propias imágenes y no he podido resistir la tentación de crear una que espero que os guste a aquellos que os animeis a intentar verla.
 
-![](/images/blog/wp/2011-01-ojomagico.gif)
+![Estereograma de patrón repetitivo en tonos rojos, naranjas y violetas que oculta una figura tridimensional dibujada por la autora](/images/blog/wp/2011-01-ojomagico.gif)
 
 Para aquellos que os animeis a intentar verlo y que no conozcais las técnicas os las pongo:
 

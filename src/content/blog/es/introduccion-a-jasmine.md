@@ -78,11 +78,11 @@ it devuelve 0 cuando recibe una cadena vacía <<< FAILURE!
 
 También podemos ver la salida producida en el archivo *target/jasmine/ManualSpecRunner.html.*
 
-*![](/images/blog/wp/2010-11-runnerconfallo.jpg)*
+*![Informe de Jasmine en rojo con un fallo de ReferenceError indicando que la función Add no está definida](/images/blog/wp/2010-11-runnerconfallo.jpg)*
 
 Como no hemos definido el método Add no puede encontrarlo. Así que vamos a crear un fichero Javascript en *Other Sources/Javascript*con dicho método. Definimos en él la función Add(cadenaASumar), pero lo dejamos de momento vacío y volvemos a ajecutar los tests, si actualizamos *ManualSpecRunner.html*vemos que el error ha cambiado y lo que no sindica es que no se obtiene el resultado esperado.
 
-![](/images/blog/wp/2010-11-runnerconfallo2.jpg)
+![Informe de Jasmine en rojo mostrando el fallo Expected undefined to be 0 en la especificación de string_calculator](/images/blog/wp/2010-11-runnerconfallo2.jpg)
 
 Para arreglar el test lo más sencillo es que hagamos que el método devuelva siempre '0', quedando el código
 
@@ -92,7 +92,7 @@ Para arreglar el test lo más sencillo es que hagamos que el método devuelva si
 
 Y para comprobar que funciona no hace falta que volvamos a ejecutar la opción de test, únicamente bastará con que actualicemos *ManualSpecRunner.html*y como únicamente hemos actualizado ficheros que ya teníamos creados en javascript se actualizan todos los cambios, ¡y por fin vemos un bonito verde como resultado!
 
-![](/images/blog/wp/2010-11-runnersinfallo.jpg)
+![Informe de Jasmine en verde confirmando una especificación ejecutada sin fallos](/images/blog/wp/2010-11-runnersinfallo.jpg)
 
 Creo que ya ha quedado bien introducido Jasmine, así que como tarea os dejo que probeis a continuar la kata.
 

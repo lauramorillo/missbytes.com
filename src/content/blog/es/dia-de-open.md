@@ -32,7 +32,7 @@ El tablón inicial quedó creado, pero como aún quedaban algunos huecos contand
 
 La primera charla en la que me metí se titulaba ***"Doctor, Doctor... Modelo Anémico"*** y había sido propuesta por [Kinisoftware](http://twitter.com/kinisoftware) y [Jacegu](http://twitter.com/jacegu).
 
-![](/images/blog/wp/2011-01-img_20110108_102959.jpg)
+![Kinisoftware y Jacegu con camisetas de Eden sentados frente a la pantalla de proyección moderando la charla sobre modelo anémico](/images/blog/wp/2011-01-img_20110108_102959.jpg)
 
 En ella inicialmente se dio una definición simple y directa sobre qué es un modelo anémico: tener objetos del dominio con únicamente métodos getters y setters, sin más lógica, únicamente contenedores de datos. Empezamos a discutir por qué este modelo de datos no es bueno y se mostraron unos cuantos argumentos:
 
@@ -52,7 +52,7 @@ Pero un problema que nos encontramos cuando intentamos evitar modelos anémicos 
 
 La siguiente charla en la que estuve fue ***"Mockear"***propuesta por [Emma](http://twitter.com/hell03610).
 
-![](/images/blog/wp/2011-01-img_20110108_114856.jpg)
+![Emma interviniendo sentada en un círculo de sillas durante la sesión sobre tests con mocks y dobles de prueba](/images/blog/wp/2011-01-img_20110108_114856.jpg)
 
 En esta charla partíamos de la pregunta de si era buena realizar tests con mocks o no. Al principio no entendimos bien de dónde surgía la duda hasta que empezamos a aclarar algunos términos y es que antes de pensar si mockear o no tuvimos que explicar un poco algunos términos de los distintos tipos de [dobles de objetos](http://www.martinfowler.com/bliki/TestDouble.html) que algunos no estábamos viendo como diferentes pero que en el planteamiento de la charla sí eran diferentes:
 
@@ -70,7 +70,7 @@ Así que la conclusión de esta reunión yo creo que fue que tienes que usar cad
 
 La siguiente charla en la que me metí fue ***"Código Expresivo"***propuesta también por [Kinisoftware](http://twitter.com/kinisoftware) y [Jacegu](http://twitter.com/jacegu), que llevaban tiempo hablándolo con [Alberto Peña](http://twitter.com/plagelao) a quien al final la gripe le tuvo en cama gran parte del día.
 
-![](/images/blog/wp/2011-01-img_20110108_130240.jpg)
+![Grupo reducido de desarrolladores debatiendo en corro junto a una escalera durante la sesión sobre código expresivo](/images/blog/wp/2011-01-img_20110108_130240.jpg)
 
 La idea de esta charla era hablar un poco sobre el [Clean Code](http://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882), un libro que muchos consideran que debería darse a un programador nada más aprender a programar.
 
@@ -90,9 +90,9 @@ En la siguiente hora me quería meter en una propuesta de [Germán](http://twitt
 
 Pero en la última sesión tenía claro que quería ver un poco de Clojure, así que me metí en la sesión ***"Clojure Koans*"**.
 
-![](/images/blog/wp/2011-01-img_20110108_165603.jpg)
+![Asistentes siguiendo la sesión práctica de Clojure Koans alrededor de un portátil conectado a un proyector](/images/blog/wp/2011-01-img_20110108_165603.jpg)
 
-![](/images/blog/wp/2011-01-img_20110108_165609.jpg)
+![Participante de pie junto a la pantalla donde se proyecta el código con ejercicios de igualdad de Clojure Koans](/images/blog/wp/2011-01-img_20110108_165609.jpg)
 
 En esta sesión nos pusimos manos a la obra con más ganas que experiencia a experimentar con las [Clojure Koans](http://skim.la/2010/07/28/clojure-koans-is-awesome/) utilizando el formato de [randori](http://www.weromans.com/grasping_freedom). Aunque sólo nos dio tiempo de hacer unas cuantas estuvo bastante bien como toma de contacto con Clojure, ya que para mí que vengo principalmente de lenguajes con orientación a objetos un primer vistazo a Clojure asusta jeje.
 

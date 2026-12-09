@@ -16,27 +16,27 @@ Este fin de semana ha tenido lugar en Madrid el Agile Coaches Gathering Madrid (
 
 Debo decir que al principio dudé de si apuntarme puesto que mi perfil es técnico, pero sentía una cierta curiosidad por esto del coaching y la gestión de equipos, así que al final me animé, ¡y me alegro de haberlo hecho!
 
-![](/images/blog/wp/2011-02-img_20110204_194958.jpg)
+![Asistentes reunidos de pie y sentados escuchando la bienvenida del viernes en el Agile Coaches Gathering Madrid](/images/blog/wp/2011-02-img_20110204_194958.jpg)
 
 <!--more-->Como en todo Open, el viernes, tras una presentación de Raquel Laina ([@rlaina](http://twitter.com/#!/rlaina/)) y Rachel Davies([@rachelcdavies](http://twitter.com/#!/rachelcdavies)), que fueron unas grandes anfitrionas del evento, empezamos a proponer los temas para las sesiones del sábado.
 
-![](/images/blog/wp/2011-02-img_20110204_195011.jpg)
+![Asistente sonriendo en primer plano durante la sesión inaugural del viernes por la tarde](/images/blog/wp/2011-02-img_20110204_195011.jpg)
 
-![](/images/blog/wp/2011-02-img_20110204_195110.jpg)
+![Participantes escuchando con atención las propuestas iniciales de temas desde un lateral de la sala](/images/blog/wp/2011-02-img_20110204_195110.jpg)
 
-![](/images/blog/wp/2011-02-img_20110204_201109.jpg)
+![Participante presentando su propuesta junto a la pizarra blanca frente al círculo de asistentes con rotuladores en el suelo](/images/blog/wp/2011-02-img_20110204_201109.jpg)
 
 En esta ocasión sí que me animé a plantear una sesión, quería que la agente me ayudara a definir qué es un coach y cuáles son sus tareas, y como Rodrigo Corral([@r_corral](http://twitter.com/#!/r_corral)) y Roberto Canales([@rcanales](http://twitter.com/#!/rcanalesmora)) tenían dudas parecidas ya que se planteaban también qué es un coach y qué no y si los coach son psicólogos, decidimos juntarlas todas en una misma sesión.
 
 El tablón quedó definido y preparado, aunque iría sufriendo algunas modificaciones durante el día siguiente.
 
-![](/images/blog/wp/2011-02-img_20110204_203038.jpg)
+![Pizarra blanca con la agenda de cuatro salas organizada con notas adhesivas de colores por franjas horarias](/images/blog/wp/2011-02-img_20110204_203038.jpg)
 
 Había cuatro salas y daba tiempo a cuatro sesiones por la mañana y tres por la tarde, pero al final como no salían más sesiones decidimos dejar la última hora libre para que así la gente que venía de fuera y tenía que volverse el sábado a casa pudiera irse antes.
 
 También aproveché para hacerle una foto a los principios de los Open Space ya que teniéndolos en cuenta es como se saca más partido a este tipo de eventos.
 
-![](/images/blog/wp/2011-02-img_20110204_203503.jpg)
+![Detalle de la pizarra con los cuatro principios del Open Space y la ley de los dos pies escritos a mano](/images/blog/wp/2011-02-img_20110204_203503.jpg)
 
 El sábado llegamos con muchas ganas, aunque con algo de sueño, pero con ayuda del café, el té, el zumo y los pastelitos varios que nos estaban esperando a nuestra llegada nos pusimos las pilas enseguida, ¡listos para comenzar con las sesiones!
 
@@ -44,9 +44,9 @@ El sábado llegamos con muchas ganas, aunque con algo de sueño, pero con ayuda 
 
 Adrián empezó introduciéndonos qué era eso del Círculo de 7, un grupo de mujeres que se unió para buscar formas de ayudar a otras mujeres, un ejemplo de círculo de apoyo. [Aquí](http://www.collectivewisdominitiative.org/papers/circleof7_interv.htm) hay una entrevista en la que cuentan mucho sobre ellas. La idea de Adrián era presentar ese círculo y plantear que quizás podría existir algo así para que las personas que se dediquen al coaching puedan apoyarse en otras personas y consultar nuevas opiniones y puntos de vista sobre los problemas con los que se encuentran en su camino. Empezamos a discutir de que puede ser cierto que el coach a veces se sienta solo y necesite de alguien a su alrededor con quien poder contar para que le ayude, pero muchas veces no tiene a quien pedir ayuda u opinión o con quien compartir las alegrías de los éxitos. Enrique Comba([@ecomba](http://twitter.com/#!/ecomba)) propuso que contáramos con gente que conozcamos para hablar con ellos, aunque no sean personas que estén cerca, para ello tenemos herramientas como Skype. Pero, aunque hables con una persona un rato, ¿es de utilidad esa charla?¿puede alguien aconsejarte sin tener la misma información que tú tienes de primera mano? Creo que sí, y muchos de los allí presentes también, porque si la [técnica del patito de goma](http://developerscookbook.blogspot.com/2010/11/la-tecnica-del-patito-de-goma.html) funciona en los programadores, ¿por qué no va a funcionar con los coach? Y si además se lo cuentas a otra persona, te puede contestar, cosa que espero no me haga nunca un patito de goma :p. Además, Roberto Canales también apuntó otro dato relacionado con la [programación neurolingüística](http://es.wikipedia.org/wiki/Programación_neurolingü%C3%ADstica), y es que a veces ante un problema tú ya tienes una solución pensada, pero necesitas que alguien te la reafirme.
 
-![](/images/blog/wp/2011-02-img_20110205_092541.jpg)
+![Adrián Silva de pie explicando la dinámica Circle of 7 ante varios participantes sentados en un banco acolchado rojo](/images/blog/wp/2011-02-img_20110205_092541.jpg)
 
-![](/images/blog/wp/2011-02-img_20110205_092705.jpg)
+![Cuatro asistentes siguiendo con atención el debate sobre redes de apoyo entre coaches en la sala del banco rojo](/images/blog/wp/2011-02-img_20110205_092705.jpg)
 
 Así que vista la necesidad que tenemos de hablar con otras personas, Adrián comenzó a hacer una lista para que todo aquel que estuviera dispuesto a escuchar lo que alguien quisiera contarle se apuntara y yo ya dije que quien quiera puede contar conmigo, ¿se apunta alguien más?
 
@@ -54,9 +54,9 @@ Así que vista la necesidad que tenemos de hablar con otras personas, Adrián co
 
 Esta es la sesión que tenía en mente desde el principio, ya que era la información que quería obtener de este evento. La primera definición de un coach con la que empezamos fue que un coach es un Scrum Master poco involucrado, cuya misión es la de guiar en el camino pero sin ser miembro del equipo para de esta forma tener una visión desde fuera. Es alguien que hace de mentor. Un coach es la persona que sirve de motivación para que se adquieran compromisos que sin una motivación externa no se alcanzarían, tiene que transmitir entusiasmo y saber hacer llegar los principios ágiles consiguiendo hacer que la gente sea consciente de la necesidad del cambio, tiene que ser capaz de aportar soluciones a los problemas claros y conducir las discusiones en los problemas en los que sea necesario discutir y sobre todo tiene que ser una persona que haga una escucha activa de lo que le cuentan las personas a quienes tiene que ayudar.
 
-![](/images/blog/wp/2011-02-img_20110205_105524.jpg)
+![Participantes debatiendo qué es y qué funciones tiene un coach ágil sentados en la sala Regin](/images/blog/wp/2011-02-img_20110205_105524.jpg)
 
-![](/images/blog/wp/2011-02-img_20110205_105536.jpg)
+![Roberto Canales interviniendo con la mano levantada mientras otros asistentes escuchan y toman notas en el círculo](/images/blog/wp/2011-02-img_20110205_105536.jpg)
 
 Pero en una empresa existen casi siempre distintos niveles, y según el nivel en el que te encuentres posees mayor visión en anchura o mayor visión en profundidad de distintos temas (no es igual la perspectiva que tiene el director de la empresa que el jefe de un equipo). Ante esto surge una pregunta, ¿entonces puede una sola persona ayudar en todos los niveles? Mi conclusión después de todo lo que se estuvo hablando es que una sola persona no te vale para todo, que si alguien quiere un coach tiene que saber para qué lo quiere y buscar una persona con las cualidades que necesite, porque no es lo mismo aconsejar a un equipo de desarrollo que al director de la empresa.
 
@@ -82,27 +82,27 @@ Así que salieron muchas ideas que son fácilmente aplicables para mejorar nuest
 
 En esta charla Enrique nos dibujó una gráfica parecida a esta:
 
-![](/images/blog/wp/2011-02-dip1.jpg)
+![Gráfica de productividad en el tiempo desde el inicio, pasando por el bache de pérdidas hasta la meta y recuperación](/images/blog/wp/2011-02-dip1.jpg)
 
 En ella se muestra cómo puede estar relacionada la productividad de un equipo en el proceso de aprendizaje. Cuando se parte de un punto, el inicio, se está acostumbrado a trabajar de una forma y cuando se empieza a aprender algo nuevo primero hay un período de un poco de caos, para pasar después a un período en el que el equipo empieza a producir menos, pero no porque las nuevas técnicas no funcionen, sino porque en el proceso de aprendizaje es normal que haya una época en la que las cosas van peor, hasta que poco a poco se va aprendiendo y muy lentamente se van produciendo mejoras hasta que se llega a la meta planteada. Ante este problema surgen muchas preguntas: ¿cómo consigues que la gente no corra de vuelta al punto inicial en cuanto noten que no están mejorando inicialmente sino empeorando?¿cómo vendes que después de llegar a la meta se necesita que pase un tiempo hasta que se recuperen las pérdidas producidas por el aprendizaje y solo después de ese período obtendrás beneficios?¿cómo convences de que dependiendo del estado en el que se encuentre el equipo puede no merecer la pena el cambio porque el coste va a ser tan grande que posiblemente no se recupere?
 
 De todas esas preguntas la única para las que salieron respuestas fue a evitar que el equipo vuelva al punto de partida. Una de las posibles formas puede ser que haya alguien con peso en la empresa que se haga responsable de los problemas y que el equipo sepa que esa persona va a evitar que nadie les meta presión o les recrimine a ellos el ir más lento y también para evitar esa tentación de volver a lo seguro es necesario que los cambios sean graduales y poco a poco para que la curva sea un hueco pequeño y no un socavón insalvable.
 
-![](/images/blog/wp/2011-02-img_20110205_1311281.jpg)
+![Enrique Comba dibujando la curva de aprendizaje en un rotafolio frente a los asistentes de la sesión Overcoming the dip](/images/blog/wp/2011-02-img_20110205_1311281.jpg)
 
-![](/images/blog/wp/2011-02-img_20110205_131139.jpg)
+![Asistentes tomando notas y fotografiando el rotafolio desde el banco rojo durante la charla de Enrique Comba](/images/blog/wp/2011-02-img_20110205_131139.jpg)
 
 ¿Y cómo saber después del camino que has llegado a tu meta? Cuando usas la práctica a la que querías llegar cuando llegan los momentos de estrés.
 
 Después de tanta charla el hambre ya empezaba a apretar, pero por suerte los organizadores se encargaron de prepararnos esta deliciosa comida que nos sirvió a todos para reponer fuerzas.
 
-![](/images/blog/wp/2011-02-img_20110205_141859.jpg)
+![Asistentes sirviéndose comida alrededor de una mesa larga con paella, tortilla, croquetas, embutidos y bebidas](/images/blog/wp/2011-02-img_20110205_141859.jpg)
 
-![](/images/blog/wp/2011-02-img_20110205_141907.jpg)
+![Participantes llenando sus platos y conversando junto a la mesa del almuerzo durante el descanso del mediodía](/images/blog/wp/2011-02-img_20110205_141907.jpg)
 
 Y en el ratito que quedó después de comer mientras algunos fomentaban charlas espontáneas que surgían en distintas salas, otros aprovechaban para poner un poco de orden en las ideas recibidas en el día.
 
-![](/images/blog/wp/2011-02-img_20110205_144544.jpg)
+![Asistente sentado ante un escritorio ordenando y escribiendo notas en su cuaderno junto a un refresco tras la comida](/images/blog/wp/2011-02-img_20110205_144544.jpg)
 
 **Pregunta de la felicidad o el milagro nocturno, Roberto Canales**
 
@@ -128,6 +128,6 @@ Para mí fue una actividad muy divertida y de la que aprendí mucho porque en la
 
 En la retrospectiva hicimos una ronda en la que cada uno de los asistentes contaba un poco sobre con qué idea venía y qué cosas se llevaba o qué cosas cambiaría y prácticamente lo único que algunas personas habrían cambiado habría sido que no hubiera tantos tracks, así que creo que se puede afirmar que fue un éxito.
 
-![](/images/blog/wp/2011-02-img_20110205_175012.jpg)
+![Rachel Davies facilitando de pie junto a la pizarra la ronda de retrospectiva final con todos los asistentes en círculo](/images/blog/wp/2011-02-img_20110205_175012.jpg)
 
 Gracias a [Eden Development](http://edendevelopment.co.uk/), a [Decide](http://www.decidesoluciones.es/), Raquel Laina y Rachel Davies por este evento porque, aunque no me vaya a dedicar profesionalmente a ser únicamente un coach, para mí ha sido una gran oportunidad de aprender muchas cosas que sé que puedo aplicar en mi día a día para intentar que mejore el entorno en el que me encuentre, haciéndome más feliz a mí misma y a los de mi entorno.

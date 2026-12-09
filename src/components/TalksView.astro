@@ -55,7 +55,7 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
     <header class="page-hero">
       <div class="talks-hero-split">
         <div class="talks-hero-copy">
-          <span class="hero-tag">GOOGLE DEVELOPER EXPERT · 2018 – 2026</span>
+          <span class="hero-tag" lang="en">GOOGLE DEVELOPER EXPERT · 2018 – 2026</span>
           <h1>{t(lang, 'talks.title')}</h1>
           <p class="lead">{t(lang, 'talks.subtitle')}</p>
         </div>
@@ -114,9 +114,10 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
           role="tab"
           id="tab-btn-catalog"
           aria-selected="true"
+          tabindex="0"
           aria-controls="panel-catalog"
         >
-          🎤 {t(lang, 'talks.tabCatalog')} ({talks.length})
+          <span aria-hidden="true">🎤 </span>{t(lang, 'talks.tabCatalog')} ({talks.length})
         </button>
         <button
           class="tab-btn"
@@ -124,9 +125,10 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
           role="tab"
           id="tab-btn-timeline"
           aria-selected="false"
+          tabindex="-1"
           aria-controls="panel-timeline"
         >
-          🗓️ {t(lang, 'talks.tabTimeline')} ({timeline.length})
+          <span aria-hidden="true">🗓️ </span>{t(lang, 'talks.tabTimeline')} ({timeline.length})
         </button>
         <button
           class="tab-btn"
@@ -134,9 +136,10 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
           role="tab"
           id="tab-btn-media"
           aria-selected="false"
+          tabindex="-1"
           aria-controls="panel-media"
         >
-          ▶️ {t(lang, 'talks.tabMedia')} ({mediaAppearances.length})
+          <span aria-hidden="true">▶️ </span>{t(lang, 'talks.tabMedia')} ({mediaAppearances.length})
         </button>
         <button
           class="tab-btn"
@@ -144,29 +147,36 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
           role="tab"
           id="tab-btn-community"
           aria-selected="false"
+          tabindex="-1"
           aria-controls="panel-community"
         >
-          🤝 {t(lang, 'talks.tabCommunity')} ({communities.length})
+          <span aria-hidden="true">🤝 </span>{t(lang, 'talks.tabCommunity')} ({communities.length})
         </button>
       </div>
     </header>
 
     <!-- Panel 1: Grouped Talks & Workshops Catalog -->
     <section id="panel-catalog" role="tabpanel" aria-labelledby="tab-btn-catalog">
-      <div class="subfilter-bar" role="toolbar">
-        <button class="subfilter-pill active" type="button" data-talk-filter="all">
+      <div class="subfilter-bar" role="group" aria-label={t(lang, 'talks.filterGroupAria')}>
+        <button class="subfilter-pill active" type="button" data-talk-filter="all" aria-pressed="true">
           {t(lang, 'talks.filterAll')}
         </button>
-        <button class="subfilter-pill" type="button" data-talk-filter="talk">
-          🎤 {t(lang, 'talks.filterTalks')}
+        <button class="subfilter-pill" type="button" data-talk-filter="talk" aria-pressed="false">
+          <span aria-hidden="true">🎤 </span>{t(lang, 'talks.filterTalks')}
         </button>
-        <button class="subfilter-pill" type="button" data-talk-filter="workshop">
-          ⚡ {t(lang, 'talks.filterWorkshops')}
+        <button class="subfilter-pill" type="button" data-talk-filter="workshop" aria-pressed="false">
+          <span aria-hidden="true">⚡ </span>{t(lang, 'talks.filterWorkshops')}
         </button>
-        <button class="subfilter-pill" type="button" data-talk-filter="video">
-          ▶️ {t(lang, 'talks.filterVideo')}
+        <button class="subfilter-pill" type="button" data-talk-filter="video" aria-pressed="false">
+          <span aria-hidden="true">▶️ </span>{t(lang, 'talks.filterVideo')}
         </button>
       </div>
+      <p
+        id="talks-filter-status"
+        class="sr-only"
+        aria-live="polite"
+        data-template={t(lang, 'talks.filterResultsStatus')}
+      ></p>
 
       <div class="talks-stack" id="talks-catalog-stack">
         {
@@ -216,7 +226,7 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
                 <div class="talk-body">
                   <p class="talk-summary">{talk.data.summary[lang]}</p>
 
-                  <ul class="tag-list">
+                  <ul class="tag-list" role="list">
                     {talk.data.tags.map((tag) => (
                       <li class="badge">#{tag}</li>
                     ))}
@@ -235,7 +245,8 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
                           target="_blank"
                           rel="noopener"
                         >
-                          ▶️ {t(lang, 'talks.watchVideo')}
+                          <span aria-hidden="true">▶️ </span>{t(lang, 'talks.watchVideo')}
+                          <span class="sr-only"> — {talk.data.title[lang]}</span>
                         </a>
                       )}
                       {talk.data.slidesWebUrl && (
@@ -245,7 +256,8 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
                           target="_blank"
                           rel="noopener"
                         >
-                          🖥️ {t(lang, 'talks.slidesFirebase')}
+                          <span aria-hidden="true">🖥️ </span>{t(lang, 'talks.slidesFirebase')}
+                          <span class="sr-only"> — {talk.data.title[lang]}</span>
                         </a>
                       )}
                       {talk.data.slidesPdfUrl && (
@@ -255,7 +267,8 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
                           target="_blank"
                           rel="noopener"
                         >
-                          📄 {t(lang, 'talks.slidesPdf')}
+                          <span aria-hidden="true">📄 </span>{t(lang, 'talks.slidesPdf')}
+                          <span class="sr-only"> — {talk.data.title[lang]}</span>
                         </a>
                       )}
                       {talk.data.slidesPptxUrl && (
@@ -265,7 +278,8 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
                           target="_blank"
                           rel="noopener"
                         >
-                          📊 {t(lang, 'talks.slidesPptx')}
+                          <span aria-hidden="true">📊 </span>{t(lang, 'talks.slidesPptx')}
+                          <span class="sr-only"> — {talk.data.title[lang]}</span>
                         </a>
                       )}
                       {talk.data.repoUrl && (
@@ -275,7 +289,8 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
                           target="_blank"
                           rel="noopener"
                         >
-                          💻 {t(lang, 'talks.workshopRepo')}
+                          <span aria-hidden="true">💻 </span>{t(lang, 'talks.workshopRepo')}
+                          <span class="sr-only"> — {talk.data.title[lang]}</span>
                         </a>
                       )}
                     </div>
@@ -285,22 +300,22 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
                     <h3 class="editions-title">
                       {t(lang, 'talks.whereDelivered')} ({sortedEvents.length})
                     </h3>
-                    <ul class="editions-list">
+                    <ul class="editions-list" role="list">
                       {sortedEvents.map((ev) => (
                         <li class="edition-row">
                           <span class="edition-date">{formatDate(ev.date, lang)}</span>
                           <strong class="edition-name">
                             {ev.eventUrl ? (
                               <a href={ev.eventUrl} target="_blank" rel="noopener">
-                                {ev.name} ↗
+                                {ev.name} <span aria-hidden="true">↗</span>
                               </a>
                             ) : (
                               ev.name
                             )}
                           </strong>
-                          <span class="edition-loc">📍 {ev.location}</span>
+                          <span class="edition-loc"><span aria-hidden="true">📍 </span>{ev.location}</span>
                           {ev.attendees && (
-                            <span class="badge">👥 {ev.attendees}</span>
+                            <span class="badge"><span aria-hidden="true">👥 </span>{ev.attendees}</span>
                           )}
                           <span class="badge">{ev.lang.toUpperCase()}</span>
                           {ev.videoUrl && (
@@ -310,7 +325,8 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
                               target="_blank"
                               rel="noopener"
                             >
-                              ▶ {t(lang, 'talks.editionVideo')}
+                              <span aria-hidden="true">▶ </span>{t(lang, 'talks.editionVideo')}
+                              <span class="sr-only"> — {ev.name} ({talk.data.title[lang]})</span>
                             </a>
                           )}
                         </li>
@@ -332,17 +348,17 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
           timelineByYear.map(([year, items]) => (
             <div class="year-block">
               <div class="year-header">
-                <span class="year-badge text-aurora">{year}</span>
-                <span class="badge">{items.length} {lang === 'es' ? 'sesiones' : 'sessions'}</span>
+                <h2 class="year-badge text-aurora">{year}</h2>
+                <span class="badge">{t(lang, 'talks.sessionsCount', { count: items.length })}</span>
               </div>
-              <ol class="timeline-rail">
+              <ol class="timeline-rail" role="list">
                 {items.map((ev) => (
                   <li class="card timeline-item">
                     <div class="timeline-top">
                       <time class="timeline-date" datetime={ev.date.toISOString()}>
                         {formatDate(ev.date, lang)}
                       </time>
-                      <span class="badge">📍 {ev.location}</span>
+                      <span class="badge"><span aria-hidden="true">📍 </span>{ev.location}</span>
                       <span
                         class:list={[
                           'badge',
@@ -353,12 +369,12 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
                           ? t(lang, 'talks.typeWorkshop')
                           : t(lang, 'talks.typeTalk')}
                       </span>
-                      {ev.attendees && <span class="badge">👥 {ev.attendees}</span>}
+                      {ev.attendees && <span class="badge"><span aria-hidden="true">👥 </span>{ev.attendees}</span>}
                     </div>
                     <h3>
                       {ev.eventUrl ? (
                         <a href={ev.eventUrl} target="_blank" rel="noopener">
-                          {ev.name} ↗
+                          {ev.name} <span aria-hidden="true">↗</span>
                         </a>
                       ) : (
                         ev.name
@@ -368,7 +384,9 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
                     {ev.canonicalVideo && (
                       <div class="timeline-actions">
                         <a href={ev.canonicalVideo} target="_blank" rel="noopener">
-                          ▶ {t(lang, 'talks.editionVideo')} ↗
+                          <span aria-hidden="true">▶ </span>{t(lang, 'talks.editionVideo')}
+                          <span class="sr-only"> — {ev.name} ({ev.talkTitle})</span>
+                          <span aria-hidden="true"> ↗</span>
                         </a>
                       </div>
                     )}
@@ -390,7 +408,9 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
               {item.youtubeId && (
                 <img
                   src={`https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`}
-                  alt={item.title[lang]}
+                  alt=""
+                  width="480"
+                  height="360"
                   loading="lazy"
                   decoding="async"
                 />
@@ -464,35 +484,68 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
 </BaseLayout>
 
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
   const panels = document.querySelectorAll<HTMLElement>('[role="tabpanel"]');
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const targetId = tab.getAttribute('aria-controls');
-      tabs.forEach((t) => {
-        const selected = t === tab;
-        t.classList.toggle('active', selected);
-        t.setAttribute('aria-selected', String(selected));
-      });
-      panels.forEach((panel) => {
-        panel.hidden = panel.id !== targetId;
-      });
+  function activateTab(nextTab: HTMLButtonElement, moveFocus = false) {
+    const targetId = nextTab.getAttribute('aria-controls');
+    tabs.forEach((t) => {
+      const selected = t === nextTab;
+      t.classList.toggle('active', selected);
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.id !== targetId;
+    });
+    if (moveFocus) {
+      nextTab.focus();
+    }
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(tab, false));
+    tab.addEventListener('keydown', (e) => {
+      let targetIdx: number | null = null;
+      if (e.key === 'ArrowRight') {
+        targetIdx = (idx + 1) % tabs.length;
+      } else if (e.key === 'ArrowLeft') {
+        targetIdx = (idx - 1 + tabs.length) % tabs.length;
+      } else if (e.key === 'Home') {
+        targetIdx = 0;
+      } else if (e.key === 'End') {
+        targetIdx = tabs.length - 1;
+      }
+      if (targetIdx !== null) {
+        e.preventDefault();
+        activateTab(tabs[targetIdx], true);
+      }
     });
   });
 
   const subfilters = document.querySelectorAll<HTMLButtonElement>('[data-talk-filter]');
   const talkCards = document.querySelectorAll<HTMLElement>('#talks-catalog-stack .talk-card');
+  const filterStatus = document.getElementById('talks-filter-status');
 
   subfilters.forEach((btn) => {
     btn.addEventListener('click', () => {
       const mode = btn.dataset.talkFilter ?? 'all';
-      subfilters.forEach((b) => b.classList.toggle('active', b === btn));
+      subfilters.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      let visibleCount = 0;
       talkCards.forEach((card) => {
         if (mode === 'all') card.hidden = false;
         else if (mode === 'video') card.hidden = card.dataset.hasVideo !== 'true';
         else card.hidden = card.dataset.type !== mode;
+        if (!card.hidden) visibleCount++;
       });
+      if (filterStatus) {
+        const tpl = filterStatus.dataset.template ?? '{count}';
+        filterStatus.textContent = tpl.replace('{count}', String(visibleCount));
+      }
     });
   });
 </script>
@@ -609,7 +662,7 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
   }
 
   .tab-btn.active {
-    background: linear-gradient(125deg, #6d28d9, #0891b2);
+    background: linear-gradient(125deg, #6d28d9, #0e7490);
     border-color: transparent;
     color: #ffffff;
     box-shadow: 0 8px 22px -6px rgba(109, 40, 217, 0.5);
@@ -753,13 +806,23 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
 
   .edition-video-pill {
     margin-inline-start: auto;
-    padding: 0.2rem 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.75rem;
+    padding: 0.25rem 0.72rem;
     border-radius: var(--radius-pill);
     background: var(--accent-rose-soft);
     color: var(--accent-rose);
     font-size: 0.76rem;
     font-weight: 700;
     text-decoration: none;
+  }
+
+  @media (pointer: coarse) {
+    .subfilter-pill,
+    .edition-video-pill {
+      min-block-size: 2.5rem;
+    }
   }
 
   /* Year-grouped Timeline */
@@ -777,6 +840,7 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
   }
 
   .year-badge {
+    margin: 0;
     font-family: var(--font-display);
     font-size: 2.1rem;
     font-weight: 800;
