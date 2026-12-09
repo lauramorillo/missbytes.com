@@ -11,6 +11,7 @@ summary:
   en: "How we architected a cost-effective, high-throughput data pipeline on Google Cloud combined with Gemini to process thousands of scattered traveler reviews across accommodation, gastronomy, and accessibility."
 tags: ["Google Cloud", "Data Pipelines", "Gemini", "Architecture"]
 languages: ["es"]
+slidesWebUrl: "https://detector-malaga.presentations.missbytes.com/"
 events:
   - name: "BiznagaFest 2026 · GDG Málaga"
     date: 2026-11-07

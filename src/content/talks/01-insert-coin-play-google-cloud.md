@@ -11,6 +11,7 @@ summary:
   en: "What goes on behind an online multiplayer game or millions of players hunting virtual creatures in the streets? We break down the massive infrastructure on Google Cloud that spins up game lobbies instantly, makes real-time decisions, and survives the biggest game launches in history."
 tags: ["Google Cloud", "Cloud Architecture", "Scalability", "Gaming", "Kubernetes"]
 languages: ["es", "en"]
+slidesWebUrl: "https://insert-coin.presentations.missbytes.com/"
 videoUrl: "https://www.youtube.com/watch?v=k0vOTmhI9xM&t=23s"
 events:
   - name: "DevFest Munich 2026"
