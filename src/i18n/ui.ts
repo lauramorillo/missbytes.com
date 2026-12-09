@@ -40,6 +40,8 @@ export const ui = {
     'blog.originallyOnMedium': 'Publicado originalmente en Medium',
     'blog.originallyOnWordpress': 'Archivo MissBytes',
     'blog.backToBlog': '← Todos los artículos',
+    'blog.authorBioShort':
+      'Ingeniera de software y plataformas Cloud desde 2007 y Google Developer Expert en Google Cloud. Compartiendo ingeniería y comunidad en mi blog desde 2010, hoy bajo MissBytes.',
 
     'talks.title': 'Charlas, Talleres & Comunidad',
     'talks.subtitle':
@@ -72,6 +74,8 @@ export const ui = {
     'talks.mediaPanel': 'Mesa redonda',
     'talks.mediaPodcast': 'Podcast',
     'talks.mediaInterview': 'Entrevista / Directo',
+    'talks.stagePhotoAlt':
+      'Laura Morillo-Velarde impartiendo una charla en DevFest Munich con camiseta de Google Developer Expert y pasador Pokéball',
 
     'cv.title': 'Trayectoria & CV',
     'cv.printBtn': 'Descargar / Imprimir PDF',
@@ -90,6 +94,8 @@ export const ui = {
 
     'footer.tagline': 'Desarrollo de software, plataformas Cloud y comunidad desde mi propio rincón de internet.',
     'footer.rss': 'RSS',
+    'photo.creditPrefix': 'Foto:',
+    'photo.footerCredit': 'Fotografía en DevFest Munich:',
   },
   en: {
     'nav.home': 'Home',
@@ -130,6 +136,8 @@ export const ui = {
     'blog.originallyOnMedium': 'Originally published on Medium',
     'blog.originallyOnWordpress': 'MissBytes Archive',
     'blog.backToBlog': '← All articles',
+    'blog.authorBioShort':
+      'Software & Cloud Platform Engineer since 2007 and Google Developer Expert in Google Cloud. Writing about engineering and community since 2010 — today at MissBytes.',
 
     'talks.title': 'Talks, Workshops & Community',
     'talks.subtitle':
@@ -162,6 +170,8 @@ export const ui = {
     'talks.mediaPanel': 'Panel / Roundtable',
     'talks.mediaPodcast': 'Podcast',
     'talks.mediaInterview': 'Interview / Live',
+    'talks.stagePhotoAlt':
+      'Laura Morillo-Velarde speaking on stage at DevFest Munich wearing a Google Developer Expert shirt with a Pokéball clicker',
 
     'cv.title': 'Journey & Resume',
     'cv.printBtn': 'Download / Print PDF',
@@ -180,6 +190,8 @@ export const ui = {
 
     'footer.tagline': 'Software development, Cloud platforms, and community — from my own corner of the web.',
     'footer.rss': 'RSS',
+    'photo.creditPrefix': 'Photo:',
+    'photo.footerCredit': 'DevFest Munich photography:',
   },
 } as const;
 

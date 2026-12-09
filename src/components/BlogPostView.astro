@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { t, localePath, type Lang } from '../i18n/ui';
+import { cvByLang } from '../data/cv';
 import {
   getPostUrl,
   estimateReadingTime,
@@ -16,6 +17,7 @@ interface Props {
 }
 
 const { post, lang } = Astro.props;
+const profile = cvByLang[lang];
 const { Content } = await render(post);
 const counterpart = await findTranslatedCounterpart(post);
 const alternateUrl = counterpart
@@ -32,6 +34,7 @@ const dateStr = formatDate(post.data.pubDate, lang);
   lang={lang}
   alternateUrl={alternateUrl}
   ogImage={post.data.heroImage}
+  ogType="article"
   analyticsTag={post.data.translationKey}
 >
   <div id="reading-progress" slot="top-progress"></div>
@@ -43,6 +46,11 @@ const dateStr = formatDate(post.data.pubDate, lang);
 
     <header class="article-header">
       <div class="article-meta">
+        <a class="article-author-inline" href={localePath(lang, '/cv/')}>
+          <img src={profile.avatar} alt="" width="22" height="22" />
+          <span>{profile.name}</span>
+        </a>
+        <span>·</span>
         <time datetime={post.data.pubDate.toISOString()}>{dateStr}</time>
         <span>·</span>
         <span>{mins} {t(lang, 'blog.minRead')}</span>
@@ -68,6 +76,30 @@ const dateStr = formatDate(post.data.pubDate, lang);
     <div class="prose card">
       <Content />
     </div>
+
+    <footer class="article-author-card card card-aurora">
+      <a class="article-author-avatar-link" href={localePath(lang, '/cv/')} aria-hidden="true" tabindex="-1">
+        <img
+          class="article-author-avatar"
+          src={profile.avatar}
+          alt=""
+          width="64"
+          height="64"
+          loading="lazy"
+        />
+      </a>
+      <div class="article-author-body">
+        <div class="article-author-top">
+          <strong>{profile.name}</strong>
+          <span class="badge badge-brand">☁️ {profile.badge}</span>
+        </div>
+        <p>{t(lang, 'blog.authorBioShort')}</p>
+        <div class="article-author-links">
+          <a href={localePath(lang, '/cv/')}>{t(lang, 'home.ctaCv')} →</a>
+          <a href={localePath(lang, '/talks/')}>{t(lang, 'home.ctaTalks')} →</a>
+        </div>
+      </div>
+    </footer>
   </article>
 </BaseLayout>
 
@@ -160,6 +192,96 @@ const dateStr = formatDate(post.data.pubDate, lang);
     font-family: var(--font-mono);
     font-size: 0.82rem;
     color: var(--text-muted);
+  }
+
+  .article-author-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .article-author-inline:hover {
+    color: var(--brand);
+  }
+
+  .article-author-inline img {
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-strong);
+  }
+
+  .article-author-card {
+    margin-block-start: 1.75rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.15rem;
+    padding: 1.35rem 1.5rem;
+  }
+
+  @media (max-width: 560px) {
+    .article-author-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .article-author-avatar-link {
+    flex-shrink: 0;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--aurora-1), var(--aurora-2), var(--aurora-3));
+  }
+
+  .article-author-avatar {
+    inline-size: 3.75rem;
+    block-size: 3.75rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--bg-surface);
+  }
+
+  .article-author-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .article-author-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .article-author-top strong {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+  }
+
+  .article-author-body p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .article-author-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-block-start: 0.15rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .article-author-links a {
+    text-decoration: none;
   }
 
   .prose {

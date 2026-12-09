@@ -16,7 +16,14 @@ const cv = cvByLang[lang];
     <header class="cv-top-card card card-aurora">
       <div class="cv-identity">
         <div class="cv-avatar-ring">
-          <img src={cv.avatar} alt={cv.name} width="128" height="128" />
+          <img
+            src={cv.avatar}
+            alt={cv.name}
+            title={`${cv.name} · ${t(lang, 'photo.creditPrefix')} Rainer Häckl (DevFest Munich)`}
+            width="128"
+            height="128"
+            fetchpriority="high"
+          />
         </div>
         <div class="cv-title-group">
           <div class="cv-pills-row no-print">

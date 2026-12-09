@@ -45,12 +45,48 @@ for (const item of timeline) {
 const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
 ---
 
-<BaseLayout title={t(lang, 'talks.title')} description={t(lang, 'talks.subtitle')} lang={lang}>
+<BaseLayout
+  title={t(lang, 'talks.title')}
+  description={t(lang, 'talks.subtitle')}
+  lang={lang}
+  ogImage="/images/talks-munich-stage.jpg"
+>
   <div class="container">
     <header class="page-hero">
-      <span class="hero-tag">GOOGLE DEVELOPER EXPERT · 2018 – 2026</span>
-      <h1>{t(lang, 'talks.title')}</h1>
-      <p class="lead">{t(lang, 'talks.subtitle')}</p>
+      <div class="talks-hero-split">
+        <div class="talks-hero-copy">
+          <span class="hero-tag">GOOGLE DEVELOPER EXPERT · 2018 – 2026</span>
+          <h1>{t(lang, 'talks.title')}</h1>
+          <p class="lead">{t(lang, 'talks.subtitle')}</p>
+        </div>
+
+        <figure class="talks-stage-figure card card-aurora">
+          <picture>
+            <source srcset="/images/talks-munich-stage.webp" type="image/webp" />
+            <img
+              src="/images/talks-munich-stage.jpg"
+              alt={t(lang, 'talks.stagePhotoAlt')}
+              width="1200"
+              height="800"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <figcaption class="talks-stage-caption">
+            <span>📍 DevFest Munich</span>
+            <span>
+              {t(lang, 'photo.creditPrefix')}{' '}
+              <a
+                href="https://www.linkedin.com/in/rainerhaecklphotographie/"
+                target="_blank"
+                rel="noopener"
+              >
+                Rainer Häckl ↗
+              </a>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
 
       <div class="gde-metrics-grid">
         <div class="card metric-tile">
@@ -470,6 +506,56 @@ const timelineByYear = [...yearsMap.entries()].sort((a, b) => b[0] - a[0]);
     letter-spacing: 0.1em;
     color: var(--brand);
     margin-block-end: 0.45rem;
+  }
+
+  .talks-hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: 2rem;
+  }
+
+  @media (max-width: 880px) {
+    .talks-hero-split {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  .talks-stage-figure {
+    margin: 0;
+    padding: 0.65rem 0.65rem 0.75rem;
+    gap: 0.55rem;
+  }
+
+  .talks-stage-figure picture {
+    display: block;
+    overflow: clip;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .talks-stage-figure img {
+    inline-size: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .talks-stage-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-inline: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .talks-stage-caption a {
+    font-weight: 700;
+    text-decoration: none;
   }
 
   .gde-metrics-grid {
