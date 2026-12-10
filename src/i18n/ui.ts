@@ -45,6 +45,12 @@ export const ui = {
     'blog.originallyOnMedium': 'Publicado originalmente en Medium',
     'blog.originallyOnWordpress': 'Archivo MissBytes',
     'blog.backToBlog': '← Todos los artículos',
+    'blog.diagramAria': 'Diagrama técnico {index}',
+    'blog.diagramScrollAria': 'Diagrama técnico {index} (desplazable horizontalmente)',
+    'blog.diagramExpand': 'Ampliar',
+    'blog.diagramExpandAria': 'Ampliar diagrama {index}',
+    'blog.diagramDialogTitle': 'Vista ampliada · Diagrama {index}',
+    'blog.diagramClose': 'Cerrar',
     'blog.authorBioShort':
       'Ingeniera de software y plataformas Cloud desde 2007 y Google Developer Expert en Google Cloud. Compartiendo ingeniería y comunidad en mi blog desde 2010, hoy bajo MissBytes.',
 
@@ -149,6 +155,12 @@ export const ui = {
     'blog.originallyOnMedium': 'Originally published on Medium',
     'blog.originallyOnWordpress': 'MissBytes Archive',
     'blog.backToBlog': '← All articles',
+    'blog.diagramAria': 'Technical diagram {index}',
+    'blog.diagramScrollAria': 'Technical diagram {index} (horizontally scrollable)',
+    'blog.diagramExpand': 'Expand',
+    'blog.diagramExpandAria': 'Expand diagram {index}',
+    'blog.diagramDialogTitle': 'Expanded view · Diagram {index}',
+    'blog.diagramClose': 'Close',
     'blog.authorBioShort':
       'Software & Cloud Platform Engineer since 2007 and Google Developer Expert in Google Cloud. Writing about engineering and community since 2010 — today at MissBytes.',
 

@@ -73,9 +73,41 @@ const dateStr = formatDate(post.data.pubDate, lang);
       </ul>
     </header>
 
-    <div class="prose card">
+    <div
+      class="prose card"
+      id="article-prose"
+      data-diagram-aria={t(lang, 'blog.diagramAria')}
+      data-diagram-scroll-aria={t(lang, 'blog.diagramScrollAria')}
+      data-diagram-expand={t(lang, 'blog.diagramExpand')}
+      data-diagram-expand-aria={t(lang, 'blog.diagramExpandAria')}
+      data-diagram-dialog-title={t(lang, 'blog.diagramDialogTitle')}
+    >
       <Content />
     </div>
+
+    <dialog class="mermaid-dialog" id="mermaid-dialog" aria-labelledby="mermaid-dialog-title">
+      <div class="mermaid-dialog-inner">
+        <header class="mermaid-dialog-header">
+          <h2 class="mermaid-dialog-title" id="mermaid-dialog-title"></h2>
+          <button class="control-pill mermaid-dialog-close" type="button" id="mermaid-dialog-close">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+            <span>{t(lang, 'blog.diagramClose')}</span>
+          </button>
+        </header>
+        <div class="mermaid-dialog-body" id="mermaid-dialog-body"></div>
+      </div>
+    </dialog>
 
     <footer class="article-author-card card card-aurora">
       <a class="article-author-avatar-link" href={localePath(lang, '/cv/')} aria-hidden="true" tabindex="-1">
@@ -117,6 +149,312 @@ const dateStr = formatDate(post.data.pubDate, lang);
         { passive: true }
       );
     }
+  }
+
+  const mermaidFigures = Array.from(document.querySelectorAll<HTMLElement>('[data-mermaid]'));
+  if (mermaidFigures.length > 0) {
+    (async () => {
+      const { default: mermaid } = await import('mermaid');
+      const proseEl = document.getElementById('article-prose');
+      const dialog = document.getElementById('mermaid-dialog') as HTMLDialogElement | null;
+      const dialogTitle = document.getElementById('mermaid-dialog-title');
+      const dialogBody = document.getElementById('mermaid-dialog-body');
+      const dialogCloseBtn = document.getElementById('mermaid-dialog-close');
+
+      const fmt = (tpl: string | undefined, idx: number) =>
+        (tpl ?? 'Diagram {index}').replace('{index}', String(idx));
+
+      const diagramAriaTpl = proseEl?.dataset.diagramAria;
+      const scrollAriaTpl = proseEl?.dataset.diagramScrollAria;
+      const expandText = proseEl?.dataset.diagramExpand ?? 'Expand';
+      const expandAriaTpl = proseEl?.dataset.diagramExpandAria;
+      const dialogTitleTpl = proseEl?.dataset.diagramDialogTitle;
+
+      function getActiveScheme(): 'dark' | 'light' {
+        const metaContent = document
+          .querySelector('meta[name="color-scheme"]')
+          ?.getAttribute('content');
+        if (metaContent === 'dark' || metaContent === 'light') return metaContent;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function getMermaidConfig(scheme: 'dark' | 'light') {
+        const isDark = scheme === 'dark';
+        return {
+          startOnLoad: false,
+          securityLevel: 'strict' as const,
+          suppressErrorRendering: true,
+          theme: 'base' as const,
+          fontFamily:
+            "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+          flowchart: {
+            htmlLabels: true,
+            curve: 'basis' as const,
+            padding: 14,
+          },
+          themeVariables: isDark
+            ? {
+                darkMode: true,
+                background: '#11182c',
+                primaryColor: '#1b2544',
+                primaryTextColor: '#f4f7ff',
+                primaryBorderColor: '#a78bfa',
+                secondaryColor: '#132d3b',
+                secondaryTextColor: '#f4f7ff',
+                secondaryBorderColor: '#2dd4bf',
+                tertiaryColor: '#151e34',
+                tertiaryTextColor: '#f4f7ff',
+                tertiaryBorderColor: '#8896b8',
+                lineColor: '#b4c2e0',
+                textColor: '#f4f7ff',
+                mainBkg: '#1b2544',
+                nodeBorder: '#a78bfa',
+                clusterBkg: '#0d1323',
+                clusterBorder: '#8896b8',
+                titleColor: '#f4f7ff',
+                edgeLabelBackground: '#0d1323',
+                actorBkg: '#1b2544',
+                actorBorder: '#a78bfa',
+                actorTextColor: '#f4f7ff',
+                signalColor: '#b4c2e0',
+                signalTextColor: '#f4f7ff',
+                noteBkgColor: '#132d3b',
+                noteTextColor: '#f4f7ff',
+                noteBorderColor: '#2dd4bf',
+                fontSize: '14.5px',
+              }
+            : {
+                darkMode: false,
+                background: '#f8faff',
+                primaryColor: '#f3efff',
+                primaryTextColor: '#0b1021',
+                primaryBorderColor: '#5b21b6',
+                secondaryColor: '#ecfeff',
+                secondaryTextColor: '#0b1021',
+                secondaryBorderColor: '#0f766e',
+                tertiaryColor: '#eef1f8',
+                tertiaryTextColor: '#0b1021',
+                tertiaryBorderColor: '#535f7a',
+                lineColor: '#3f4a67',
+                textColor: '#0b1021',
+                mainBkg: '#f3efff',
+                nodeBorder: '#5b21b6',
+                clusterBkg: '#ffffff',
+                clusterBorder: '#535f7a',
+                titleColor: '#0b1021',
+                edgeLabelBackground: '#ffffff',
+                actorBkg: '#f3efff',
+                actorBorder: '#5b21b6',
+                actorTextColor: '#0b1021',
+                signalColor: '#3f4a67',
+                signalTextColor: '#0b1021',
+                noteBkgColor: '#ecfeff',
+                noteTextColor: '#0b1021',
+                noteBorderColor: '#0f766e',
+                fontSize: '14.5px',
+              },
+        };
+      }
+
+      let activeDialogIndex: number | null = null;
+      let renderCounter = 0;
+
+      interface DiagramRecord {
+        index: number;
+        figure: HTMLElement;
+        viewport: HTMLElement;
+        code: string;
+        naturalWidth: number;
+        latestSvgHtml: string;
+      }
+
+      const records: DiagramRecord[] = [];
+
+      function syncViewportSizing(rec: DiagramRecord) {
+        const svgEl = rec.viewport.querySelector('svg');
+        if (!svgEl) return;
+
+        const avail = rec.viewport.clientWidth - 24;
+        const nat = rec.naturalWidth;
+        const minReadable = Math.round(nat * 0.78);
+
+        let nextWidth = '';
+        let nextMaxWidth = '';
+        if (nat > 0 && avail > 0 && minReadable > avail) {
+          nextWidth = `${minReadable}px`;
+          nextMaxWidth = 'none';
+        } else if (nat > 0) {
+          nextWidth = '100%';
+          nextMaxWidth = `${Math.round(nat)}px`;
+        }
+
+        requestAnimationFrame(() => {
+          if (nextWidth && svgEl.style.width !== nextWidth) {
+            svgEl.style.width = nextWidth;
+          }
+          if (nextMaxWidth && svgEl.style.maxWidth !== nextMaxWidth) {
+            svgEl.style.maxWidth = nextMaxWidth;
+          }
+
+          const overflows = rec.viewport.scrollWidth > rec.viewport.clientWidth + 2;
+          if (overflows) {
+            rec.viewport.setAttribute('tabindex', '0');
+            rec.viewport.setAttribute('role', 'region');
+            rec.viewport.setAttribute('aria-label', fmt(scrollAriaTpl, rec.index));
+          } else {
+            rec.viewport.removeAttribute('tabindex');
+            rec.viewport.removeAttribute('role');
+            rec.viewport.removeAttribute('aria-label');
+          }
+        });
+      }
+
+      async function populateDialog(rec: DiagramRecord) {
+        if (!dialog || !dialogBody || !dialogTitle) return;
+        activeDialogIndex = rec.index;
+        dialogTitle.textContent = fmt(dialogTitleTpl, rec.index);
+
+        try {
+          renderCounter += 1;
+          const modalId = `mermaid-modal-svg-${rec.index}-${renderCounter}`;
+          const { svg } = await mermaid.render(modalId, rec.code);
+          if (activeDialogIndex !== rec.index) return;
+          dialogBody.innerHTML = svg;
+          const modalSvg = dialogBody.querySelector('svg');
+          if (modalSvg) {
+            modalSvg.setAttribute('role', 'img');
+            if (!modalSvg.querySelector('title') && !modalSvg.getAttribute('aria-label')) {
+              modalSvg.setAttribute('aria-label', fmt(diagramAriaTpl, rec.index));
+            }
+            if (rec.naturalWidth > 0) {
+              modalSvg.style.width = `${Math.round(rec.naturalWidth)}px`;
+              modalSvg.style.maxWidth = 'none';
+            }
+          }
+        } catch (err) {
+          console.warn(`[MissBytes] Failed to render modal Mermaid diagram #${rec.index}:`, err);
+        }
+      }
+
+      mermaidFigures.forEach((figure, i) => {
+        const index = i + 1;
+        const viewport = figure.querySelector<HTMLElement>('[data-mermaid-viewport]');
+        const sourceCode = figure.querySelector('code')?.textContent?.trim() ?? '';
+        if (!viewport || !sourceCode) return;
+
+        const rec: DiagramRecord = {
+          index,
+          figure,
+          viewport,
+          code: sourceCode,
+          naturalWidth: 0,
+          latestSvgHtml: '',
+        };
+        records.push(rec);
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'mermaid-toolbar';
+        const expandBtn = document.createElement('button');
+        expandBtn.type = 'button';
+        expandBtn.className = 'control-pill mermaid-expand-btn';
+        expandBtn.setAttribute('aria-label', fmt(expandAriaTpl, index));
+        expandBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>${expandText}</span>`;
+        expandBtn.addEventListener('click', async () => {
+          if (!dialog || !rec.latestSvgHtml) return;
+          await populateDialog(rec);
+          if (!dialog.open) {
+            dialog.showModal();
+          }
+        });
+        toolbar.appendChild(expandBtn);
+        figure.insertBefore(toolbar, viewport);
+      });
+
+      dialogCloseBtn?.addEventListener('click', () => dialog?.close());
+      dialog?.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+      dialog?.addEventListener('close', () => {
+        activeDialogIndex = null;
+      });
+
+      let currentScheme: 'dark' | 'light' | null = null;
+      let rendering = false;
+      let pendingThemeSync = false;
+
+      async function renderAllDiagrams() {
+        if (rendering) {
+          pendingThemeSync = true;
+          return;
+        }
+        const scheme = getActiveScheme();
+        if (scheme === currentScheme) return;
+
+        rendering = true;
+        currentScheme = scheme;
+        mermaid.initialize(getMermaidConfig(scheme));
+
+        for (const rec of records) {
+          try {
+            renderCounter += 1;
+            const id = `mermaid-svg-${rec.index}-${renderCounter}`;
+            const { svg } = await mermaid.render(id, rec.code);
+            rec.latestSvgHtml = svg;
+            rec.viewport.innerHTML = svg;
+
+            const svgEl = rec.viewport.querySelector('svg');
+            if (svgEl) {
+              svgEl.setAttribute('role', 'img');
+              if (!svgEl.querySelector('title') && !svgEl.getAttribute('aria-label')) {
+                svgEl.setAttribute('aria-label', fmt(diagramAriaTpl, rec.index));
+              }
+              const vb = svgEl.viewBox?.baseVal;
+              if (vb && vb.width > 0) {
+                rec.naturalWidth = vb.width;
+              } else {
+                const maxMatch = svgEl.getAttribute('style')?.match(/max-width:\s*([\d.]+)px/i);
+                rec.naturalWidth = maxMatch ? parseFloat(maxMatch[1]) : 0;
+              }
+              syncViewportSizing(rec);
+            }
+
+            if (dialog?.open && activeDialogIndex === rec.index) {
+              await populateDialog(rec);
+            }
+          } catch (err) {
+            console.warn(`[MissBytes] Failed to render Mermaid diagram #${rec.index}:`, err);
+          }
+        }
+
+        rendering = false;
+        if (pendingThemeSync) {
+          pendingThemeSync = false;
+          await renderAllDiagrams();
+        }
+      }
+
+      await renderAllDiagrams();
+
+      const ro = new ResizeObserver(() => {
+        for (const rec of records) {
+          syncViewportSizing(rec);
+        }
+      });
+      for (const rec of records) {
+        ro.observe(rec.viewport);
+      }
+
+      const metaEl = document.querySelector('meta[name="color-scheme"]');
+      if (metaEl) {
+        const mo = new MutationObserver(() => {
+          void renderAllDiagrams();
+        });
+        mo.observe(metaEl, { attributes: true, attributeFilter: ['content'] });
+      }
+      window
+        .matchMedia('(prefers-color-scheme: dark)')
+        .addEventListener('change', () => void renderAllDiagrams());
+    })();
   }
 </script>
 
