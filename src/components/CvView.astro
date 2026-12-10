@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { t, localePath, type Lang } from '../i18n/ui';
 import { cvByLang } from '../data/cv';
+import { getPostsByLang } from '../utils/posts';
 
 interface Props {
   lang: Lang;
@@ -9,6 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const cv = cvByLang[lang];
+const postsCount = (await getPostsByLang(lang)).length;
 ---
 
 <BaseLayout title={t(lang, 'cv.title')} description={cv.bio[0]} lang={lang}>
@@ -40,7 +42,7 @@ const cv = cvByLang[lang];
             <a href={cv.links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
             <a href={cv.links.github} target="_blank" rel="noopener">GitHub ↗</a>
             <a href={localePath(lang, '/talks/')}>🎤 {t(lang, 'cv.proofTalks')} →</a>
-            <a href={localePath(lang, '/blog/')}>✍️ {t(lang, 'cv.proofBlog')} →</a>
+            <a href={localePath(lang, '/blog/')}>✍️ {t(lang, 'cv.proofBlog', { count: postsCount })} →</a>
           </div>
           <div class="cv-print-urls print-only">
             missbytes.com · linkedin.com/in/lauramorillovelarderodriguez · github.com/lauramorillo

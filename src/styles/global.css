@@ -264,6 +264,65 @@ pre:not(.mermaid-source) {
   box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5);
 }
 
+/* Editorial Responsive Tables inside Prose */
+.table-wrapper {
+  margin-block: 1.75rem;
+  overflow-x: auto;
+  max-inline-size: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+
+.table-wrapper:focus-visible {
+  outline: 2.5px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.table-wrapper > table {
+  inline-size: 100%;
+  min-inline-size: 42rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+  padding: 0.78rem 0.95rem;
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.table-wrapper thead th {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  border-block-end: 1px solid var(--border-strong);
+}
+
+.table-wrapper tbody tr:last-child td,
+.table-wrapper tbody tr:last-child th {
+  border-block-end: 0;
+}
+
+.table-wrapper tbody tr:nth-child(even) {
+  background: color-mix(in oklab, var(--bg-elevated) 38%, transparent);
+}
+
+.table-wrapper td + td,
+.table-wrapper th + th {
+  border-inline-start: 1px solid var(--border-subtle);
+}
+
 /* Mermaid Diagrams (Theme-synced, mobile-scrollable & modal-expandable) */
 .mermaid-figure {
   margin-inline: 0;

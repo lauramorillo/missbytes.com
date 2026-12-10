@@ -69,12 +69,13 @@ events:
 ```
 
 ### 2. Escribir un nuevo artículo en el blog
-Crea el archivo en `src/content/blog/es/mi-post.md` y su pareja en `src/content/blog/en/my-post.md` compartiendo la misma clave `translationKey`:
+Crea una carpeta por artículo dentro de su año en `src/content/blog/<YYYY>/<YYYY-MM-DD-tema>/` con sus dos versiones `es.md` y `en.md`, indicando `urlSlug` en el frontmatter para definir el slug exacto de cada idioma (`/blog/<urlSlug>/` y `/en/blog/<urlSlug>/`):
 
 ```yaml
 ---
 title: "Título del artículo"
 description: "Resumen corto para tarjetas y SEO."
+urlSlug: "mi-post-en-espanol"
 pubDate: 2026-12-08
 lang: "es"
 translationKey: "mi-nuevo-articulo"

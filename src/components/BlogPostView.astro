@@ -81,6 +81,7 @@ const dateStr = formatDate(post.data.pubDate, lang);
       data-diagram-expand={t(lang, 'blog.diagramExpand')}
       data-diagram-expand-aria={t(lang, 'blog.diagramExpandAria')}
       data-diagram-dialog-title={t(lang, 'blog.diagramDialogTitle')}
+      data-table-scroll-aria={t(lang, 'blog.tableScrollAria')}
     >
       <Content />
     </div>
@@ -149,6 +150,35 @@ const dateStr = formatDate(post.data.pubDate, lang);
         { passive: true }
       );
     }
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('#article-prose video[autoplay]').forEach((vid) => {
+      vid.removeAttribute('autoplay');
+      vid.pause();
+    });
+  }
+
+  const tableWrappers = Array.from(document.querySelectorAll<HTMLElement>('[data-table-wrapper]'));
+  if (tableWrappers.length > 0) {
+    const proseNode = document.getElementById('article-prose');
+    const tableAriaTpl = proseNode?.dataset.tableScrollAria ?? 'Table {index}';
+    const syncTableRegions = () => {
+      tableWrappers.forEach((wrap, idx) => {
+        if (wrap.scrollWidth > wrap.clientWidth + 2) {
+          wrap.setAttribute('tabindex', '0');
+          wrap.setAttribute('role', 'region');
+          wrap.setAttribute('aria-label', tableAriaTpl.replace('{index}', String(idx + 1)));
+        } else {
+          wrap.removeAttribute('tabindex');
+          wrap.removeAttribute('role');
+          wrap.removeAttribute('aria-label');
+        }
+      });
+    };
+    syncTableRegions();
+    const tableRo = new ResizeObserver(syncTableRegions);
+    tableWrappers.forEach((wrap) => tableRo.observe(wrap));
   }
 
   const mermaidFigures = Array.from(document.querySelectorAll<HTMLElement>('[data-mermaid]'));
@@ -640,7 +670,19 @@ const dateStr = formatDate(post.data.pubDate, lang);
     margin-block: 1.85rem 0.65rem;
   }
 
-  .prose :global(img) {
+  .prose :global(.prose-media) {
+    margin-inline: 0;
+    margin-block: 1.6rem;
+  }
+
+  .prose :global(.prose-media video) {
+    margin-block: 0;
+  }
+
+  .prose :global(img),
+  .prose :global(video) {
+    inline-size: 100%;
+    block-size: auto;
     margin-block: 1.6rem 0.5rem;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-subtle);

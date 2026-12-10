@@ -51,6 +51,7 @@ export const ui = {
     'blog.diagramExpandAria': 'Ampliar diagrama {index}',
     'blog.diagramDialogTitle': 'Vista ampliada · Diagrama {index}',
     'blog.diagramClose': 'Cerrar',
+    'blog.tableScrollAria': 'Tabla comparativa {index} (desplazable horizontalmente)',
     'blog.authorBioShort':
       'Ingeniera de software y plataformas Cloud desde 2007 y Google Developer Expert en Google Cloud. Compartiendo ingeniería y comunidad en mi blog desde 2010, hoy bajo MissBytes.',
 
@@ -95,7 +96,7 @@ export const ui = {
     'cv.printBtn': 'Descargar / Imprimir PDF',
     'cv.contactBtn': 'Contactar en LinkedIn',
     'cv.proofTalks': '71 charlas y talleres',
-    'cv.proofBlog': '28 artículos técnicos',
+    'cv.proofBlog': '{count} artículos técnicos',
     'cv.experience': 'Trayectoria Profesional',
     'cv.sabbaticalBadge': 'Etapa actual',
     'cv.certifications': 'Certificaciones',
@@ -161,6 +162,7 @@ export const ui = {
     'blog.diagramExpandAria': 'Expand diagram {index}',
     'blog.diagramDialogTitle': 'Expanded view · Diagram {index}',
     'blog.diagramClose': 'Close',
+    'blog.tableScrollAria': 'Comparison table {index} (horizontally scrollable)',
     'blog.authorBioShort':
       'Software & Cloud Platform Engineer since 2007 and Google Developer Expert in Google Cloud. Writing about engineering and community since 2010 — today at MissBytes.',
 
@@ -205,7 +207,7 @@ export const ui = {
     'cv.printBtn': 'Download / Print PDF',
     'cv.contactBtn': 'Connect on LinkedIn',
     'cv.proofTalks': '71 talks & workshops',
-    'cv.proofBlog': '28 technical articles',
+    'cv.proofBlog': '{count} technical articles',
     'cv.experience': 'Career Journey',
     'cv.sabbaticalBadge': 'Current chapter',
     'cv.certifications': 'Certifications',
