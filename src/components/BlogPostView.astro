@@ -82,9 +82,138 @@ const dateStr = formatDate(post.data.pubDate, lang);
       data-diagram-expand-aria={t(lang, 'blog.diagramExpandAria')}
       data-diagram-dialog-title={t(lang, 'blog.diagramDialogTitle')}
       data-table-scroll-aria={t(lang, 'blog.tableScrollAria')}
+      data-img-enlarge={t(lang, 'blog.enlargeImage')}
+      data-img-enlarge-alt={t(lang, 'blog.enlargeImageWithAlt')}
+      data-img-zoom-in={t(lang, 'blog.lightboxZoomIn')}
+      data-img-zoom-out={t(lang, 'blog.lightboxZoomOut')}
     >
       <Content />
     </div>
+
+    <dialog
+      class="image-lightbox"
+      id="image-lightbox"
+      closedby="any"
+      aria-label={t(lang, 'blog.lightboxLabel')}
+    >
+      <div class="image-lightbox-inner">
+        <header class="image-lightbox-header">
+          <div class="image-lightbox-meta">
+            <span class="badge badge-brand" id="image-lightbox-counter" hidden></span>
+          </div>
+          <div class="image-lightbox-actions">
+            <button
+              class="control-pill image-lightbox-btn"
+              type="button"
+              id="image-lightbox-prev"
+              aria-label={t(lang, 'blog.lightboxPrev')}
+              hidden
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              class="control-pill image-lightbox-btn"
+              type="button"
+              id="image-lightbox-next"
+              aria-label={t(lang, 'blog.lightboxNext')}
+              hidden
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+            <button
+              class="control-pill image-lightbox-btn"
+              type="button"
+              id="image-lightbox-zoom"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon-zoom-in"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
+              </svg>
+              <svg
+                class="icon-zoom-out"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35M8 11h6" />
+              </svg>
+              <span id="image-lightbox-zoom-label">{t(lang, 'blog.lightboxZoomIn')}</span>
+            </button>
+            <button
+              class="control-pill image-lightbox-btn"
+              type="button"
+              id="image-lightbox-close"
+              autofocus
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+              <span>{t(lang, 'blog.lightboxClose')}</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="image-lightbox-stage" id="image-lightbox-stage">
+          <img id="image-lightbox-img" src="" alt="" decoding="async" />
+        </div>
+
+        <footer class="image-lightbox-footer" id="image-lightbox-footer" hidden>
+          <p class="image-lightbox-caption" id="image-lightbox-caption" aria-live="polite"></p>
+        </footer>
+      </div>
+    </dialog>
 
     <dialog class="mermaid-dialog" id="mermaid-dialog" aria-labelledby="mermaid-dialog-title">
       <div class="mermaid-dialog-inner">
@@ -180,6 +309,305 @@ const dateStr = formatDate(post.data.pubDate, lang);
     const tableRo = new ResizeObserver(syncTableRegions);
     tableWrappers.forEach((wrap) => tableRo.observe(wrap));
   }
+
+  // Progressive native <dialog> lightbox for article images
+  (() => {
+    const proseRoot = document.getElementById('article-prose');
+    const lightbox = document.getElementById('image-lightbox') as HTMLDialogElement | null;
+    const lightboxImg = document.getElementById('image-lightbox-img') as HTMLImageElement | null;
+    const lightboxStage = document.getElementById('image-lightbox-stage');
+    const lightboxFooter = document.getElementById('image-lightbox-footer');
+    const lightboxCaption = document.getElementById('image-lightbox-caption');
+    const counterBadge = document.getElementById('image-lightbox-counter');
+    const prevBtn = document.getElementById('image-lightbox-prev') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('image-lightbox-next') as HTMLButtonElement | null;
+    const zoomBtn = document.getElementById('image-lightbox-zoom') as HTMLButtonElement | null;
+    const zoomLabel = document.getElementById('image-lightbox-zoom-label');
+    const closeBtn = document.getElementById('image-lightbox-close') as HTMLButtonElement | null;
+
+    if (!proseRoot || !lightbox || !lightboxImg || !lightboxStage) return;
+
+    const rawImages = Array.from(proseRoot.querySelectorAll<HTMLImageElement>('img')).filter(
+      (img) => !img.closest('a') && !img.closest('[data-mermaid]')
+    );
+    if (rawImages.length === 0) return;
+
+    const enlargeText = proseRoot.dataset.imgEnlarge ?? 'Enlarge image';
+    const enlargeAltTpl = proseRoot.dataset.imgEnlargeAlt ?? 'Enlarge image: {alt}';
+    const zoomInText = proseRoot.dataset.imgZoomIn ?? 'Zoom +';
+    const zoomOutText = proseRoot.dataset.imgZoomOut ?? 'Fit screen';
+
+    interface LightboxItem {
+      src: string;
+      alt: string;
+      caption: string;
+    }
+
+    const items: LightboxItem[] = [];
+    let currentIndex = 0;
+    let isZoomed = false;
+    let fittedWidth = 0;
+
+    function extractCaption(img: HTMLImageElement): string {
+      if (img.nextElementSibling?.tagName === 'EM') {
+        return img.nextElementSibling.textContent?.trim() ?? '';
+      }
+      const parent = img.parentElement;
+      if (parent?.tagName === 'P' && parent.children.length === 1) {
+        const nextP = parent.nextElementSibling;
+        if (
+          nextP?.tagName === 'P' &&
+          nextP.children.length === 1 &&
+          nextP.firstElementChild?.tagName === 'EM'
+        ) {
+          return nextP.firstElementChild.textContent?.trim() ?? '';
+        }
+      }
+      const figcap = img.closest('figure')?.querySelector('figcaption');
+      if (figcap) {
+        return figcap.textContent?.trim() ?? '';
+      }
+      return '';
+    }
+
+    rawImages.forEach((img, idx) => {
+      const alt = img.alt?.trim() ?? '';
+      const caption = extractCaption(img) || alt;
+      items.push({
+        src: img.currentSrc || img.src,
+        alt,
+        caption,
+      });
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'prose-zoom-trigger';
+      trigger.setAttribute(
+        'aria-label',
+        alt ? enlargeAltTpl.replace('{alt}', alt) : enlargeText
+      );
+
+      img.parentNode?.insertBefore(trigger, img);
+      trigger.appendChild(img);
+
+      const badge = document.createElement('span');
+      badge.className = 'prose-zoom-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.innerHTML =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>';
+      trigger.appendChild(badge);
+
+      trigger.addEventListener('click', () => openAt(idx));
+    });
+
+    const hasGallery = items.length > 1;
+    if (counterBadge) counterBadge.hidden = !hasGallery;
+    if (prevBtn) prevBtn.hidden = !hasGallery;
+    if (nextBtn) nextBtn.hidden = !hasGallery;
+
+    function setZoom(nextZoom: boolean) {
+      if (!lightbox || !lightboxImg || !lightboxStage) return;
+      if (nextZoom && !isZoomed) {
+        fittedWidth = lightboxImg.getBoundingClientRect().width;
+      }
+      isZoomed = nextZoom;
+      lightbox.classList.toggle('is-zoomed', isZoomed);
+      zoomBtn?.setAttribute('aria-pressed', String(isZoomed));
+      if (zoomLabel) {
+        zoomLabel.textContent = isZoomed ? zoomOutText : zoomInText;
+      }
+
+      if (isZoomed) {
+        const nat = lightboxImg.naturalWidth || 900;
+        const base = fittedWidth || lightboxStage.clientWidth * 0.85;
+        const targetWidth = Math.round(Math.max(nat, base * 1.75));
+        lightboxImg.style.width = `${targetWidth}px`;
+        lightboxStage.setAttribute('tabindex', '0');
+        requestAnimationFrame(() => {
+          lightboxStage.scrollLeft = Math.max(
+            0,
+            (lightboxStage.scrollWidth - lightboxStage.clientWidth) / 2
+          );
+          lightboxStage.scrollTop = Math.max(
+            0,
+            (lightboxStage.scrollHeight - lightboxStage.clientHeight) / 2
+          );
+        });
+      } else {
+        lightboxImg.style.width = '';
+        lightboxStage.removeAttribute('tabindex');
+      }
+    }
+
+    function showIndex(index: number) {
+      if (!lightboxImg) return;
+      currentIndex = (index + items.length) % items.length;
+      const item = items[currentIndex];
+      setZoom(false);
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt;
+
+      if (counterBadge && hasGallery) {
+        counterBadge.textContent = `${currentIndex + 1} / ${items.length}`;
+      }
+      if (lightboxFooter && lightboxCaption) {
+        if (item.caption) {
+          lightboxCaption.textContent = item.caption;
+          lightboxFooter.hidden = false;
+        } else {
+          lightboxCaption.textContent = '';
+          lightboxFooter.hidden = true;
+        }
+      }
+    }
+
+    function openAt(index: number) {
+      if (!lightbox) return;
+      showIndex(index);
+      if (!lightbox.open) {
+        lightbox.showModal();
+      }
+    }
+
+    // Modern Web Guidance: Top-layer exit transition probe + fallback
+    let supportsDisplayTransition: boolean | undefined;
+    function canTransitionDisplay(): boolean {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+        return false;
+      }
+      const probe = document.createElement('div');
+      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = 'none';
+      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+      probe.remove();
+      return supportsDisplayTransition;
+    }
+
+    function supportsTopLayerExit(): boolean {
+      return Boolean(window.CSS?.supports?.('overlay', 'auto')) && canTransitionDisplay();
+    }
+
+    async function closeLightbox() {
+      if (!lightbox || !lightbox.open) return;
+      if (!supportsTopLayerExit()) {
+        lightbox.setAttribute('data-closing', '');
+        const animations = lightbox.getAnimations({ subtree: true });
+        if (animations.length > 0) {
+          await Promise.race([
+            Promise.allSettled(animations.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 400)),
+          ]);
+        }
+        if (!lightbox.hasAttribute('data-closing')) return;
+        lightbox.removeAttribute('data-closing');
+      }
+      lightbox.close();
+    }
+
+    closeBtn?.addEventListener('click', () => {
+      void closeLightbox();
+    });
+
+    lightbox.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      void closeLightbox();
+    });
+
+    lightbox.addEventListener('close', () => {
+      lightbox.removeAttribute('data-closing');
+      setZoom(false);
+    });
+
+    // Fallback light-dismiss for browsers without native dialog closedby="any"
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e: PointerEvent) => {
+        const r = lightbox.getBoundingClientRect();
+        return (
+          e.clientX < r.left ||
+          e.clientX > r.right ||
+          e.clientY < r.top ||
+          e.clientY > r.bottom
+        );
+      };
+      let pressedOutside = false;
+      lightbox.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      lightbox.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) {
+          void closeLightbox();
+        }
+      });
+    }
+
+    prevBtn?.addEventListener('click', () => showIndex(currentIndex - 1));
+    nextBtn?.addEventListener('click', () => showIndex(currentIndex + 1));
+    zoomBtn?.addEventListener('click', () => setZoom(!isZoomed));
+
+    // Pointer drag-to-pan when zoomed + click-image to toggle zoom + click empty stage to dismiss
+    let dragActive = false;
+    let pointerMoved = false;
+    let startX = 0;
+    let startY = 0;
+    let startScrollLeft = 0;
+    let startScrollTop = 0;
+
+    lightboxStage.addEventListener('pointerdown', (e) => {
+      pointerMoved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      if (isZoomed && e.pointerType === 'mouse' && e.button === 0) {
+        dragActive = true;
+        startScrollLeft = lightboxStage.scrollLeft;
+        startScrollTop = lightboxStage.scrollTop;
+        lightboxStage.classList.add('is-dragging');
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) {
+        pointerMoved = true;
+      }
+      if (!dragActive) return;
+      lightboxStage.scrollLeft = startScrollLeft - (e.clientX - startX);
+      lightboxStage.scrollTop = startScrollTop - (e.clientY - startY);
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (dragActive) {
+        dragActive = false;
+        lightboxStage.classList.remove('is-dragging');
+      }
+    });
+
+    lightboxImg.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!pointerMoved) {
+        setZoom(!isZoomed);
+      }
+    });
+
+    lightboxStage.addEventListener('click', (e) => {
+      if (e.target === lightboxStage && !pointerMoved && !isZoomed) {
+        void closeLightbox();
+      }
+    });
+
+    lightbox.addEventListener('keydown', (e) => {
+      if (!hasGallery || isZoomed) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showIndex(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showIndex(currentIndex + 1);
+      }
+    });
+  })();
 
   const mermaidFigures = Array.from(document.querySelectorAll<HTMLElement>('[data-mermaid]'));
   if (mermaidFigures.length > 0) {
@@ -689,12 +1117,12 @@ const dateStr = formatDate(post.data.pubDate, lang);
     box-shadow: var(--shadow-card);
   }
 
-  .prose :global(> p:first-child > img) {
+  .prose :global(> p:first-child > :is(img, .prose-zoom-trigger)) {
     margin-block-start: 0;
   }
 
-  .prose :global(img + em),
-  .prose :global(p:has(> img) + p > em:only-child) {
+  .prose :global(:is(img, .prose-zoom-trigger) + em),
+  .prose :global(p:has(> :is(img, .prose-zoom-trigger)) + p > em:only-child) {
     display: block;
     text-align: center;
     font-size: 0.86rem;

@@ -52,6 +52,14 @@ export const ui = {
     'blog.diagramDialogTitle': 'Vista ampliada · Diagrama {index}',
     'blog.diagramClose': 'Cerrar',
     'blog.tableScrollAria': 'Tabla comparativa {index} (desplazable horizontalmente)',
+    'blog.lightboxLabel': 'Visor de imagen ampliada',
+    'blog.enlargeImage': 'Ampliar imagen',
+    'blog.enlargeImageWithAlt': 'Ampliar imagen: {alt}',
+    'blog.lightboxClose': 'Cerrar',
+    'blog.lightboxPrev': 'Imagen anterior',
+    'blog.lightboxNext': 'Imagen siguiente',
+    'blog.lightboxZoomIn': 'Zoom +',
+    'blog.lightboxZoomOut': 'Ajustar',
     'blog.authorBioShort':
       'Ingeniera de software y plataformas Cloud desde 2007 y Google Developer Expert en Google Cloud. Compartiendo ingeniería y comunidad en mi blog desde 2010, hoy bajo MissBytes.',
 
@@ -163,6 +171,14 @@ export const ui = {
     'blog.diagramDialogTitle': 'Expanded view · Diagram {index}',
     'blog.diagramClose': 'Close',
     'blog.tableScrollAria': 'Comparison table {index} (horizontally scrollable)',
+    'blog.lightboxLabel': 'Enlarged image viewer',
+    'blog.enlargeImage': 'Enlarge image',
+    'blog.enlargeImageWithAlt': 'Enlarge image: {alt}',
+    'blog.lightboxClose': 'Close',
+    'blog.lightboxPrev': 'Previous image',
+    'blog.lightboxNext': 'Next image',
+    'blog.lightboxZoomIn': 'Zoom +',
+    'blog.lightboxZoomOut': 'Fit screen',
     'blog.authorBioShort':
       'Software & Cloud Platform Engineer since 2007 and Google Developer Expert in Google Cloud. Writing about engineering and community since 2010 — today at MissBytes.',
 
