@@ -56,3 +56,23 @@ export async function findTranslatedCounterpart(entry: BlogEntry): Promise<BlogE
   );
   return matches[0];
 }
+
+export async function getRelatedPosts(entry: BlogEntry, limit = 2): Promise<BlogEntry[]> {
+  const candidates = (await getPostsByLang(entry.data.lang)).filter((p) => p.id !== entry.id);
+  const currentTags = new Set(entry.data.tags.map((t) => t.toLowerCase()));
+
+  return candidates
+    .map((post) => {
+      const overlap = post.data.tags.reduce(
+        (acc, tag) => acc + (currentTags.has(tag.toLowerCase()) ? 1 : 0),
+        0
+      );
+      return { post, overlap };
+    })
+    .sort((a, b) => {
+      if (b.overlap !== a.overlap) return b.overlap - a.overlap;
+      return b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf();
+    })
+    .slice(0, limit)
+    .map((item) => item.post);
+}

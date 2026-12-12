@@ -3,14 +3,25 @@ import '../styles/global.css';
 import { t, localePath, type Lang } from '../i18n/ui';
 import { cvByLang } from '../data/cv';
 
+interface ArticleSeoMeta {
+  publishedTime: string;
+  modifiedTime?: string;
+  tags: string[];
+}
+
 interface Props {
   title: string;
   description?: string;
   lang: Lang;
   alternateUrl?: string;
+  xDefaultUrl?: string;
+  markdownAlternateUrl?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   ogType?: 'website' | 'article';
   analyticsTag?: string;
+  articleMeta?: ArticleSeoMeta;
+  extraGraphNodes?: Record<string, unknown>[];
 }
 
 const {
@@ -18,9 +29,14 @@ const {
   description = 'Laura Morillo-Velarde · Platform & Cloud Engineer, Google Developer Expert & Tech Speaker',
   lang,
   alternateUrl,
-  ogImage = '/images/profile.jpg',
+  xDefaultUrl,
+  markdownAlternateUrl,
+  ogImage = '/brand/og-default.jpg',
+  ogImageAlt,
   ogType = 'website',
   analyticsTag,
+  articleMeta,
+  extraGraphNodes = [],
 } = Astro.props;
 
 const otherLang: Lang = lang === 'es' ? 'en' : 'es';
@@ -42,6 +58,8 @@ const siteBase = Astro.site ?? new URL('https://missbytes.com');
 const fullTitle = title.includes(profile.name)
   ? `${title} · MissBytes`
   : `${title} · ${profile.name} | MissBytes`;
+const resolvedXDefault = xDefaultUrl ?? (lang === 'en' ? currentPath : switchHref);
+const resolvedOgAlt = ogImageAlt ?? `${title} · ${profile.name} | MissBytes`;
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -50,10 +68,38 @@ const structuredData = {
       '@type': 'Person',
       '@id': new URL('/#person', siteBase).toString(),
       name: profile.name,
-      alternateName: ['Laura Morillo', 'MissBytes'],
+      alternateName: ['Laura Morillo', 'Laura Morillo-Velarde Rodríguez', 'MissBytes'],
       jobTitle: profile.headline,
+      description: profile.bio[0],
       url: new URL(localePath(lang, '/'), siteBase).toString(),
       image: new URL(profile.avatar, siteBase).toString(),
+      knowsAbout: [
+        'Google Cloud Platform',
+        'AlloyDB',
+        'PostgreSQL',
+        'Kubernetes',
+        'Google Kubernetes Engine (GKE)',
+        'Terraform',
+        'Platform Engineering',
+        'Cloud Architecture',
+        'Node.js',
+        'TypeScript',
+        'DevSecOps',
+        'Vertex AI',
+      ],
+      hasCredential: [
+        {
+          '@type': 'EducationalOccupationalCredential',
+          name: 'Google Cloud Certified – Professional Cloud Architect',
+          credentialCategory: 'Professional Certification',
+          url: 'https://www.credly.com/badges/005d531c-2046-4773-996e-fd26ccfcba8a/public_url',
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          name: 'Google Developer Expert (GDE) in Google Cloud',
+          credentialCategory: 'Expert Recognition',
+        },
+      ],
       sameAs: [
         profile.links.github,
         profile.links.linkedin,
@@ -71,6 +117,7 @@ const structuredData = {
       author: { '@id': new URL('/#person', siteBase).toString() },
       publisher: { '@id': new URL('/#person', siteBase).toString() },
     },
+    ...extraGraphNodes,
   ],
 };
 
@@ -115,6 +162,17 @@ function isCurrentNav(href: string): boolean {
     <link rel="canonical" href={new URL(currentPath, siteBase)} />
     <link rel="alternate" hreflang={lang} href={new URL(currentPath, siteBase)} />
     <link rel="alternate" hreflang={otherLang} href={new URL(switchHref, siteBase)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(resolvedXDefault, siteBase)} />
+    {
+      markdownAlternateUrl && (
+        <link
+          rel="alternate"
+          type="text/markdown"
+          title={`${title} (Markdown)`}
+          href={new URL(markdownAlternateUrl, siteBase)}
+        />
+      )
+    }
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -122,14 +180,38 @@ function isCurrentNav(href: string): boolean {
       href={lang === 'es' ? '/rss.xml' : '/en/rss.xml'}
     />
     <meta property="og:site_name" content={`MissBytes · ${profile.name}`} />
+    <meta property="og:url" content={new URL(currentPath, siteBase)} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_ES'} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, siteBase)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={resolvedOgAlt} />
     <meta property="og:type" content={ogType} />
+    {
+      articleMeta && (
+        <>
+          <meta property="article:published_time" content={articleMeta.publishedTime} />
+          <meta
+            property="article:modified_time"
+            content={articleMeta.modifiedTime ?? articleMeta.publishedTime}
+          />
+          <meta property="article:author" content={profile.links.linkedin} />
+          {articleMeta.tags.map((tag) => (
+            <meta property="article:tag" content={tag} />
+          ))}
+        </>
+      )
+    }
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@laura_morillo" />
+    <meta name="twitter:site" content="@laura_morillo" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, siteBase)} />
+    <meta name="twitter:image:alt" content={resolvedOgAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

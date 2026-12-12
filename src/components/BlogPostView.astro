@@ -1,13 +1,16 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from './PostCard.astro';
 import { t, localePath, type Lang } from '../i18n/ui';
 import { cvByLang } from '../data/cv';
 import {
+  getPostSlug,
   getPostUrl,
   estimateReadingTime,
   formatDate,
   findTranslatedCounterpart,
+  getRelatedPosts,
   type BlogEntry,
 } from '../utils/posts';
 
@@ -24,6 +27,79 @@ const alternateUrl = counterpart
   ? getPostUrl(counterpart)
   : localePath(lang === 'es' ? 'en' : 'es', '/blog/');
 
+const slug = getPostSlug(post);
+const postPath = getPostUrl(post);
+const markdownAlternateUrl = lang === 'es' ? `/blog/${slug}.md` : `/en/blog/${slug}.md`;
+const xDefaultUrl =
+  lang === 'en' ? postPath : counterpart ? getPostUrl(counterpart) : postPath;
+const ogCardPath = post.data.heroImage ? `/og/${lang}/${slug}.jpg` : '/brand/og-default.jpg';
+
+const siteBase = Astro.site ?? new URL('https://missbytes.com');
+const canonicalAbs = new URL(postPath, siteBase).toString();
+const counterpartAbs = counterpart ? new URL(getPostUrl(counterpart), siteBase).toString() : undefined;
+const ogImageAbs = new URL(ogCardPath, siteBase).toString();
+const wordCount = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const publishedIso = post.data.pubDate.toISOString();
+const modifiedIso = (post.data.updatedDate ?? post.data.pubDate).toISOString();
+
+const techArticleNode: Record<string, unknown> = {
+  '@type': ['TechArticle', 'BlogPosting'],
+  '@id': `${canonicalAbs}#article`,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalAbs,
+  },
+  headline: post.data.title,
+  description: post.data.description,
+  image: [ogImageAbs],
+  datePublished: publishedIso,
+  dateModified: modifiedIso,
+  inLanguage: lang === 'es' ? 'es-ES' : 'en-US',
+  wordCount,
+  keywords: post.data.tags.join(', '),
+  articleSection: post.data.tags[0] ?? 'Engineering',
+  author: { '@id': new URL('/#person', siteBase).toString() },
+  publisher: { '@id': new URL('/#person', siteBase).toString() },
+  isPartOf: { '@id': new URL('/#website', siteBase).toString() },
+  ...(counterpartAbs
+    ? post.data.isTranslated
+      ? { translationOfWork: { '@id': `${counterpartAbs}#article` } }
+      : { workTranslation: { '@id': `${counterpartAbs}#article` } }
+    : {}),
+};
+
+const breadcrumbNode: Record<string, unknown> = {
+  '@type': 'BreadcrumbList',
+  '@id': `${canonicalAbs}#breadcrumb`,
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: t(lang, 'nav.home'),
+      item: new URL(localePath(lang, '/'), siteBase).toString(),
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: t(lang, 'nav.blog'),
+      item: new URL(localePath(lang, '/blog/'), siteBase).toString(),
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: post.data.title,
+      item: canonicalAbs,
+    },
+  ],
+};
+
+const relatedPosts = await getRelatedPosts(post, 2);
+const encodedUrl = encodeURIComponent(canonicalAbs);
+const encodedTitle = encodeURIComponent(post.data.title);
+const shareLinkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+const shareBlueskyUrl = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${post.data.title} ${canonicalAbs}`)}`;
+const shareXUrl = `https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}&via=laura_morillo`;
+
 const mins = estimateReadingTime(post.body);
 const dateStr = formatDate(post.data.pubDate, lang);
 ---
@@ -33,9 +109,18 @@ const dateStr = formatDate(post.data.pubDate, lang);
   description={post.data.description}
   lang={lang}
   alternateUrl={alternateUrl}
-  ogImage={post.data.heroImage}
+  xDefaultUrl={xDefaultUrl}
+  markdownAlternateUrl={markdownAlternateUrl}
+  ogImage={ogCardPath}
+  ogImageAlt={post.data.title}
   ogType="article"
   analyticsTag={post.data.translationKey}
+  articleMeta={{
+    publishedTime: publishedIso,
+    modifiedTime: modifiedIso,
+    tags: post.data.tags,
+  }}
+  extraGraphNodes={[techArticleNode, breadcrumbNode]}
 >
   <div id="reading-progress" slot="top-progress"></div>
 
@@ -239,6 +324,72 @@ const dateStr = formatDate(post.data.pubDate, lang);
       </div>
     </dialog>
 
+    <div class="article-share-bar card">
+      <span class="article-share-label">{t(lang, 'blog.shareHeading')}</span>
+      <div class="article-share-actions">
+        <button
+          class="control-pill share-pill"
+          type="button"
+          id="copy-article-link-btn"
+          data-url={canonicalAbs}
+          data-default-label={t(lang, 'blog.copyLink')}
+          data-copied-label={t(lang, 'blog.linkCopied')}
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span id="copy-article-link-label">{t(lang, 'blog.copyLink')}</span>
+        </button>
+        <span class="sr-only" id="copy-article-link-status" aria-live="polite"></span>
+
+        <a
+          class="control-pill share-pill"
+          href={shareLinkedInUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label={t(lang, 'blog.shareLinkedInAria')}
+        >
+          <span>{t(lang, 'blog.shareLinkedIn')} ↗</span>
+        </a>
+        <a
+          class="control-pill share-pill"
+          href={shareBlueskyUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label={t(lang, 'blog.shareBlueskyAria')}
+        >
+          <span>{t(lang, 'blog.shareBluesky')} ↗</span>
+        </a>
+        <a
+          class="control-pill share-pill"
+          href={shareXUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label={t(lang, 'blog.shareXAria')}
+        >
+          <span>{t(lang, 'blog.shareX')} ↗</span>
+        </a>
+        <a
+          class="control-pill share-pill share-pill-md"
+          href={markdownAlternateUrl}
+          aria-label={t(lang, 'blog.rawMarkdownAria')}
+        >
+          <span>{t(lang, 'blog.rawMarkdown')}</span>
+        </a>
+      </div>
+    </div>
+
     <footer class="article-author-card card card-aurora">
       <a class="article-author-avatar-link" href={localePath(lang, '/cv/')} aria-hidden="true" tabindex="-1">
         <img
@@ -262,6 +413,19 @@ const dateStr = formatDate(post.data.pubDate, lang);
         </div>
       </div>
     </footer>
+
+    {
+      relatedPosts.length > 0 && (
+        <section class="related-posts" aria-labelledby="related-posts-heading">
+          <h2 id="related-posts-heading">{t(lang, 'blog.relatedHeading')}</h2>
+          <div class="card-grid related-posts-grid">
+            {relatedPosts.map((rel) => (
+              <PostCard post={rel} lang={lang} />
+            ))}
+          </div>
+        </section>
+      )
+    }
   </article>
 </BaseLayout>
 
@@ -279,6 +443,28 @@ const dateStr = formatDate(post.data.pubDate, lang);
         { passive: true }
       );
     }
+  }
+
+  const copyBtn = document.getElementById('copy-article-link-btn') as HTMLButtonElement | null;
+  if (copyBtn) {
+    const labelEl = document.getElementById('copy-article-link-label');
+    const statusEl = document.getElementById('copy-article-link-status');
+    let resetTimer: number | undefined;
+    copyBtn.addEventListener('click', async () => {
+      const url = copyBtn.dataset.url ?? window.location.href;
+      const defaultLabel = copyBtn.dataset.defaultLabel ?? 'Copy link';
+      const copiedLabel = copyBtn.dataset.copiedLabel ?? 'Copied!';
+      try {
+        await navigator.clipboard.writeText(url);
+        if (labelEl) labelEl.textContent = copiedLabel;
+        if (statusEl) statusEl.textContent = copiedLabel;
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          if (labelEl) labelEl.textContent = defaultLabel;
+          if (statusEl) statusEl.textContent = '';
+        }, 2400);
+      } catch {}
+    });
   }
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1152,5 +1338,50 @@ const dateStr = formatDate(post.data.pubDate, lang);
 
   .prose :global(li) {
     margin-block-end: 0.42rem;
+  }
+
+  .article-share-bar {
+    margin-block-start: 1.5rem;
+    padding: 1rem 1.35rem;
+    flex-direction: row;
+    align-items: safe center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .article-share-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--text-primary);
+  }
+
+  .article-share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: safe center;
+    gap: 0.45rem;
+  }
+
+  .share-pill {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .share-pill-md {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .related-posts {
+    margin-block-start: 2.5rem;
+  }
+
+  .related-posts h2 {
+    font-size: 1.45rem;
+    margin-block-end: 1.1rem;
   }
 </style>

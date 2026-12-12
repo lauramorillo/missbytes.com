@@ -8,6 +8,7 @@ const blog = defineCollection({
     description: z.string(),
     urlSlug: z.string().optional(),
     pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
     lang: z.enum(['es', 'en']),
     translationKey: z.string(),
     originalLang: z.enum(['es', 'en']),

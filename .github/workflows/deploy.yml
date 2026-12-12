@@ -48,3 +48,26 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify IndexNow (Bing, ChatGPT Search, Copilot)
+        continue-on-error: true
+        run: |
+          python3 - << 'EOF'
+          import urllib.request, json, re
+          sitemap = urllib.request.urlopen("https://missbytes.com/sitemap.xml", timeout=15).read().decode("utf-8")
+          urls = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+          payload = json.dumps({
+              "host": "missbytes.com",
+              "key": "b7e4c9a12d5f48309a6e1c3d8f2b5047",
+              "keyLocation": "https://missbytes.com/b7e4c9a12d5f48309a6e1c3d8f2b5047.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              print(f"Submitted {len(urls)} URLs to IndexNow -> HTTP {resp.status}")
+          EOF

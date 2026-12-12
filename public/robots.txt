@@ -1,0 +1,51 @@
+# MissBytes (missbytes.com) - Laura Morillo-Velarde
+# Search engines & AI answer/citation agents welcome
+
+User-agent: *
+Allow: /
+
+# Explicitly welcome search & AI answer/assistant crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+Sitemap: https://missbytes.com/sitemap-index.xml
+Sitemap: https://missbytes.com/sitemap.xml
