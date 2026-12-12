@@ -17,6 +17,8 @@ const blog = defineCollection({
     originalUrl: z.string().optional(),
     heroImage: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    devto: z.boolean().optional(),
+    devtoPersonal: z.boolean().optional(),
   }),
 });
 

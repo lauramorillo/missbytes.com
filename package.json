@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "indexnow": "node scripts/ping-indexnow.mjs",
+    "syndicate": "node scripts/syndicate.mjs",
     "import:wordpress": "node scripts/import-wordpress.mjs"
   },
   "dependencies": {

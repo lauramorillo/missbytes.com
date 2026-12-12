@@ -84,8 +84,27 @@ isTranslated: false
 source: "missbytes"
 heroImage: "/images/blog/mi-post/portada.png"
 tags: ["google-cloud", "ai"]
+# Opcionales (en en.md) para controlar la sindicación automática a Dev.to:
+# devto: false          # Excluye este artículo de Dev.to (por defecto: true en posts nuevos)
+# devtoPersonal: true   # Publica en dev.to/laura_morillo en vez de en dev.to/gde (por defecto: false)
 ---
 ```
+
+### 3. Sindicación automática a Dev.to (`dev.to/gde`) y Buffer
+
+- **Automático en GitHub Actions (`.github/workflows/deploy.yml`):**
+  Con el secret `DEVTO_API_KEY` configurado en **GitHub → Settings → Secrets and variables → Actions**, después de cada despliegue a `missbytes.com`:
+  - **Nuevo artículo (`en.md` añadido, `pubDate` ≤ 30 días):** se publica automáticamente en **Google Developer Experts** (`https://dev.to/gde`, `organization_id: 11939`) con la fecha/hora actual, `canonical_url` y portada `1200×630`.
+  - **Edición de un artículo (`en.md` modificado):** si su `canonical_url` ya existe en Dev.to, actualiza el artículo existente (`PUT /api/articles/{id}`) sin duplicarlo.
+- **Controles opcionales (frontmatter de `en.md` y ejecución manual):**
+
+  | Qué quieres hacer | Cómo activarlo |
+  | :--- | :--- |
+  | Publicar en `dev.to/gde` y actualizar al editar | **Por defecto** (no hay que añadir nada) |
+  | **No** publicar un artículo concreto en Dev.to | Añadir `devto: false` en el frontmatter de `en.md` |
+  | Publicar en tu perfil personal (`dev.to/laura_morillo`) y **no** en `dev.to/gde` | Añadir `devtoPersonal: true` en el frontmatter de `en.md` |
+  | Publicar en Dev.to un artículo antiguo (> 30 días) bajo demanda | En GitHub: **Actions → Deploy MissBytes to GitHub Pages → Run workflow** → rellenar `devto_post` (y marcar `devto_draft` si lo quieres como borrador) |
+  | Sacar enlaces ES/EN y *First Comment* para **Buffer** | `npm run syndicate -- --latest --social --dry-run` |
 
 ---
 

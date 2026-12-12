@@ -1,5 +1,5 @@
 ---
-description: Directrices base obligatorias de diseño, UX, usabilidad móvil, accesibilidad (WCAG 2.2 AA) y plataforma web moderna para missbytes.com.
+description: Directrices base obligatorias de diseño, UX, usabilidad móvil, accesibilidad (WCAG 2.2 AA), plataforma web moderna y publicación/sindicación automática del blog (Dev.to / Buffer) para missbytes.com.
 ---
 
 # Directrices de Diseño, UX y Accesibilidad — MissBytes (`missbytes.com`)
@@ -60,7 +60,26 @@ Este archivo define las reglas base que **cualquier agente de IA o desarrollador
 - **Movimiento y animaciones:**
   - Respeta siempre `@media (prefers-reduced-motion: reduce)` / `no-preference`, limitando las animaciones a propiedades componibles (`opacity`, `translate`, `transform`).
 
-## 5. Checklist de Verificación antes de Entregar
+## 5. Publicación de Artículos, Multimedia y Sindicación Automática (Dev.to / Buffer)
+
+- **Organización y frontmatter del blog (`src/content/blog/<YYYY>/<YYYY-MM-DD-clave>/{es.md, en.md}`):**
+  - Cada artículo tiene su propia carpeta dentro de su año, con `es.md` y `en.md` vinculados mediante el mismo `translationKey`.
+  - Define siempre el slug de la URL con **`urlSlug`** en el frontmatter. **Nunca** uses las claves reservadas `slug` ni `id` en archivos Markdown del blog (el `glob()` loader de Astro 5 sobrescribe `entry.id` y provoca colisiones cuando español e inglés comparten slug).
+  - En las traducciones o artículos en inglés (`en.md`), cuida que la prosa suene natural y escrita por la autora, evitando muletillas típicas de IA (consulta la skill `humanizer` si está disponible).
+  - Cuando incluyas un `<video>` en Markdown, escribe la etiqueta de apertura `<video ...>` en **una sola línea** dentro de `<figure class="prose-media">...</figure>` (CommonMark escapa `<video>` multilínea como párrafo) e incluye dentro un `<img src="...gif" alt="...">` de respaldo para navegadores y plataformas externas como Dev.to.
+- **Sindicación automática a Dev.to (`https://dev.to/gde`) vía GitHub Actions:**
+  - El workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) ejecuta `node scripts/syndicate.mjs --ci` ([scripts/syndicate.mjs](scripts/syndicate.mjs)) tras cada despliegue a `missbytes.com` usando el secret `DEVTO_API_KEY`:
+    1. **Nuevo `en.md` añadido (`git add`, con `pubDate` ≤ 30 días):** se publica automáticamente en la organización **Google Developer Experts** (`https://dev.to/gde`, `organization_id: 11939`) con fecha/hora actual, `canonical_url` apuntando a `https://missbytes.com/en/blog/<urlSlug>/`, imagen de portada `1200×630` (`/og/en/<urlSlug>.jpg`), hasta 4 tags alfanuméricos normalizados y bloques `<video>` convertidos a GIF + enlace al vídeo HD.
+    2. **Edición de cualquier `en.md` ya existente en Dev.to:** se localiza automáticamente por su `canonical_url` (`GET /api/articles/me/all`) y se actualiza in-place (`PUT /api/articles/{id}`) conservando su estado sin crear duplicados.
+  - **Controles opcionales en el frontmatter de `en.md`** (esquema en [src/content.config.ts](src/content.config.ts)):
+    - `devto: false` — **No publicar ni sincronizar en Dev.to.** Úsalo para artículos personales, anuncios breves o posts que no deban sindicarse en Dev.to.
+    - `devtoPersonal: true` — **Publicar en el perfil personal (`https://dev.to/laura_morillo`)** en lugar de en la organización `Google Developer Experts` (`dev.to/gde`). Úsalo para artículos técnicos que no estén relacionados con el ámbito GDE / Google Cloud / IA / arquitectura.
+    - **Regla para agentes de IA:** Al crear un nuevo artículo en `src/content/blog/`, ten presente que `en.md` se publicará automáticamente en `dev.to/gde` al hacer `push` a `main`. Si el artículo no es técnico o no encaja en `Google Developer Experts`, pregunta antes a la usuaria si desea añadir `devto: false` o `devtoPersonal: true` en `en.md`.
+  - **Sincronización manual de artículos antiguos y kit para Buffer:**
+    - Los artículos antiguos (`pubDate` > 30 días) que aún no estén en Dev.to no se autopublican en un `push` normal para evitar publicar archivo histórico por accidente; para publicar uno bajo demanda, usa **GitHub Actions → Deploy MissBytes to GitHub Pages → Run workflow** (`devto_post` + opcional `devto_draft`) o `npm run syndicate -- <carpeta> --publish` en local.
+    - Para generar los enlaces ES/EN y el bloque *First Comment* de LinkedIn listos para programar en **Buffer**: ejecuta `npm run syndicate -- --latest --social --dry-run`.
+
+## 6. Checklist de Verificación antes de Entregar
 
 1. Ejecuta `npm run build` y confirma que las rutas en español e inglés compilan sin errores.
 2. Verifica el diseño en viewport móvil (~360–390 px) y escritorio, tanto en **modo claro** como en **modo oscuro**, comprobando que ninguna barra fija supere una línea ni invada el espacio de lectura.

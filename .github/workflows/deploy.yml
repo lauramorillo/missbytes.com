@@ -4,6 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      devto_post:
+        description: "Carpeta o palabra clave de un post para sincronizar en Dev.to (opcional)"
+        required: false
+        type: string
+      devto_draft:
+        description: "Crear como borrador si aún no existe en Dev.to"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -71,3 +81,26 @@ jobs:
           with urllib.request.urlopen(req, timeout=15) as resp:
               print(f"Submitted {len(urls)} URLs to IndexNow -> HTTP {resp.status}")
           EOF
+
+  syndicate:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync new & updated English posts to Dev.to (GDE)
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          INPUT_DEVTO_POST: ${{ inputs.devto_post }}
+          INPUT_DEVTO_DRAFT: ${{ inputs.devto_draft }}
+        run: node scripts/syndicate.mjs --ci
