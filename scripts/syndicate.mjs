@@ -612,6 +612,9 @@ async function main() {
       console.log(`EN Title : ${enMeta.title}`);
       console.log(`EN URL   : ${SITE_URL}/en/blog/${enMeta.urlSlug}/`);
     }
+    if (enMeta && enMeta.devto !== false && !enMeta.devtoPersonal) {
+      console.log('GDE Tags : #GDE #GoogleDeveloperExperts');
+    }
     if (esMeta && enMeta) {
       console.log('\nLinkedIn First Comment (paste into Buffer "First Comment"):');
       console.log(

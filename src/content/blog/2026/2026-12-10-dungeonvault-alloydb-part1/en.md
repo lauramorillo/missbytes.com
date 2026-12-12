@@ -9,7 +9,7 @@ originalLang: "es"
 isTranslated: true
 source: "missbytes"
 heroImage: "/images/blog/dungeonvault-alloydb-part1/01-gemini-monster-portrait.png"
-tags: ["alloydb", "postgresql", "google-cloud", "cloud-run", "terraform", "nodejs"]
+tags: ["postgresql", "database", "devops", "google-cloud", "alloydb", "cloud-run", "terraform", "nodejs"]
 ---
 
 Today I'm kicking off a multi-part series where we're going to "play" some Dungeons & Dragons!
@@ -148,7 +148,7 @@ Comparing the numbers, 2 vCPU Express performs almost identically to 2 vCPU Stan
 
 ## Documented limits and surprises we hit during deployment
 
-In the [official AlloyDB Express overview](https://docs.cloud.google.com/alloydb/docs/express-overview), Google already spells out the main constraints of this edition: PostgreSQL 18 only on a single zonal 1 or 2 vCPU machine (4 or 8 GB RAM), no Read Pools or multi-zone high availability, one-way conversion to Standard, `max_connections` fixed at `200`, columnar engine capped at `400 MB` without auto-columnarization, a 20 GB storage ceiling (new writes are blocked if you fill all 20 GB), no backups/PITR/CMEK/SLA, and connectivity solely via Private Service Connect or public DNS rather than VPC peering. Personally, betting on PSC feels like the right call seeing how Google Cloud has been moving its services onto PSC to get rid of the classic headaches around transitive VPC peering.
+In the [official AlloyDB Express overview](https://docs.cloud.google.com/alloydb/docs/express-overview?utm_campaign=deveco_gdemembers&utm_source=deveco), Google already spells out the main constraints of this edition: PostgreSQL 18 only on a single zonal 1 or 2 vCPU machine (4 or 8 GB RAM), no Read Pools or multi-zone high availability, one-way conversion to Standard, `max_connections` fixed at `200`, columnar engine capped at `400 MB` without auto-columnarization, a 20 GB storage ceiling (new writes are blocked if you fill all 20 GB), no backups/PITR/CMEK/SLA, and connectivity solely via Private Service Connect or public DNS rather than VPC peering. Personally, betting on PSC feels like the right call seeing how Google Cloud has been moving its services onto PSC to get rid of the classic headaches around transitive VPC peering.
 
 Beyond those documented limits, deploying the project turned up five practical details worth keeping in mind:
 

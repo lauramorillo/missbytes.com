@@ -60,13 +60,21 @@ Este archivo define las reglas base que **cualquier agente de IA o desarrollador
 - **Movimiento y animaciones:**
   - Respeta siempre `@media (prefers-reduced-motion: reduce)` / `no-preference`, limitando las animaciones a propiedades componibles (`opacity`, `translate`, `transform`).
 
-## 5. Publicación de Artículos, Multimedia y Sindicación Automática (Dev.to / Buffer)
+## 5. Publicación de Artículos, Multimedia, Atribución GDE y Sindicación (Dev.to / Medium / Buffer)
 
 - **Organización y frontmatter del blog (`src/content/blog/<YYYY>/<YYYY-MM-DD-clave>/{es.md, en.md}`):**
   - Cada artículo tiene su propia carpeta dentro de su año, con `es.md` y `en.md` vinculados mediante el mismo `translationKey`.
   - Define siempre el slug de la URL con **`urlSlug`** en el frontmatter. **Nunca** uses las claves reservadas `slug` ni `id` en archivos Markdown del blog (el `glob()` loader de Astro 5 sobrescribe `entry.id` y provoca colisiones cuando español e inglés comparten slug).
-  - En las traducciones o artículos en inglés (`en.md`), cuida que la prosa suene natural y escrita por la autora, evitando muletillas típicas de IA (consulta la skill `humanizer` si está disponible).
-  - Cuando incluyas un `<video>` en Markdown, escribe la etiqueta de apertura `<video ...>` en **una sola línea** dentro de `<figure class="prose-media">...</figure>` (CommonMark escapa `<video>` multilínea como párrafo) e incluye dentro un `<img src="...gif" alt="...">` de respaldo para navegadores y plataformas externas como Dev.to.
+  - En `en.md`, coloca en las **4 primeras posiciones** de `tags` al menos 2–3 etiquetas de gran audiencia en Dev.to (por ejemplo `ai`, `postgres`, `database`, `security`, `devops`, `cloud`, `architecture`) combinadas con la tecnología específica, ya que Dev.to solo toma los 4 primeros tags del frontmatter.
+  - En las traducciones o artículos en inglés (`en.md`), cuida que la prosa suene natural y escrita por la autora, manteniendo su voz en primera persona y criterio técnico real, y evitando muletillas típicas de IA (consulta la skill `humanizer` si está disponible).
+  - Cuando incluyas un `<video>` en Markdown, escribe la etiqueta de apertura `<video ...>` en **una sola línea** dentro de `<figure class="prose-media">...</figure>` (CommonMark escapa `<video>` multilínea como párrafo) e incluye dentro un `<img src="...gif" alt="...">` de respaldo para navegadores y plataformas externas como Dev.to o Medium.
+- **Atribución oficial GDE (parámetros UTM en enlaces a Google y hashtags en redes):**
+  - **UTMs obligatorias en enlaces a sitios de Google:** Siempre que en un artículo (`es.md` y `en.md`), guía o `README` enlaces a cualquier sitio o documentación para desarrolladores de Google (`cloud.google.com`, `docs.cloud.google.com`, `console.cloud.google.com`, `developers.google.com`, `ai.google.dev`, `aistudio.google.com`, `firebase.google.com`, `web.dev`, `angular.dev`, `flutter.dev`, `developer.android.com`, `developer.chrome.com`, etc.), añade los parámetros UTM oficiales del programa GDE:
+    - Si la URL no lleva parámetros: añade **`?utm_campaign=deveco_gdemembers&utm_source=deveco`**
+    - Si la URL ya lleva parámetros (p. ej. `?hl=es-419`): añade **`&utm_campaign=deveco_gdemembers&utm_source=deveco`**
+    - Si la URL tiene un fragmento `#seccion`, coloca siempre los parámetros UTM **antes** del `#seccion`.
+    - *(No apliques estas UTMs si el artículo lleva `devtoPersonal: true` / `devto: false` por ser ajeno al ecosistema Google/GDE).*
+  - **Hashtags oficiales GDE en redes sociales / Buffer:** Siempre que generes borradores o copys para compartir contenido del ámbito Google/GDE en redes sociales (LinkedIn, Bluesky, X/Twitter, Buffer), incluye los hashtags oficiales **`#GDE`** y **`#GoogleDeveloperExperts`** junto con los hashtags técnicos del artículo (dejando siempre los enlaces al blog en el *First Comment* en LinkedIn para no penalizar el alcance orgánico).
 - **Sindicación automática a Dev.to (`https://dev.to/gde`) vía GitHub Actions:**
   - El workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) ejecuta `node scripts/syndicate.mjs --ci` ([scripts/syndicate.mjs](scripts/syndicate.mjs)) tras cada despliegue a `missbytes.com` usando el secret `DEVTO_API_KEY`:
     1. **Nuevo `en.md` añadido (`git add`, con `pubDate` ≤ 30 días):** se publica automáticamente en la organización **Google Developer Experts** (`https://dev.to/gde`, `organization_id: 11939`) con fecha/hora actual, `canonical_url` apuntando a `https://missbytes.com/en/blog/<urlSlug>/`, imagen de portada `1200×630` (`/og/en/<urlSlug>.jpg`), hasta 4 tags alfanuméricos normalizados y bloques `<video>` convertidos a GIF + enlace al vídeo HD.
