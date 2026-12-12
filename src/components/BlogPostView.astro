@@ -139,16 +139,6 @@ const dateStr = formatDate(post.data.pubDate, lang);
         <time datetime={post.data.pubDate.toISOString()}>{dateStr}</time>
         <span>·</span>
         <span>{mins} {t(lang, 'blog.minRead')}</span>
-        {
-          post.data.source === 'medium' && post.data.originalUrl && (
-            <>
-              <span>·</span>
-              <a href={post.data.originalUrl} target="_blank" rel="noopener">
-                {t(lang, 'blog.originallyOnMedium')} ↗
-              </a>
-            </>
-          )
-        }
       </div>
 
       <h1>{post.data.title}</h1>
