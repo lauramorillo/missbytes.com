@@ -449,10 +449,26 @@ async function runCiSync({ defaultOrgId }) {
     return;
   }
 
-  // Automatic push sync based on git diff
+  // Automatic push sync: git diff + self-healing check for any recent (<=7d) post missing on Dev.to
   const changes = detectGitChangedEnglishPosts(beforeSha, afterSha);
+  const queuedPaths = new Set(changes.map((c) => c.filePath));
+
+  for (const folder of discoverPostFolders()) {
+    const enPath = path.join(folder.fullPath, 'en.md');
+    if (!fs.existsSync(enPath) || queuedPaths.has(enPath)) continue;
+    const prepared = buildPreparedPost(enPath, 'en', defaultOrgId);
+    if (prepared.meta.devto === false) continue;
+    if (
+      isRecentPost(prepared.meta.pubDate, 7) &&
+      !byCanonical.has(normalizeUrlForCompare(prepared.canonicalUrl))
+    ) {
+      changes.push({ status: 'A', filePath: enPath });
+      queuedPaths.add(enPath);
+    }
+  }
+
   if (changes.length === 0) {
-    console.log('ℹ️ No changes to src/content/blog/**/en.md in this push.');
+    console.log('ℹ️ No new or modified English posts to sync to Dev.to.');
     return;
   }
 
