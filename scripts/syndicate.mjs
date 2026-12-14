@@ -174,11 +174,11 @@ function transformMarkdownForSyndication(markdown, { canonicalUrl, lang }) {
     return `](${SITE_URL}/${relPath})`;
   });
 
-  // 4. Append canonical attribution footer.
+  // 4. Append comment prompt (for Dev.to / Hashnode) + canonical attribution footer.
   const footer =
     lang === 'es'
-      ? `\n\n---\n\n*Publicado originalmente en [missbytes.com](${canonicalUrl}).*\n`
-      : `\n\n---\n\n*Originally published at [missbytes.com](${canonicalUrl}).*\n`;
+      ? `\n\n---\n\n*¿Tienes alguna duda o comentario? ¡Déjalo abajo! Publicado originalmente en [missbytes.com](${canonicalUrl}).*\n`
+      : `\n\n---\n\n*Have questions or thoughts? Feel free to leave a comment below! Originally published at [missbytes.com](${canonicalUrl}).*\n`;
 
   if (!/Originally published at|Publicado originalmente en/i.test(out)) {
     out += footer;
