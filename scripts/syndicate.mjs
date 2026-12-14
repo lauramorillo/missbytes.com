@@ -227,28 +227,41 @@ async function waitForLiveAsset(url, maxAttempts = 6, delayMs = 3000) {
   return false;
 }
 
-async function syndicateToDevto(payload, { apiKey, updateId }) {
+async function syndicateToDevto(payload, { apiKey, updateId }, maxAttempts = 4) {
   const endpoint = updateId
     ? `https://dev.to/api/articles/${updateId}`
     : 'https://dev.to/api/articles';
   const method = updateId ? 'PUT' : 'POST';
 
-  const res = await fetch(endpoint, {
-    method,
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/vnd.forem.api-v1+json',
-      'api-key': apiKey,
-      'User-Agent': 'missbytes-syndicator/1.0',
-    },
-    body: JSON.stringify({ article: payload }),
-  });
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const res = await fetch(endpoint, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/vnd.forem.api-v1+json',
+        'api-key': apiKey,
+        'User-Agent': 'missbytes-syndicator/1.0',
+      },
+      body: JSON.stringify({ article: payload }),
+    });
 
-  const text = await res.text();
-  if (!res.ok) {
-    throw new Error(`Dev.to API HTTP ${res.status}: ${text}`);
+    if (res.status === 429 && attempt < maxAttempts) {
+      const retryHeader = Number(res.headers.get('retry-after'));
+      const waitSec =
+        Number.isFinite(retryHeader) && retryHeader > 0 ? retryHeader + 2 : 32;
+      console.log(
+        `⏳ Dev.to rate limit (HTTP 429) — waiting ${waitSec}s before retry ${attempt}/${maxAttempts - 1}...`
+      );
+      await new Promise((r) => setTimeout(r, waitSec * 1000));
+      continue;
+    }
+
+    const text = await res.text();
+    if (!res.ok) {
+      throw new Error(`Dev.to API HTTP ${res.status}: ${text}`);
+    }
+    return JSON.parse(text);
   }
-  return JSON.parse(text);
 }
 
 async function syndicateToHashnode(
